@@ -1,0 +1,19 @@
+# Render Cron Job configuration for Rail Mate's live delays.json feed.
+# Uses Supabase Storage CDN so the APK and Vercel website load instantly with zero sleep.
+services:
+  - type: cron
+    name: rail-mate-delay-sync
+    runtime: python
+    schedule: "*/5 * * * *"
+    buildCommand: "pip install -r backend/requirements.txt"
+    # Replace the command below with your authorized data-source fetch + upload step:
+    startCommand: "python backend/upload_delays.py"
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: live
+      - key: SUPABASE_OBJECT
+        value: delays.json

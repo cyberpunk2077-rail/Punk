@@ -1,0 +1,4582 @@
+{
+ "format": [],
+ "scheme": [],
+ "pairs": [
+  {
+   "up": "07061",
+   "route": "COA-BZA",
+   "down": "07062",
+   "down_route": "VLNK-TPTY"
+  },
+  {
+   "up": "08063",
+   "route": "KGP-BQA",
+   "down": "08064",
+   "down_route": "YPR-HWH"
+  },
+  {
+   "up": "18239",
+   "route": "GAD-NGP",
+   "down": "18240",
+   "down_route": "NGP-BSP"
+  },
+  {
+   "up": "30313",
+   "route": "MJT-BT",
+   "down": "30314",
+   "down_route": "DTK-MJT"
+  },
+  {
+   "up": "38053",
+   "route": "HWH-HLZ",
+   "down": "38054",
+   "down_route": "HLZ-PKU"
+  },
+  {
+   "up": "38055",
+   "route": "PKU-HLZ",
+   "down": "38056",
+   "down_route": "HLZ-HWH"
+  },
+  {
+   "up": "38831",
+   "route": "HWH-MDN",
+   "down": "38832",
+   "down_route": "MDN-KGP"
+  },
+  {
+   "up": "51347",
+   "route": "PUNE-BRMT",
+   "down": "51348",
+   "down_route": "BRMT-DD"
+  },
+  {
+   "up": "52181",
+   "route": "DHOA-TPO",
+   "down": "52182",
+   "down_route": "TPO-BARI"
+  },
+  {
+   "up": "52183",
+   "route": "BARI-SRMT",
+   "down": "52184",
+   "down_route": "SRMT-DHOA"
+  },
+  {
+   "up": "52933",
+   "route": "VRLF-DASF",
+   "down": "52934",
+   "down_route": "BTDF-GG"
+  },
+  {
+   "up": "52945",
+   "route": "GG-BTDF",
+   "down": "52946",
+   "down_route": "DASF-VRLF"
+  },
+  {
+   "up": "53403",
+   "route": "RPH-GAYA",
+   "down": "53404",
+   "down_route": "GAYA-JMP"
+  },
+  {
+   "up": "54005",
+   "route": "DLI-BNW",
+   "down": "54006",
+   "down_route": "JIND-ROK"
+  },
+  {
+   "up": "54009",
+   "route": "ROK-JIND",
+   "down": "54010",
+   "down_route": "NRW-JIND"
+  },
+  {
+   "up": "54023",
+   "route": "ROK-JIND",
+   "down": "54024",
+   "down_route": "JIND-DLI"
+  },
+  {
+   "up": "54033",
+   "route": "DLI-NRW",
+   "down": "54034",
+   "down_route": "JIND-DLI"
+  },
+  {
+   "up": "54555",
+   "route": "DUI-BTI",
+   "down": "54556",
+   "down_route": "BTI-UMB"
+  },
+  {
+   "up": "54601",
+   "route": "HSR-ASR",
+   "down": "54602",
+   "down_route": "ASR-SDLP"
+  },
+  {
+   "up": "54605",
+   "route": "SDLP-LDH",
+   "down": "54606",
+   "down_route": "LDH-HSR"
+  },
+  {
+   "up": "54631",
+   "route": "BNW-DUI",
+   "down": "54632",
+   "down_route": "DUI-SSA"
+  },
+  {
+   "up": "54633",
+   "route": "SSA-LDH",
+   "down": "54634",
+   "down_route": "LDH-BNW"
+  },
+  {
+   "up": "54701",
+   "route": "BTI-LGH",
+   "down": "54702",
+   "down_route": "LGH-ABS"
+  },
+  {
+   "up": "54703",
+   "route": "ABS-JU",
+   "down": "54704",
+   "down_route": "JU-BTI"
+  },
+  {
+   "up": "55041",
+   "route": "NKE-GKP",
+   "down": "55042",
+   "down_route": "GKP-BTH"
+  },
+  {
+   "up": "55079",
+   "route": "BTH-GKP",
+   "down": "55080",
+   "down_route": "GKP-NKE"
+  },
+  {
+   "up": "55665",
+   "route": "SCL-VNGP",
+   "down": "55666",
+   "down_route": "JRBM-SCL"
+  },
+  {
+   "up": "56101",
+   "route": "MTDM-ED",
+   "down": "56102",
+   "down_route": "SA-MTDM"
+  },
+  {
+   "up": "56143",
+   "route": "ONR-UAM",
+   "down": "56144",
+   "down_route": "CBE-MTP"
+  },
+  {
+   "up": "56301",
+   "route": "ALLP-QLN",
+   "down": "56302",
+   "down_route": "ALLP-ERS"
+  },
+  {
+   "up": "56303",
+   "route": "ERS-ALLP",
+   "down": "56304",
+   "down_route": "NCJ-KTYM"
+  },
+  {
+   "up": "56309",
+   "route": "QLN-TVC",
+   "down": "56310",
+   "down_route": "NCJ-TVC"
+  },
+  {
+   "up": "56361",
+   "route": "SRR-ERS",
+   "down": "56362",
+   "down_route": "ERS-NIL"
+  },
+  {
+   "up": "56363",
+   "route": "NIL-ERS",
+   "down": "56364",
+   "down_route": "ERS-SRR"
+  },
+  {
+   "up": "56379",
+   "route": "ERS-ALLP",
+   "down": "56380",
+   "down_route": "KYJ-ERS"
+  },
+  {
+   "up": "56383",
+   "route": "ERS-KYJ",
+   "down": "56384",
+   "down_route": "ALLP-ERS"
+  },
+  {
+   "up": "56601",
+   "route": "SRR-CLT",
+   "down": "56602",
+   "down_route": "CAN-SRR"
+  },
+  {
+   "up": "56603",
+   "route": "TCR-CAN",
+   "down": "56604",
+   "down_route": "SRR-CBE"
+  },
+  {
+   "up": "56611",
+   "route": "PGT-NIL",
+   "down": "56612",
+   "down_route": "NIL-SRR"
+  },
+  {
+   "up": "56641",
+   "route": "MAO-MAQ",
+   "down": "56642",
+   "down_route": "KBPR-MAQ"
+  },
+  {
+   "up": "56645",
+   "route": "MAQ-KBPR",
+   "down": "56646",
+   "down_route": "SBHR-MAQ"
+  },
+  {
+   "up": "56651",
+   "route": "CBE-CAN",
+   "down": "56652",
+   "down_route": "CAN-CLT"
+  },
+  {
+   "up": "56653",
+   "route": "CLT-CAN",
+   "down": "56654",
+   "down_route": "MAQ-CLT"
+  },
+  {
+   "up": "56881",
+   "route": "KPD-VM",
+   "down": "56882",
+   "down_route": "VM-TPTY"
+  },
+  {
+   "up": "56883",
+   "route": "KPD-VM",
+   "down": "56884",
+   "down_route": "VM-TPTY"
+  },
+  {
+   "up": "56885",
+   "route": "TPTY-VM",
+   "down": "56886",
+   "down_route": "VM-KPD"
+  },
+  {
+   "up": "57121",
+   "route": "KZJ-BPQ",
+   "down": "57122",
+   "down_route": "SRUR-KZJ"
+  },
+  {
+   "up": "57123",
+   "route": "BDCR-SRUR",
+   "down": "57124",
+   "down_route": "BPQ-BDCR"
+  },
+  {
+   "up": "57239",
+   "route": "MAS-GDR",
+   "down": "57240",
+   "down_route": "BTTR-MAS"
+  },
+  {
+   "up": "57277",
+   "route": "GDR-BZA",
+   "down": "57278",
+   "down_route": "BZA-BTTR"
+  },
+  {
+   "up": "57447",
+   "route": "KCG-MBNR",
+   "down": "57448",
+   "down_route": "MBNR-MZL"
+  },
+  {
+   "up": "57473",
+   "route": "KCG-BDHN",
+   "down": "57474",
+   "down_route": "BDHN-MBNR"
+  },
+  {
+   "up": "57501",
+   "route": "NZB-BDHN",
+   "down": "57502",
+   "down_route": "BDHN-MZL"
+  },
+  {
+   "up": "57503",
+   "route": "MZL-BDHN",
+   "down": "57504",
+   "down_route": "BDHN-NZB"
+  },
+  {
+   "up": "57563",
+   "route": "HYB-PBN",
+   "down": "57564",
+   "down_route": "NED-HYB"
+  },
+  {
+   "up": "57631",
+   "route": "SUR-GTL",
+   "down": "57632",
+   "down_route": "GTL-GR"
+  },
+  {
+   "up": "57649",
+   "route": "GR-WADI",
+   "down": "57650",
+   "down_route": "WADI-SUR"
+  },
+  {
+   "up": "57659",
+   "route": "SUR-FM",
+   "down": "57660",
+   "down_route": "FM-GR"
+  },
+  {
+   "up": "58223",
+   "route": "MDGR-ABKP",
+   "down": "58224",
+   "down_route": "ABKP-APR"
+  },
+  {
+   "up": "58805",
+   "route": "CAF-G",
+   "down": "58806",
+   "down_route": "G-WSA"
+  },
+  {
+   "up": "59039",
+   "route": "VR-BL",
+   "down": "59040",
+   "down_route": "VAPI-VR"
+  },
+  {
+   "up": "59045",
+   "route": "BDTS-VAPI",
+   "down": "59046",
+   "down_route": "BL-BDTS"
+  },
+  {
+   "up": "63207",
+   "route": "JAJ-PNBE",
+   "down": "63208",
+   "down_route": "PNBE-JSME"
+  },
+  {
+   "up": "63211",
+   "route": "JSME-PNBE",
+   "down": "63212",
+   "down_route": "PNBE-JAJ"
+  },
+  {
+   "up": "63231",
+   "route": "PNBE-MGS",
+   "down": "63232",
+   "down_route": "BXR-PNBE"
+  },
+  {
+   "up": "63263",
+   "route": "PNBE-BXR",
+   "down": "63264",
+   "down_route": "MGS-PNBE"
+  },
+  {
+   "up": "63547",
+   "route": "DHN-HZD",
+   "down": "63548",
+   "down_route": "GAYA-KQR"
+  },
+  {
+   "up": "63549",
+   "route": "HZD-GAYA",
+   "down": "63550",
+   "down_route": "KQR-DHN"
+  },
+  {
+   "up": "64017",
+   "route": "PWL-SSB",
+   "down": "64018",
+   "down_route": "SSB-NDLS"
+  },
+  {
+   "up": "64103",
+   "route": "ALJN-DLI",
+   "down": "64104",
+   "down_route": "DLI-DKDE"
+  },
+  {
+   "up": "64105",
+   "route": "ALJN-NDLS",
+   "down": "64106",
+   "down_route": "DLI-KRJ"
+  },
+  {
+   "up": "64107",
+   "route": "DKDE-DLI",
+   "down": "64108",
+   "down_route": "DLI-KRJ"
+  },
+  {
+   "up": "64109",
+   "route": "DKDE-SSB",
+   "down": "64110",
+   "down_route": "NDLS-ALJN"
+  },
+  {
+   "up": "64111",
+   "route": "KRJ-SSB",
+   "down": "64112",
+   "down_route": "SSB-DKDE"
+  },
+  {
+   "up": "64113",
+   "route": "KRJ-SSB",
+   "down": "64114",
+   "down_route": "NDLS-ALJN"
+  },
+  {
+   "up": "64153",
+   "route": "CNB-ETW",
+   "down": "64154",
+   "down_route": "ALJN-TDL"
+  },
+  {
+   "up": "64155",
+   "route": "ETW-TDL",
+   "down": "64156",
+   "down_route": "ETW-CNB"
+  },
+  {
+   "up": "64159",
+   "route": "CNB-PHD",
+   "down": "64160",
+   "down_route": "AGC-ETW"
+  },
+  {
+   "up": "64161",
+   "route": "PHD-SKB",
+   "down": "64162",
+   "down_route": "PHD-CNB"
+  },
+  {
+   "up": "64163",
+   "route": "CNB-PNK",
+   "down": "64164",
+   "down_route": "SKB-PHD"
+  },
+  {
+   "up": "64451",
+   "route": "DLI-PNP",
+   "down": "64452",
+   "down_route": "KKDE-DLI"
+  },
+  {
+   "up": "64453",
+   "route": "DLI-PNP",
+   "down": "64454",
+   "down_route": "KKDE-DLI"
+  },
+  {
+   "up": "64463",
+   "route": "NDLS-KKDE",
+   "down": "64464",
+   "down_route": "PNP-NDLS"
+  },
+  {
+   "up": "64465",
+   "route": "NDLS-KKDE",
+   "down": "64466",
+   "down_route": "PNP-NDLS"
+  },
+  {
+   "up": "64481",
+   "route": "PNP-UMB",
+   "down": "64482",
+   "down_route": "UMB-KKDE"
+  },
+  {
+   "up": "64513",
+   "route": "SRE-NLDM",
+   "down": "64514",
+   "down_route": "NLDM-UMB"
+  },
+  {
+   "up": "64531",
+   "route": "DLI-PNP",
+   "down": "64532",
+   "down_route": "UMB-PNP"
+  },
+  {
+   "up": "64905",
+   "route": "MTJ-NDLS",
+   "down": "64906",
+   "down_route": "GZB-PWL"
+  },
+  {
+   "up": "66007",
+   "route": "MMCC-AVD",
+   "down": "66008",
+   "down_route": "AJJ-MMCC"
+  },
+  {
+   "up": "66011",
+   "route": "MMCC-AJJ",
+   "down": "66012",
+   "down_route": "TRL-MMCC"
+  },
+  {
+   "up": "66013",
+   "route": "MMCC-AJJ",
+   "down": "66014",
+   "down_route": "TPTY-AJJ"
+  },
+  {
+   "up": "66039",
+   "route": "AJJ-TPTY",
+   "down": "66040",
+   "down_route": "AJJ-MMCC"
+  },
+  {
+   "up": "66303",
+   "route": "ERS-QLN",
+   "down": "66304",
+   "down_route": "QLN-CAPE"
+  },
+  {
+   "up": "66513",
+   "route": "BWT-MKM",
+   "down": "66514",
+   "down_route": "MKM-BYPL"
+  },
+  {
+   "up": "66515",
+   "route": "BYPL-MKM",
+   "down": "66516",
+   "down_route": "MKM-BWT"
+  },
+  {
+   "up": "66529",
+   "route": "KPN-SBC",
+   "down": "66530",
+   "down_route": "SBC-BWT"
+  },
+  {
+   "up": "66601",
+   "route": "ED-CBE",
+   "down": "66602",
+   "down_route": "CBE-SA"
+  },
+  {
+   "up": "66603",
+   "route": "SA-CBE",
+   "down": "66604",
+   "down_route": "SRR-CBE"
+  },
+  {
+   "up": "66605",
+   "route": "CBE-SRR",
+   "down": "66606",
+   "down_route": "PGTN-CBE"
+  },
+  {
+   "up": "66607",
+   "route": "CBE-PGTN",
+   "down": "66608",
+   "down_route": "PGTN-ED"
+  },
+  {
+   "up": "67247",
+   "route": "RVD-VSKP",
+   "down": "67248",
+   "down_route": "TUNI-RJY"
+  },
+  {
+   "up": "67255",
+   "route": "GNT-TEL",
+   "down": "67256",
+   "down_route": "TEL-OGL"
+  },
+  {
+   "up": "67257",
+   "route": "OGL-TEL",
+   "down": "67258",
+   "down_route": "TEL-GNT"
+  },
+  {
+   "up": "67259",
+   "route": "GNT-BZA",
+   "down": "67260",
+   "down_route": "OGL-BZA"
+  },
+  {
+   "up": "67263",
+   "route": "BZA-OGL",
+   "down": "67264",
+   "down_route": "HYB-WL"
+  },
+  {
+   "up": "67293",
+   "route": "VZM-VSKP",
+   "down": "67294",
+   "down_route": "VSKP-CHE"
+  },
+  {
+   "up": "67295",
+   "route": "RJY-RVD",
+   "down": "67296",
+   "down_route": "VSKP-TUNI"
+  },
+  {
+   "up": "68007",
+   "route": "HWH-JER",
+   "down": "68008",
+   "down_route": "JGM-SRC"
+  },
+  {
+   "up": "68081",
+   "route": "BQA-ADRA",
+   "down": "68082",
+   "down_route": "ADRA-VSU"
+  },
+  {
+   "up": "68705",
+   "route": "R-DGG",
+   "down": "68706",
+   "down_route": "DGG-BSP"
+  },
+  {
+   "up": "68723",
+   "route": "DGG-G",
+   "down": "68724",
+   "down_route": "G-R"
+  },
+  {
+   "up": "69115",
+   "route": "BRC-ADI",
+   "down": "69116",
+   "down_route": "ADI-ANND"
+  },
+  {
+   "up": "69139",
+   "route": "BVI-ST",
+   "down": "69140",
+   "down_route": "ST-VR"
+  },
+  {
+   "up": "69173",
+   "route": "VR-DRD",
+   "down": "69174",
+   "down_route": "DRD-BVI"
+  },
+  {
+   "up": "71081",
+   "route": "BSR-DIVA",
+   "down": "71082",
+   "down_route": "DDCL-BOR"
+  },
+  {
+   "up": "71401",
+   "route": "DD-BRMT",
+   "down": "71402",
+   "down_route": "BRMT-PUNE"
+  },
+  {
+   "up": "71403",
+   "route": "PUNE-DD",
+   "down": "71404",
+   "down_route": "BRMT-PUNE"
+  },
+  {
+   "up": "74021",
+   "route": "DLI-SRE",
+   "down": "74022",
+   "down_route": "SMQL-DLI"
+  },
+  {
+   "up": "74023",
+   "route": "DLI-SMQL",
+   "down": "74024",
+   "down_route": "SRE-DLI"
+  },
+  {
+   "up": "74031",
+   "route": "GHH-FN",
+   "down": "74032",
+   "down_route": "FN-DEE"
+  },
+  {
+   "up": "74033",
+   "route": "DEE-FN",
+   "down": "74034",
+   "down_route": "FN-GHH"
+  },
+  {
+   "up": "74035",
+   "route": "GHH-FN",
+   "down": "74036",
+   "down_route": "FN-DEE"
+  },
+  {
+   "up": "74037",
+   "route": "DEE-FN",
+   "down": "74038",
+   "down_route": "FN-GHH"
+  },
+  {
+   "up": "74613",
+   "route": "BDGM-BRML",
+   "down": "74614",
+   "down_route": "BRML-BAHL"
+  },
+  {
+   "up": "74615",
+   "route": "BAHL-BRML",
+   "down": "74616",
+   "down_route": "BRML-BDGM"
+  },
+  {
+   "up": "74683",
+   "route": "KEMK-BGTN",
+   "down": "74684",
+   "down_route": "ASR-KEMK"
+  },
+  {
+   "up": "74687",
+   "route": "KEMK-ASR",
+   "down": "74688",
+   "down_route": "BGTN-KEMK"
+  },
+  {
+   "up": "75009",
+   "route": "SV-CPJ",
+   "down": "75010",
+   "down_route": "CPJ-THE"
+  },
+  {
+   "up": "75011",
+   "route": "THE-GKP",
+   "down": "75012",
+   "down_route": "GKP-SV"
+  },
+  {
+   "up": "75227",
+   "route": "SPJ-RXL",
+   "down": "75228",
+   "down_route": "RXL-DBG"
+  },
+  {
+   "up": "75229",
+   "route": "DBG-RXL",
+   "down": "75230",
+   "down_route": "RXL-SPJ"
+  },
+  {
+   "up": "75901",
+   "route": "TSK-LEDO",
+   "down": "75902",
+   "down_route": "LEDO-DBRT"
+  },
+  {
+   "up": "75903",
+   "route": "DBRT-LEDO",
+   "down": "75904",
+   "down_route": "LEDO-TSK"
+  },
+  {
+   "up": "75905",
+   "route": "TSK-DBRT",
+   "down": "75906",
+   "down_route": "DBRT-LEDO"
+  },
+  {
+   "up": "75907",
+   "route": "LEDO-DBRT",
+   "down": "75908",
+   "down_route": "DBRT-TSK"
+  },
+  {
+   "up": "76829",
+   "route": "TJ-TPJ",
+   "down": "76830",
+   "down_route": "KKDI-TPJ"
+  },
+  {
+   "up": "77201",
+   "route": "BZA-GDV",
+   "down": "77202",
+   "down_route": "GDV-NS"
+  },
+  {
+   "up": "77205",
+   "route": "NS-BVRT",
+   "down": "77206",
+   "down_route": "BVRM-BZA"
+  },
+  {
+   "up": "77211",
+   "route": "GDV-MTM",
+   "down": "77212",
+   "down_route": "MTM-BZA"
+  },
+  {
+   "up": "77215",
+   "route": "BZA-MTM",
+   "down": "77216",
+   "down_route": "MTM-GDV"
+  },
+  {
+   "up": "77221",
+   "route": "BZA-GNT",
+   "down": "77222",
+   "down_route": "GNT-RAL"
+  },
+  {
+   "up": "77229",
+   "route": "RAL-GNT",
+   "down": "77230",
+   "down_route": "GNT-BZA"
+  },
+  {
+   "up": "77231",
+   "route": "BZA-BVRM",
+   "down": "77232",
+   "down_route": "BVRM-GDV"
+  },
+  {
+   "up": "77233",
+   "route": "BVRM-NS",
+   "down": "77234",
+   "down_route": "MTM-GDV"
+  },
+  {
+   "up": "77245",
+   "route": "GNT-TEL",
+   "down": "77246",
+   "down_route": "TEL-RAL"
+  },
+  {
+   "up": "77247",
+   "route": "RAL-TEL",
+   "down": "77248",
+   "down_route": "TEL-MRK"
+  },
+  {
+   "up": "77249",
+   "route": "MRK-GNT",
+   "down": "77250",
+   "down_route": "GNT-TEL"
+  },
+  {
+   "up": "77263",
+   "route": "BZA-GDV",
+   "down": "77264",
+   "down_route": "GDV-NS"
+  },
+  {
+   "up": "77267",
+   "route": "BVRM-GDV",
+   "down": "77268",
+   "down_route": "GDV-BZA"
+  },
+  {
+   "up": "77281",
+   "route": "BZA-TEL",
+   "down": "77282",
+   "down_route": "TEL-GNT"
+  },
+  {
+   "up": "77285",
+   "route": "GNT-TEL",
+   "down": "77286",
+   "down_route": "TEL-BZA"
+  },
+  {
+   "up": "77287",
+   "route": "BZA-TEL",
+   "down": "77288",
+   "down_route": "TEL-GNT"
+  },
+  {
+   "up": "77289",
+   "route": "GNT-BZA",
+   "down": "77290",
+   "down_route": "TEL-GNT"
+  },
+  {
+   "up": "77297",
+   "route": "GNT-MCLA",
+   "down": "77298",
+   "down_route": "MCLA-BVRM"
+  },
+  {
+   "up": "77415",
+   "route": "KRNT-GTL",
+   "down": "77416",
+   "down_route": "GTL-BAY"
+  },
+  {
+   "up": "77417",
+   "route": "BAY-GTL",
+   "down": "77418",
+   "down_route": "GTL-HUP"
+  },
+  {
+   "up": "77603",
+   "route": "SC-MOB",
+   "down": "77604",
+   "down_route": "BMO-FM"
+  },
+  {
+   "up": "77605",
+   "route": "FM-BMO",
+   "down": "77606",
+   "down_route": "MOB-SC"
+  },
+  {
+   "up": "77675",
+   "route": "KCG-MRGA",
+   "down": "77676",
+   "down_route": "MRGA-PGRL"
+  },
+  {
+   "up": "77677",
+   "route": "PGRL-MRGA",
+   "down": "77678",
+   "down_route": "MRGA-KCG"
+  },
+  {
+   "up": "78013",
+   "route": "BLS-BPO",
+   "down": "78014",
+   "down_route": "BGY-BPO"
+  },
+  {
+   "up": "78015",
+   "route": "BPO-BGY",
+   "down": "78016",
+   "down_route": "BPO-BLS"
+  },
+  {
+   "up": "78017",
+   "route": "BLS-BPO",
+   "down": "78018",
+   "down_route": "BGY-BPO"
+  },
+  {
+   "up": "78019",
+   "route": "BPO-BGY",
+   "down": "78020",
+   "down_route": "BPO-ROP"
+  },
+  {
+   "up": "78815",
+   "route": "R-GUDM",
+   "down": "78816",
+   "down_route": "DRZ-R"
+  },
+  {
+   "up": "78817",
+   "route": "DURG-DRZ",
+   "down": "78818",
+   "down_route": "GUDM-DURG"
+  },
+  {
+   "up": "78825",
+   "route": "DRZ-DURG",
+   "down": "78826",
+   "down_route": "DRZ-DURG"
+  },
+  {
+   "up": "79445",
+   "route": "WKR-RJT",
+   "down": "79446",
+   "down_route": "MVI-WKR"
+  },
+  {
+   "up": "79453",
+   "route": "WKR-MVI",
+   "down": "79454",
+   "down_route": "RJT-WKR"
+  },
+  {
+   "up": "93001",
+   "route": "VR-DRD",
+   "down": "93002",
+   "down_route": "DRD-ADH"
+  },
+  {
+   "up": "93007",
+   "route": "CCG-DRD",
+   "down": "93008",
+   "down_route": "DRD-BVI"
+  },
+  {
+   "up": "93009",
+   "route": "ADH-DRD",
+   "down": "93010",
+   "down_route": "DRD-VR"
+  },
+  {
+   "up": "93013",
+   "route": "BVI-DRD",
+   "down": "93014",
+   "down_route": "DRD-VR"
+  },
+  {
+   "up": "93019",
+   "route": "VR-DRD",
+   "down": "93020",
+   "down_route": "DRD-DDR"
+  },
+  {
+   "up": "93021",
+   "route": "VR-DRD",
+   "down": "93022",
+   "down_route": "DRD-DDR"
+  },
+  {
+   "up": "93027",
+   "route": "DDR-DRD",
+   "down": "93028",
+   "down_route": "DRD-CCG"
+  },
+  {
+   "up": "93029",
+   "route": "DDR-DRD",
+   "down": "93030",
+   "down_route": "DRD-CCG"
+  },
+  {
+   "up": "93033",
+   "route": "CCG-DRD",
+   "down": "93034",
+   "down_route": "DRD-VR"
+  },
+  {
+   "up": "93103",
+   "route": "CCG-DRD",
+   "down": "93104",
+   "down_route": "DRD-VR"
+  },
+  {
+   "up": "96003",
+   "route": "KYN-PDI",
+   "down": "96004",
+   "down_route": "PDI-KJT"
+  },
+  {
+   "up": "96113",
+   "route": "KYN-KJT",
+   "down": "96114",
+   "down_route": "KJT-CSMT"
+  },
+  {
+   "up": "96115",
+   "route": "KYN-KJT",
+   "down": "96116",
+   "down_route": "KJT-CSMT"
+  },
+  {
+   "up": "96335",
+   "route": "KYN-ABH",
+   "down": "96336",
+   "down_route": "ABH-CSMT"
+  },
+  {
+   "up": "96657",
+   "route": "CSMT-TLA",
+   "down": "96658",
+   "down_route": "TLA-KYN"
+  },
+  {
+   "up": "97033",
+   "route": "TNA-KYN",
+   "down": "97034",
+   "down_route": "KYN-CSMT"
+  },
+  {
+   "up": "97055",
+   "route": "CSMT-KYN",
+   "down": "97056",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97073",
+   "route": "TNA-KYN",
+   "down": "97074",
+   "down_route": "KYN-CSMT"
+  },
+  {
+   "up": "97085",
+   "route": "CSMT-KYN",
+   "down": "97086",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97093",
+   "route": "CSMT-KYN",
+   "down": "97094",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97117",
+   "route": "CSMT-KYN",
+   "down": "97118",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97129",
+   "route": "CSMT-KYN",
+   "down": "97130",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97149",
+   "route": "CSMT-KYN",
+   "down": "97150",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "97151",
+   "route": "CSMT-KYN",
+   "down": "97152",
+   "down_route": "KYN-TNA"
+  },
+  {
+   "up": "98013",
+   "route": "VSH-PNVL",
+   "down": "98014",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98017",
+   "route": "CSMT-PNVL",
+   "down": "98018",
+   "down_route": "PNVL-VDLR"
+  },
+  {
+   "up": "98021",
+   "route": "VSH-PNVL",
+   "down": "98022",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98025",
+   "route": "CSMT-PNVL",
+   "down": "98026",
+   "down_route": "PNVL-VDLR"
+  },
+  {
+   "up": "98039",
+   "route": "CSMT-PNVL",
+   "down": "98040",
+   "down_route": "PNVL-VDLR"
+  },
+  {
+   "up": "98051",
+   "route": "VDLR-PNVL",
+   "down": "98052",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98083",
+   "route": "VDLR-PNVL",
+   "down": "98084",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98103",
+   "route": "VDLR-PNVL",
+   "down": "98104",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98149",
+   "route": "VDLR-PNVL",
+   "down": "98150",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98165",
+   "route": "CSMT-PNVL",
+   "down": "98166",
+   "down_route": "PNVL-VSH"
+  },
+  {
+   "up": "98167",
+   "route": "VDLR-PNVL",
+   "down": "98168",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98173",
+   "route": "VDLR-PNVL",
+   "down": "98174",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98177",
+   "route": "VDLR-PNVL",
+   "down": "98178",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98181",
+   "route": "VDLR-PNVL",
+   "down": "98182",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98187",
+   "route": "VDLR-PNVL",
+   "down": "98188",
+   "down_route": "PNVL-CSMT"
+  },
+  {
+   "up": "98195",
+   "route": "CSMT-PNVL",
+   "down": "98196",
+   "down_route": "PNVL-BEPR"
+  },
+  {
+   "up": "98199",
+   "route": "CSMT-PNVL",
+   "down": "98200",
+   "down_route": "PNVL-VSH"
+  },
+  {
+   "up": "98207",
+   "route": "CSMT-PNVL",
+   "down": "98208",
+   "down_route": "PNVL-BEPR"
+  },
+  {
+   "up": "98213",
+   "route": "CSMT-PNVL",
+   "down": "98214",
+   "down_route": "PNVL-BEPR"
+  },
+  {
+   "up": "98309",
+   "route": "VDLR-BEPR",
+   "down": "98310",
+   "down_route": "BEPR-CSMT"
+  },
+  {
+   "up": "98321",
+   "route": "VDLR-BEPR",
+   "down": "98322",
+   "down_route": "BEPR-CSMT"
+  },
+  {
+   "up": "98329",
+   "route": "VDLR-BEPR",
+   "down": "98330",
+   "down_route": "BEPR-CSMT"
+  },
+  {
+   "up": "98333",
+   "route": "CSMT-BEPR",
+   "down": "98334",
+   "down_route": "BEPR-VDLR"
+  },
+  {
+   "up": "98337",
+   "route": "CSMT-BEPR",
+   "down": "98338",
+   "down_route": "BEPR-VDLR"
+  },
+  {
+   "up": "98339",
+   "route": "CSMT-BEPR",
+   "down": "98340",
+   "down_route": "BEPR-VDLR"
+  },
+  {
+   "up": "98355",
+   "route": "VDLR-BEPR",
+   "down": "98356",
+   "down_route": "BEPR-CSMT"
+  },
+  {
+   "up": "98363",
+   "route": "CSMT-BEPR",
+   "down": "98364",
+   "down_route": "BEPR-VDLR"
+  },
+  {
+   "up": "98367",
+   "route": "VDLR-BEPR",
+   "down": "98368",
+   "down_route": "BEPR-CSMT"
+  },
+  {
+   "up": "98507",
+   "route": "VDLR-VSH",
+   "down": "98508",
+   "down_route": "VSH-CSMT"
+  },
+  {
+   "up": "98513",
+   "route": "CSMT-VSH",
+   "down": "98514",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98527",
+   "route": "VDLR-VSH",
+   "down": "98528",
+   "down_route": "VSH-CSMT"
+  },
+  {
+   "up": "98537",
+   "route": "CSMT-VSH",
+   "down": "98538",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98545",
+   "route": "CSMT-VSH",
+   "down": "98546",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98557",
+   "route": "CSMT-VSH",
+   "down": "98558",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98561",
+   "route": "CSMT-VSH",
+   "down": "98562",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98569",
+   "route": "CSMT-VSH",
+   "down": "98570",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98577",
+   "route": "CSMT-VSH",
+   "down": "98578",
+   "down_route": "VSH-VDLR"
+  },
+  {
+   "up": "98603",
+   "route": "CSMT-MNKD",
+   "down": "98604",
+   "down_route": "CMBR-CSMT"
+  },
+  {
+   "up": "98901",
+   "route": "PNVL-VDLR",
+   "down": "98902",
+   "down_route": "RVJ-PNVL"
+  },
+  {
+   "up": "98903",
+   "route": "PNVL-VDLR",
+   "down": "98904",
+   "down_route": "RVJ-PNVL"
+  },
+  {
+   "up": "98905",
+   "route": "PNVL-VDLR",
+   "down": "98906",
+   "down_route": "RVJ-PNVL"
+  },
+  {
+   "up": "98907",
+   "route": "PNVL-VDLR",
+   "down": "98908",
+   "down_route": "RVJ-PNVL"
+  },
+  {
+   "up": "98909",
+   "route": "PNVL-VDLR",
+   "down": "98910",
+   "down_route": "RVJ-PNVL"
+  },
+  {
+   "up": "98911",
+   "route": "PNVL-VDLR",
+   "down": "98912",
+   "down_route": "RVJ-PNVL"
+  }
+ ],
+ "sources": [
+  {
+   "number": "04853",
+   "ours": "RTGH-CUR",
+   "open": "DNA-MTD",
+   "name": "RTGH CUR SPL",
+   "open_name": "Rewari Degana Merta Special"
+  },
+  {
+   "number": "04854",
+   "ours": "CUR-RTGH",
+   "open": "MTD-DNA",
+   "name": "CUR RTGH SPL",
+   "open_name": "Degana Merta Special"
+  },
+  {
+   "number": "11017",
+   "ours": "LTT-KIK",
+   "open": "DR-YPR",
+   "name": "LTT-KIK WEEK",
+   "open_name": "Chalukya Express"
+  },
+  {
+   "number": "11025",
+   "ours": "BSL-PUNE",
+   "open": "MMR-PUNE",
+   "name": "BSL-PUNE EXP",
+   "open_name": "Manmad Pune Express(Via Nasik)"
+  },
+  {
+   "number": "11026",
+   "ours": "PUNE-BSL",
+   "open": "PUNE-MMR",
+   "name": "PUNE-BSL EXP",
+   "open_name": "Pune Manmad Express"
+  },
+  {
+   "number": "05305",
+   "ours": "CPA-FBD",
+   "open": "FBD-CPA",
+   "name": "CPA-FBD EXP",
+   "open_name": "Farrukhabad-KanpurAnwarganj Passenger"
+  },
+  {
+   "number": "05306",
+   "ours": "FBD-CPA",
+   "open": "CPA-FBD",
+   "name": "FBD- CPA EXP",
+   "open_name": "KanpurAnwarganj-Farrukhabad Special"
+  },
+  {
+   "number": "06002",
+   "ours": "TEN-MS",
+   "open": "QLN-MAS",
+   "name": "TEN - MS SPE",
+   "open_name": "Kollam-Chennai Central SF Special"
+  },
+  {
+   "number": "06006",
+   "ours": "ERS-MAS",
+   "open": "QLN-MAS",
+   "name": "ERS-MAS SPL",
+   "open_name": "Kollam-Chennai Central SF Special"
+  },
+  {
+   "number": "06009",
+   "ours": "SRC-PDY",
+   "open": "MAS-QLN",
+   "name": "SRC-PDY SPL",
+   "open_name": "Chennai CentralKollam SF Special"
+  },
+  {
+   "number": "06594",
+   "ours": "BYPL-WFD",
+   "open": "HSRA-YPR",
+   "name": "BYPL-WFD DEM",
+   "open_name": "Hosur-Yesvantpur Passenger Special"
+  },
+  {
+   "number": "07603",
+   "ours": "KCG-KJM",
+   "open": "KCG-KMC",
+   "name": "KCG-KJM HSP",
+   "open_name": "Kacheguda Kamareddi Special"
+  },
+  {
+   "number": "07607",
+   "ours": "NED-TPTY",
+   "open": "SC-MCI",
+   "name": "NED-TPTY HOL",
+   "open_name": "Secunderabad - Mancherial Special"
+  },
+  {
+   "number": "07608",
+   "ours": "TPTY-NED",
+   "open": "MCI-SC",
+   "name": "TPTY-NED",
+   "open_name": "Mancherial - Secunderabad Special"
+  },
+  {
+   "number": "08567",
+   "ours": "VSKP-QLN",
+   "open": "VSKP-SNSI",
+   "name": "VSKP-QLN BI-",
+   "open_name": "Visakhapatnam Sainagar Shirdi special"
+  },
+  {
+   "number": "08568",
+   "ours": "QLN-VSKP",
+   "open": "SNSI-VSKP",
+   "name": "QLN-VSKP BI-",
+   "open_name": "Shirdi-Visakhapatnam Weekly Special"
+  },
+  {
+   "number": "13410",
+   "ours": "JMP-MLDT",
+   "open": "BGP-MLDT",
+   "name": "JMP-MLDT INT",
+   "open_name": "InterCity Express"
+  },
+  {
+   "number": "09621",
+   "ours": "AII-BDTS",
+   "open": "AII-JP",
+   "name": "AII BDTS SF",
+   "open_name": "Ajmer Jaipur SF Special"
+  },
+  {
+   "number": "09622",
+   "ours": "BDTS-AII",
+   "open": "JP-AII",
+   "name": "BDTS AII SF",
+   "open_name": "Jaipur Ajmer SF Special"
+  },
+  {
+   "number": "09721",
+   "ours": "JP-UDZ",
+   "open": "JP-DEE",
+   "name": "JP UDZ SF SP",
+   "open_name": "Jaipur Delhi Sarai Rohilla SF Special"
+  },
+  {
+   "number": "09761",
+   "ours": "SGNR-SOG",
+   "open": "APH-SOG",
+   "name": "SGNR-SOG SPL",
+   "open_name": "Surathgarh Anupgarh Passenger"
+  },
+  {
+   "number": "11011",
+   "ours": "LTT-NED",
+   "open": "CSTM-KOP",
+   "name": "LTT-NED EXPR",
+   "open_name": "Mahalaxmi Express"
+  },
+  {
+   "number": "11012",
+   "ours": "NED-LTT",
+   "open": "KOP-CSTM",
+   "name": "NED-LTT  EXP",
+   "open_name": "Mahalaxmi Express"
+  },
+  {
+   "number": "11018",
+   "ours": "KIK-LTT",
+   "open": "YPR-DR",
+   "name": "KARAIKAL LTT",
+   "open_name": "Chalukya Express"
+  },
+  {
+   "number": "12072",
+   "ours": "J-DR",
+   "open": "AWB-CSTM",
+   "name": "JANSHATABDI",
+   "open_name": "Aurangabad Mumbai Jan Shatabdi"
+  },
+  {
+   "number": "12081",
+   "ours": "CAN-TVC",
+   "open": "CLT-TVC",
+   "name": "CAN - TVC JA",
+   "open_name": "Kozhikode - Trivandrum Jan Shatabdi"
+  },
+  {
+   "number": "12082",
+   "ours": "TVC-CAN",
+   "open": "TVC-CLT",
+   "name": "TVC - CAN JA",
+   "open_name": "Trivandrum-Kozhikode Jan Shatabdi"
+  },
+  {
+   "number": "51817",
+   "ours": "KURJ-JHS",
+   "open": "AF-BKI",
+   "name": "KURJ JHANSI",
+   "open_name": "Agra Fort Bandikui Pass"
+  },
+  {
+   "number": "12194",
+   "ours": "JBP-YPR",
+   "open": "PBH-BPL",
+   "name": "JBP-YPR WEEK",
+   "open_name": "Partapgarh Bhopal SuperFast Express"
+  },
+  {
+   "number": "12344",
+   "ours": "NJP-SDAH",
+   "open": "HDB-SDAH",
+   "name": "DARJEELING M",
+   "open_name": "Darjeeling Mail"
+  },
+  {
+   "number": "12377",
+   "ours": "SDAH-NOQ",
+   "open": "SDAH-NJP",
+   "name": "PADATIK EXP",
+   "open_name": "Padatik Express"
+  },
+  {
+   "number": "12378",
+   "ours": "NOQ-SDAH",
+   "open": "NJP-SDAH",
+   "name": "PADATIK EXP",
+   "open_name": "Padatik Express"
+  },
+  {
+   "number": "12383",
+   "ours": "SDAH-ASN",
+   "open": "HWH-DHN",
+   "name": "SDAH-ASN INT",
+   "open_name": "Howrah-Dhanbad AC DD Express"
+  },
+  {
+   "number": "12384",
+   "ours": "ASN-SDAH",
+   "open": "DHN-HWH",
+   "name": "INTERCITY EX",
+   "open_name": "Dhanbad-Howrah AC DD Express"
+  },
+  {
+   "number": "12757",
+   "ours": "SC-SKZR",
+   "open": "TPTY-CBE",
+   "name": "SC-SKZR EXP",
+   "open_name": "Tirupati-Coimbatore Intercity Express"
+  },
+  {
+   "number": "12758",
+   "ours": "SKZR-SC",
+   "open": "CBE-TPTY",
+   "name": "SKZR-SC  EXP",
+   "open_name": "Coimbatore-Tirupati (Triweekly) SF Intercity Expre"
+  },
+  {
+   "number": "12455",
+   "ours": "DEE-BKN",
+   "open": "DEE-SGNR",
+   "name": "DEE- BKN EXP",
+   "open_name": "DelhiSaraiRohilla-ShriGanganagar AC SF Express"
+  },
+  {
+   "number": "12456",
+   "ours": "BKN-DEE",
+   "open": "SGNR-DEE",
+   "name": "BKN-DEE  EXP",
+   "open_name": "ShriGanganagar-DelhiSaraiRohilla AC SF Express"
+  },
+  {
+   "number": "12468",
+   "ours": "JP-JSM",
+   "open": "JP-BKN",
+   "name": "LEELAN EXP",
+   "open_name": "Jaipur Bikaner InterCity Express"
+  },
+  {
+   "number": "12472",
+   "ours": "SVDK-BDTS",
+   "open": "JAT-BDTS",
+   "name": "SWARAJ EXPRE",
+   "open_name": "Jammu Tawi - Mumbai Bandra (T.) SF Swaraj Express"
+  },
+  {
+   "number": "12475",
+   "ours": "HAPA-SVDK",
+   "open": "HAPA-JAT",
+   "name": "HAPA JAT EXP",
+   "open_name": "Hapa - Jammu Tawi Sarvodaya SF Express"
+  },
+  {
+   "number": "12476",
+   "ours": "SVDK-HAPA",
+   "open": "JAT-HAPA",
+   "name": "SARVODAYA EX",
+   "open_name": "Jammu Tawi - Hapa Sarvodaya SF Express"
+  },
+  {
+   "number": "12477",
+   "ours": "JAM-SVDK",
+   "open": "JAM-JAT",
+   "name": "JAM SVDK EXP",
+   "open_name": "Jamnagar - Jammu Tawi SF Sindhu Express"
+  },
+  {
+   "number": "12461",
+   "ours": "JU-SBT",
+   "open": "DLI-JU",
+   "name": "Jodhpur - Sabarmati Junction Vande Bharat",
+   "open_name": "Mandore Express"
+  },
+  {
+   "number": "12462",
+   "ours": "SBT-JU",
+   "open": "JU-DLI",
+   "name": "Sabarmati Junction - Jodhpur Vande Bharat",
+   "open_name": "Mandore Express"
+  },
+  {
+   "number": "12473",
+   "ours": "ADI-SVDK",
+   "open": "ADI-JAT",
+   "name": "SARVODAYA EX",
+   "open_name": "Sarvodaya SF Express"
+  },
+  {
+   "number": "12474",
+   "ours": "SVDK-ADI",
+   "open": "JAT-ADI",
+   "name": "SARVODAYA EX",
+   "open_name": "Sarvodaya SF Express"
+  },
+  {
+   "number": "12478",
+   "ours": "SVDK-JAM",
+   "open": "JAT-JAM",
+   "name": "SVDK- JAMNAG",
+   "open_name": "Jammu Tawi - Jamnagar (Weekly) Sindhu SF Express"
+  },
+  {
+   "number": "12493",
+   "ours": "PUNE-NZM",
+   "open": "SBC-NZM",
+   "name": "PUNE-NZM AC",
+   "open_name": "Bangalore-Hazrat Nizammudin Rajdhani Express"
+  },
+  {
+   "number": "12494",
+   "ours": "NZM-PUNE",
+   "open": "NZM-SBC",
+   "name": "NZM-PUNE AC",
+   "open_name": "Hazrat Nizamuddin-Bangalore Rajdhani Express"
+  },
+  {
+   "number": "12502",
+   "ours": "NDLS-GHY",
+   "open": "NDLS-SCL",
+   "name": "POORVATTAR S",
+   "open_name": "NEW DELHI - GUWAHATI Poorvottar Sampark Kranti Exp"
+  },
+  {
+   "number": "12507",
+   "ours": "TVC-SCL",
+   "open": "TVC-GHY",
+   "name": "TVC - SCL EX",
+   "open_name": "TRIVANDRUM - GUWAHATI SF Exp"
+  },
+  {
+   "number": "12508",
+   "ours": "SCL-TVC",
+   "open": "GHY-TVC",
+   "name": "SCL - TVC EX",
+   "open_name": "GUWAHATI - TRIVANDRUM SF Exp"
+  },
+  {
+   "number": "12527",
+   "ours": "RMR-CDG",
+   "open": "CSTM-LUR",
+   "name": "RMR-CDG - WE",
+   "open_name": "Mumbai CST-Latur Superfast Express."
+  },
+  {
+   "number": "12537",
+   "ours": "MFP-MUV",
+   "open": "MKI-MUV",
+   "name": "MANDUADIH EX",
+   "open_name": "Bapudham Express"
+  },
+  {
+   "number": "12538",
+   "ours": "MUV-MFP",
+   "open": "MUV-MKI",
+   "name": "MUV MFP EXPR",
+   "open_name": "Bapudham Express"
+  },
+  {
+   "number": "12515",
+   "ours": "TVC-SCL",
+   "open": "TVC-GHY",
+   "name": "TVC - SCL EX",
+   "open_name": "RIVANDRUM - GUWAHATI Exp"
+  },
+  {
+   "number": "12516",
+   "ours": "SCL-TVC",
+   "open": "GHY-TVC",
+   "name": "SCL -TVC EXP",
+   "open_name": "GUWAHATI - TRIVANDRUM CENTRAL EXP"
+  },
+  {
+   "number": "12525",
+   "ours": "KOAA-DBRG",
+   "open": "CSTM-PUNE",
+   "name": "KOAA - DBRG",
+   "open_name": "Indrayani SF Express"
+  },
+  {
+   "number": "12526",
+   "ours": "DBRG-KOAA",
+   "open": "PUNE-CSTM",
+   "name": "DBRG - KOAA",
+   "open_name": "Indrayani SF Express"
+  },
+  {
+   "number": "12529",
+   "ours": "PPTA-LJN",
+   "open": "HBJ-JBP",
+   "name": "PPTA LJN S F",
+   "open_name": "Bhopal-Jabalpur Intercity Express"
+  },
+  {
+   "number": "12530",
+   "ours": "LJN-PPTA",
+   "open": "JBP-HBJ",
+   "name": "LJN PPTA S F",
+   "open_name": "Jabalpur-Bhopal Intercity"
+  },
+  {
+   "number": "12572",
+   "ours": "ANVT-GKP",
+   "open": "SSPN-HWH",
+   "name": "ANVT-GKP HAM",
+   "open_name": "Prashanti Nilayam Howrah SF Express"
+  },
+  {
+   "number": "12581",
+   "ours": "MUV-NDLS",
+   "open": "PUNE-BBS",
+   "name": "MUV-NDLS-SUP",
+   "open_name": "Pune Bhubaneshwar Express"
+  },
+  {
+   "number": "12582",
+   "ours": "NDLS-MUV",
+   "open": "BBS-PUNE",
+   "name": "NDLS-MUV-SUP",
+   "open_name": "Bhubaneshwar-Pune Express"
+  },
+  {
+   "number": "12605",
+   "ours": "MS-KKDI",
+   "open": "MS-TPJ",
+   "name": "MS-KKDI PALL",
+   "open_name": "Pallavan Superfast Express"
+  },
+  {
+   "number": "12606",
+   "ours": "KKDI-MS",
+   "open": "TPJ-MS",
+   "name": "KKDI-MS PALL",
+   "open_name": "Pallavan Superfast Express"
+  },
+  {
+   "number": "12562",
+   "ours": "NDLS-JYG",
+   "open": "NDLS-DBG",
+   "name": "SWATANTRTA S",
+   "open_name": "Swatantrata Sainani Express"
+  },
+  {
+   "number": "12654",
+   "ours": "TPJ-MS",
+   "open": "MAQ-TPJ",
+   "name": "ROCKFORT EXP",
+   "open_name": "Mangalore Tiruchirappalli Weekly Superfast Express"
+  },
+  {
+   "number": "15605",
+   "ours": "FKG-DBRG",
+   "open": "GHY-MXN",
+   "name": "KYQ-DBRG IC",
+   "open_name": "Jorhat Town InterCity Express"
+  },
+  {
+   "number": "12687",
+   "ours": "MDU-DDN",
+   "open": "MAS-DDN",
+   "name": "MDU-DDN/CDG",
+   "open_name": "Chennai Dehradun Express"
+  },
+  {
+   "number": "12688",
+   "ours": "DDN-MDU",
+   "open": "DDN-MAS",
+   "name": "DDN/CDG-MAS",
+   "open_name": "Dehradun Chennai Express"
+  },
+  {
+   "number": "12750",
+   "ours": "SC-MTM",
+   "open": "LTT-VSKP",
+   "name": "MACHILIPATNA",
+   "open_name": "Mumbai LTT-Visakhapatnam SF Express"
+  },
+  {
+   "number": "55010",
+   "ours": "BTT-CPR",
+   "open": "CPR-BTT",
+   "name": "CPR-BTT PASS",
+   "open_name": "Chhapra Bhatni Passenger"
+  },
+  {
+   "number": "12831",
+   "ours": "BKSC-BBS",
+   "open": "DHN-BBS",
+   "name": "BKSC-BBS GAR",
+   "open_name": "DHANBAD - BHUBANESWAR Garib Rath Exp"
+  },
+  {
+   "number": "12832",
+   "ours": "BBS-BKSC",
+   "open": "BBS-DHN",
+   "name": "BBS-BKSC GAR",
+   "open_name": "BHUBANESWAR - DHANBAD Garib Rath Exp"
+  },
+  {
+   "number": "12891",
+   "ours": "BGY-BBS",
+   "open": "BPO-BBS",
+   "name": "BGY BBS EXPR",
+   "open_name": "Baripada- Bhubaneswar Express"
+  },
+  {
+   "number": "12892",
+   "ours": "BBS-BGY",
+   "open": "BBS-BPO",
+   "name": "BBS BGY EXPR",
+   "open_name": "Bhubaneswar Baripada SF Express"
+  },
+  {
+   "number": "12919",
+   "ours": "INDB-SVDK",
+   "open": "INDB-JAT",
+   "name": "MALWA EXPRES",
+   "open_name": "Malwa Express"
+  },
+  {
+   "number": "12920",
+   "ours": "SVDK-INDB",
+   "open": "JAT-INDB",
+   "name": "MALWA EXPRES",
+   "open_name": "Malwa Express"
+  },
+  {
+   "number": "12991",
+   "ours": "UDZ-JP",
+   "open": "UDZ-AII",
+   "name": "UDZ JP SF EX",
+   "open_name": "Udaipur-Ajmer Express"
+  },
+  {
+   "number": "12992",
+   "ours": "JP-UDZ",
+   "open": "AII-UDZ",
+   "name": "JP UDZ SF EX",
+   "open_name": "Ajmer Udaipur Express"
+  },
+  {
+   "number": "12941",
+   "ours": "BVC-ASN",
+   "open": "ADI-ASN",
+   "name": "BVC ASANSOL",
+   "open_name": "Ahmedabad-Asansol (Weekly) SF Parasnath Express"
+  },
+  {
+   "number": "12942",
+   "ours": "ASN-BVC",
+   "open": "ASN-ADI",
+   "name": "PARASNATH EX",
+   "open_name": "Asansol Ahmedabad (Weekly) SF Express"
+  },
+  {
+   "number": "13109",
+   "ours": "KOAA-GEDE",
+   "open": "KOAA-DHCA",
+   "name": "KOL-DHAKA MA",
+   "open_name": "Maitree Express IR"
+  },
+  {
+   "number": "13110",
+   "ours": "GEDE-KOAA",
+   "open": "DHCA-KOAA",
+   "name": "DHAKA-KOLKAT",
+   "open_name": "Maitree Express"
+  },
+  {
+   "number": "13008",
+   "ours": "SGNR-HWH",
+   "open": "MGS-HWH",
+   "name": "U A TOOFAN E",
+   "open_name": "Udyan Abha Toofan Express"
+  },
+  {
+   "number": "13117",
+   "ours": "KOAA-LGL",
+   "open": "KOAA-BPC",
+   "name": "KOAA LGL EXP",
+   "open_name": "Kolkata Berhampore Court Express"
+  },
+  {
+   "number": "13118",
+   "ours": "LGL-KOAA",
+   "open": "BPC-KOAA",
+   "name": "LGL KOAA EXP",
+   "open_name": "Berhampore Court Kolkata Express"
+  },
+  {
+   "number": "13237",
+   "ours": "PNBE-KOTA",
+   "open": "PNBE-MTJ",
+   "name": "PNBE- KOTA",
+   "open_name": "Patna Mathura Express"
+  },
+  {
+   "number": "13238",
+   "ours": "KOTA-PNBE",
+   "open": "MTJ-PNBE",
+   "name": "KOTA - PNBE",
+   "open_name": "Mathura Patna Express"
+  },
+  {
+   "number": "13239",
+   "ours": "PNBE-KOTA",
+   "open": "PNBE-MTJ",
+   "name": "PNBE-KOTA EX",
+   "open_name": "Patna Mathura Express"
+  },
+  {
+   "number": "13240",
+   "ours": "KOTA-PNBE",
+   "open": "MTJ-PNBE",
+   "name": "KOTA - PNBE",
+   "open_name": "Mathura Patna Express"
+  },
+  {
+   "number": "13243",
+   "ours": "PNBE-BBU",
+   "open": "PNBE-DOS",
+   "name": "PNBE-GAYA -B",
+   "open_name": "Patna Dehri On Sone InterCity Express"
+  },
+  {
+   "number": "13244",
+   "ours": "BBU-PNBE",
+   "open": "DOS-PNBE",
+   "name": "BBU-GAYA-PNB",
+   "open_name": "Dehri On Sone Patna InterCity Express"
+  },
+  {
+   "number": "14004",
+   "ours": "NDLS-MLDT",
+   "open": "NDLS-NFK",
+   "name": "NDLS-MLDT EX",
+   "open_name": "New Delhi-New Farakka Express"
+  },
+  {
+   "number": "14007",
+   "ours": "RXL-ANVT",
+   "open": "MFP-DLI",
+   "name": "SADBHAWNA EX",
+   "open_name": "Muzaffarpur-Old Delhi Sadbhavna Express"
+  },
+  {
+   "number": "14008",
+   "ours": "ANVT-RXL",
+   "open": "DLI-MFP",
+   "name": "SADHBHAWNA E",
+   "open_name": "Old Delhi-Muzaffarpur Sadbhavana Express"
+  },
+  {
+   "number": "14011",
+   "ours": "DLI-HSX",
+   "open": "KGM-ANVT",
+   "name": "DLI-HSX EXPR",
+   "open_name": "Kathgodam-Anand Vihar AC Express"
+  },
+  {
+   "number": "14012",
+   "ours": "HSX-DLI",
+   "open": "ANVT-KGM",
+   "name": "HSX-DLI EXPR",
+   "open_name": "Anand Vihar-Kathgodam AC Express"
+  },
+  {
+   "number": "14017",
+   "ours": "RXL-ANVT",
+   "open": "MFP-DLI",
+   "name": "SADBHAWANA E",
+   "open_name": "Sadbhavna Express"
+  },
+  {
+   "number": "14018",
+   "ours": "ANVT-RXL",
+   "open": "DLI-MFP",
+   "name": "SADBHAWANA E",
+   "open_name": "Sadbhavana Expres"
+  },
+  {
+   "number": "14020",
+   "ours": "ANVT-AGTL",
+   "open": "DEE-CWA",
+   "name": "ANVT-AGTL SU",
+   "open_name": "Delhi SR Chhindwara Kanhan Valley Express"
+  },
+  {
+   "number": "14114",
+   "ours": "DDN-ALJN",
+   "open": "DDN-ALD",
+   "name": "DDN - ALD LI",
+   "open_name": "Link Express"
+  },
+  {
+   "number": "51672",
+   "ours": "STA-ET",
+   "open": "KTE-ET",
+   "name": "KTE-ET FAST",
+   "open_name": "KATNI - ITARSI Fast Passenger"
+  },
+  {
+   "number": "14126",
+   "ours": "MUR-ALD",
+   "open": "FD-ALD",
+   "name": "SARYU EXPRES",
+   "open_name": "Saryu Express"
+  },
+  {
+   "number": "14210",
+   "ours": "LKO-PRG",
+   "open": "LKO-BDL",
+   "name": "LKO - BDL IN",
+   "open_name": "Lucknow-Vindhyachal InterCity"
+  },
+  {
+   "number": "14524",
+   "ours": "UMB-BJU",
+   "open": "UMB-MFP",
+   "name": "UMB-MFP HARI",
+   "open_name": "Harihar Express"
+  },
+  {
+   "number": "14553",
+   "ours": "DLI-AADR",
+   "open": "DLI-UHL",
+   "name": "HIMACHAL EXP",
+   "open_name": "Himachal Express"
+  },
+  {
+   "number": "14554",
+   "ours": "AADR-DLI",
+   "open": "UHL-DLI",
+   "name": "HIMACHAL EXP",
+   "open_name": "Himachal Express"
+  },
+  {
+   "number": "14609",
+   "ours": "RKSH-SVDK",
+   "open": "RKSH-JAT",
+   "name": "HEMKUNT EXP",
+   "open_name": "Hemkunt Express"
+  },
+  {
+   "number": "14610",
+   "ours": "SVDK-RKSH",
+   "open": "JAT-RKSH",
+   "name": "HEMKUNT EXP",
+   "open_name": "Hemkunt Express"
+  },
+  {
+   "number": "14662",
+   "ours": "BME-JU",
+   "open": "BME-DLI",
+   "name": "BME JU EXPRE",
+   "open_name": "Barmer-Delhi MALANI Express"
+  },
+  {
+   "number": "14731",
+   "ours": "DLI-FKA",
+   "open": "DLI-BTI",
+   "name": "DLI FKA EXP",
+   "open_name": "Delhi Bhatinda Intercity Express"
+  },
+  {
+   "number": "14732",
+   "ours": "FKA-DLI",
+   "open": "BTI-DLI",
+   "name": "FKA DLI EXP",
+   "open_name": "Bhatinda Delhi Express"
+  },
+  {
+   "number": "14795",
+   "ours": "BNW-PNP",
+   "open": "BNW-KLK",
+   "name": "BNW-PNP MAIL",
+   "open_name": "Ekta Express"
+  },
+  {
+   "number": "14796",
+   "ours": "PNP-BNW",
+   "open": "KLK-BNW",
+   "name": "PNP-BNW EKTA",
+   "open_name": "Ekta Express"
+  },
+  {
+   "number": "14801",
+   "ours": "JU-INDB",
+   "open": "JU-GIMB",
+   "name": "JU INDB EXP",
+   "open_name": "Jodhpur Gandhidham Express"
+  },
+  {
+   "number": "15009",
+   "ours": "GKP-GTNR",
+   "open": "LJN-JBP",
+   "name": "GKP-GTNR-EXP",
+   "open_name": "Chitrakoot Express"
+  },
+  {
+   "number": "15013",
+   "ours": "JSM-KGM",
+   "open": "DLI-KGM",
+   "name": "RANIKHET EXP",
+   "open_name": "Ranikhet Express"
+  },
+  {
+   "number": "15014",
+   "ours": "KGM-JSM",
+   "open": "KGM-DLI",
+   "name": "RANIKHET EXP",
+   "open_name": "Ranikhet Express"
+  },
+  {
+   "number": "15097",
+   "ours": "BGP-JAT",
+   "open": "BJU-JAT",
+   "name": "AMARNATH EXP",
+   "open_name": "Barauni-Jammu Amarnath Express"
+  },
+  {
+   "number": "15098",
+   "ours": "JAT-BGP",
+   "open": "JAT-BJU",
+   "name": "AMARNATH EXP",
+   "open_name": "Jammu-Barauni Amarnath Express"
+  },
+  {
+   "number": "15283",
+   "ours": "KIR-JYG",
+   "open": "SHC-JYG",
+   "name": "KIR-JYG JANK",
+   "open_name": "Janaki Express"
+  },
+  {
+   "number": "15284",
+   "ours": "JYG-KIR",
+   "open": "JYG-SHC",
+   "name": "JYG-KIR JANK",
+   "open_name": "Janaki Express"
+  },
+  {
+   "number": "15606",
+   "ours": "DBRG-FKG",
+   "open": "MXN-GHY",
+   "name": "DBRG KYQ IC",
+   "open_name": "Guwahati InterCity Express"
+  },
+  {
+   "number": "15723",
+   "ours": "NJP-SMI",
+   "open": "NJP-DBG",
+   "name": "NJP - SMI WE",
+   "open_name": "NewJalpaiguri-Darbhanga Weekly Express"
+  },
+  {
+   "number": "15724",
+   "ours": "SMI-NJP",
+   "open": "DBG-NJP",
+   "name": "SMI - NJP WE",
+   "open_name": "Darbhanga-NewJalpaiguri Weekly Express"
+  },
+  {
+   "number": "15765",
+   "ours": "SGUJ-DBB",
+   "open": "NJP-APDJ",
+   "name": "SGUJ-DBB INT",
+   "open_name": "New Jalpaiguri Alipur Duar Intercity Express"
+  },
+  {
+   "number": "15766",
+   "ours": "DBB-SGUJ",
+   "open": "APDJ-NJP",
+   "name": "DBB - SGUJ I",
+   "open_name": "Alipur Duar-New Jalpaiguri Intercity Express"
+  },
+  {
+   "number": "15927",
+   "ours": "RNY-NTSK",
+   "open": "KYQ-DBRG",
+   "name": "RNY - NTSK E",
+   "open_name": "Kamakhya Dibrugarh Express"
+  },
+  {
+   "number": "15928",
+   "ours": "NTSK-RNY",
+   "open": "DBRG-KYQ",
+   "name": "NTSK - RNY E",
+   "open_name": "Dibrugarh Kamakhya Express"
+  },
+  {
+   "number": "16031",
+   "ours": "MAS-SVDK",
+   "open": "MAS-JAT",
+   "name": "MAS-SVDK AND",
+   "open_name": "Andaman Express"
+  },
+  {
+   "number": "16032",
+   "ours": "SVDK-MAS",
+   "open": "JAT-MAS",
+   "name": "SVDK-MAS AND",
+   "open_name": "Andaman Express"
+  },
+  {
+   "number": "16227",
+   "ours": "MYS-TLGP",
+   "open": "SBC-SMET",
+   "name": "MYS-TLGP EXP",
+   "open_name": "Bangalore-Shimoga Express"
+  },
+  {
+   "number": "16228",
+   "ours": "TLGP-MYS",
+   "open": "SMET-SBC",
+   "name": "TLGP-MYS EXP",
+   "open_name": "Shimoga-Bangalore Express"
+  },
+  {
+   "number": "14003",
+   "ours": "MLDT-NDLS",
+   "open": "NFK-NDLS",
+   "name": "MLDT-NDLS EX",
+   "open_name": "New Farakka-New Delhi Express"
+  },
+  {
+   "number": "16313",
+   "ours": "ALLP-CAN",
+   "open": "ERS-CAN",
+   "name": "ALLP-CAN EXP",
+   "open_name": "Executive Express"
+  },
+  {
+   "number": "16314",
+   "ours": "CAN-ALLP",
+   "open": "CAN-ERS",
+   "name": "CAN-ALLP EXP",
+   "open_name": "Executive Express"
+  },
+  {
+   "number": "16317",
+   "ours": "CAPE-SVDK",
+   "open": "CAPE-JAT",
+   "name": "CAPE-SVDK HI",
+   "open_name": "Himsagar Express"
+  },
+  {
+   "number": "16318",
+   "ours": "SVDK-CAPE",
+   "open": "JAT-CAPE",
+   "name": "SVDK-CAPE HI",
+   "open_name": "Himsagar Express"
+  },
+  {
+   "number": "16343",
+   "ours": "TVC-MDU",
+   "open": "TVC-PGTN",
+   "name": "TVC-MDU AMRI",
+   "open_name": "Amrita Express"
+  },
+  {
+   "number": "16344",
+   "ours": "MDU-TVC",
+   "open": "PGTN-TVC",
+   "name": "MDU-TVC AMRI",
+   "open_name": "Amrita Express"
+  },
+  {
+   "number": "16349",
+   "ours": "SRR-NIL",
+   "open": "TVC-NIL",
+   "name": "SRR-NIL EXP",
+   "open_name": "Trivandrum Nilambur Road Rajya Rani Express"
+  },
+  {
+   "number": "16350",
+   "ours": "NIL-SRR",
+   "open": "NIL-TVC",
+   "name": "NIL-SRR EXP",
+   "open_name": "Nilambur Road Trivandrum Rajya Rani Express"
+  },
+  {
+   "number": "16535",
+   "ours": "MYS-SUR",
+   "open": "YPR-SUR",
+   "name": "MYS-SUR GOLG",
+   "open_name": "Gol Gumbaz Express"
+  },
+  {
+   "number": "16536",
+   "ours": "SUR-MYS",
+   "open": "SUR-YPR",
+   "name": "SUR-MYS GOLG",
+   "open_name": "Gol Gumbaz Express"
+  },
+  {
+   "number": "16591",
+   "ours": "UBL-MYS",
+   "open": "UBL-SBC",
+   "name": "UBL-MYS HAMP",
+   "open_name": "Hampi Express"
+  },
+  {
+   "number": "16592",
+   "ours": "MYS-UBL",
+   "open": "SBC-UBL",
+   "name": "MYS-UBL HAMP",
+   "open_name": "Hampi Express"
+  },
+  {
+   "number": "16687",
+   "ours": "MAQ-SVDK",
+   "open": "MAQ-JAT",
+   "name": "MAQ-SVDK NAV",
+   "open_name": "Navyug Express"
+  },
+  {
+   "number": "16688",
+   "ours": "SVDK-MAQ",
+   "open": "JAT-MAQ",
+   "name": "SVDK-MAQ NAV",
+   "open_name": "Navyug Express"
+  },
+  {
+   "number": "16649",
+   "ours": "MAQ-NCJ",
+   "open": "MAQ-TVC",
+   "name": "MAQ-NCJ PARA",
+   "open_name": "Parasuram Express"
+  },
+  {
+   "number": "16650",
+   "ours": "NCJ-MAQ",
+   "open": "TVC-MAQ",
+   "name": "NCJ-MAQ PARA",
+   "open_name": "Parasuram Express"
+  },
+  {
+   "number": "16724",
+   "ours": "QLN-MS",
+   "open": "TVC-MS",
+   "name": "QLN-MS ANANT",
+   "open_name": "TRIVANDRUM - CHENNAI EGMORE Anantapuri Exp"
+  },
+  {
+   "number": "16787",
+   "ours": "TEN-ED",
+   "open": "TEN-SVDK",
+   "name": "TEN   ED",
+   "open_name": "TIRUNELVELI - KATRA Exp"
+  },
+  {
+   "number": "16861",
+   "ours": "PDY-CAPE",
+   "open": "TTP-KKDI",
+   "name": "PDY-CAPE WKL",
+   "open_name": "Tiruturaipudi Karaikkudi Express"
+  },
+  {
+   "number": "16862",
+   "ours": "CAPE-PDY",
+   "open": "KKDI-TTP",
+   "name": "CAPE-PDY WKL",
+   "open_name": "Karaikkudi Tiruturaipudi Express"
+  },
+  {
+   "number": "17307",
+   "ours": "MYS-BGK",
+   "open": "YPR-BGK",
+   "name": "MYS-BGK BASA",
+   "open_name": "Basava Express"
+  },
+  {
+   "number": "14209",
+   "ours": "PRG-LKO",
+   "open": "BDL-LKO",
+   "name": "BDL-LKO INTE",
+   "open_name": "Vindhyachal-Lucknow InterCity"
+  },
+  {
+   "number": "17305",
+   "ours": "UBL-LD",
+   "open": "UBL-NZM",
+   "name": "UBL-LD-NZM L",
+   "open_name": "Hubli-H.Nizamuddin Goa Express"
+  },
+  {
+   "number": "17308",
+   "ours": "BGK-MYS",
+   "open": "BGK-YPR",
+   "name": "BGK-MYS BASA",
+   "open_name": "Basava Express"
+  },
+  {
+   "number": "17643",
+   "ours": "CGL-COA",
+   "open": "MS-COA",
+   "name": "CGL-COA CIRC",
+   "open_name": "Circar Express"
+  },
+  {
+   "number": "17644",
+   "ours": "COA-CGL",
+   "open": "COA-MS",
+   "name": "COA-CGL CIRC",
+   "open_name": "Circar Express"
+  },
+  {
+   "number": "18207",
+   "ours": "DURG-AII",
+   "open": "DURG-JP",
+   "name": "DURG - AII E",
+   "open_name": "Durg Jaipur Express"
+  },
+  {
+   "number": "17404",
+   "ours": "NS-GDV",
+   "open": "NS-TPTY",
+   "name": "EXP",
+   "open_name": "Narasapur Tirupati Link Express"
+  },
+  {
+   "number": "17613",
+   "ours": "PNVL-NED",
+   "open": "PUNE-NED",
+   "name": "PNVL-NED EXP",
+   "open_name": "Pune Nanded Exp"
+  },
+  {
+   "number": "17614",
+   "ours": "NED-PNVL",
+   "open": "NED-PUNE",
+   "name": "NED-PNVL EXP",
+   "open_name": "Nanded Pune Express"
+  },
+  {
+   "number": "18102",
+   "ours": "JAT-TATA",
+   "open": "JAT-ROU",
+   "name": "JAT MURI  TA",
+   "open_name": "Jammu-Rourkela Express"
+  },
+  {
+   "number": "18191",
+   "ours": "CPR-FBD",
+   "open": "CPR-CPA",
+   "name": "CHHAPRA-CPA",
+   "open_name": "Utsarg Express"
+  },
+  {
+   "number": "18192",
+   "ours": "FBD-CPR",
+   "open": "CPA-CPR",
+   "name": "CPA-CPR EXP",
+   "open_name": "Utsarg Express"
+  },
+  {
+   "number": "18208",
+   "ours": "AII-DURG",
+   "open": "JP-DURG",
+   "name": "AII  - DURG",
+   "open_name": "Jaipur Durg Express"
+  },
+  {
+   "number": "18189",
+   "ours": "TATA-ROU",
+   "open": "TATA-ALLP",
+   "name": "TATA-ROU-ALL",
+   "open_name": "Tatanagar- Alappuzha (Alleppey) Express"
+  },
+  {
+   "number": "18309",
+   "ours": "SBP-MURI",
+   "open": "SBP-NED",
+   "name": "SBP -MURI -",
+   "open_name": "Nagavali Express"
+  },
+  {
+   "number": "18419",
+   "ours": "PURI-JYG",
+   "open": "PURI-DBG",
+   "name": "PURI-JYG WEE",
+   "open_name": "Puri-Darbhanga Weekly Express"
+  },
+  {
+   "number": "18420",
+   "ours": "JYG-PURI",
+   "open": "DBG-PURI",
+   "name": "JYG-PURI WEE",
+   "open_name": "Darbhanga-Puri Weekly Express"
+  },
+  {
+   "number": "19026",
+   "ours": "AMI-ST",
+   "open": "MHV-ST",
+   "name": "SURAT AMRAVA",
+   "open_name": "Bhavnagar Surat (Slip) Express"
+  },
+  {
+   "number": "19601",
+   "ours": "UDZ-NJP",
+   "open": "AII-NJP",
+   "name": "UDZ NJP EXP",
+   "open_name": "Ajmer New Jalpaiguri Weekly Express"
+  },
+  {
+   "number": "19602",
+   "ours": "NJP-UDZ",
+   "open": "NJP-AII",
+   "name": "NJP UDZ EXPR",
+   "open_name": "New Jalpaiguri Ajmer Weekly Express"
+  },
+  {
+   "number": "19327",
+   "ours": "RTM-UDZ",
+   "open": "RTM-COR",
+   "name": "RTM-UDZ PASS",
+   "open_name": "Ratlam Chittaurgarh Express"
+  },
+  {
+   "number": "19328",
+   "ours": "UDZ-RTM",
+   "open": "COR-RTM",
+   "name": "COR-RTM PASS",
+   "open_name": "Chittaurgarh Ratlam Express"
+  },
+  {
+   "number": "21107",
+   "ours": "KURJ-MBA",
+   "open": "KURJ-BSB",
+   "name": "KURJ-BSB LIN",
+   "open_name": "Khajuraho-Varanasi Bundelkhand Link Express"
+  },
+  {
+   "number": "21108",
+   "ours": "MBA-KURJ",
+   "open": "BSB-KURJ",
+   "name": "KURJ-BSB LIN",
+   "open_name": "Bundelkhand Link Express"
+  },
+  {
+   "number": "22410",
+   "ours": "ANVT-GAYA",
+   "open": "ANVT-SSM",
+   "name": "ANVT-GAYA GA",
+   "open_name": "Anand ViharT Delhi-Sasaram GaribRath Express"
+  },
+  {
+   "number": "22424",
+   "ours": "ASR-GKP",
+   "open": "NDLS-GHY",
+   "name": "ASR-GKP SUPE",
+   "open_name": "New Delhi-Guwahati Rajdhani Express"
+  },
+  {
+   "number": "22905",
+   "ours": "OKHA-HAPA",
+   "open": "OKHA-HWH",
+   "name": "OKHA-HAPA LI",
+   "open_name": "Okha Howrah Triweekly SF Express"
+  },
+  {
+   "number": "18310",
+   "ours": "MURI-SBP",
+   "open": "NED-SBP",
+   "name": "JAT MURI SBP",
+   "open_name": "Nagavali Express"
+  },
+  {
+   "number": "22409",
+   "ours": "GAYA-ANVT",
+   "open": "SSM-ANVT",
+   "name": "GAYA -ANVT G",
+   "open_name": "Sasaram-Anand ViharT Delhi GariRath Express"
+  },
+  {
+   "number": "22423",
+   "ours": "GKP-ASR",
+   "open": "GHY-NDLS",
+   "name": "GKP-ASR SUPE",
+   "open_name": "Guwahati-New Delhi Rajdhani Express"
+  },
+  {
+   "number": "22447",
+   "ours": "NDLS-AADR",
+   "open": "KURJ-NZM",
+   "name": "New Delhi - Amb Andaura Vande Bharat",
+   "open_name": "Khajuraho Nizamuddin Express"
+  },
+  {
+   "number": "22609",
+   "ours": "MAQ-CBE",
+   "open": "MAQ-PGT",
+   "name": "MAQ-CBE INTE",
+   "open_name": "Mangalore - Palghat Intercity Express"
+  },
+  {
+   "number": "22610",
+   "ours": "CBE-MAQ",
+   "open": "PGT-MAQ",
+   "name": "CBE-MAQ INTE",
+   "open_name": "Palghat Mangalore Intercity"
+  },
+  {
+   "number": "22688",
+   "ours": "CDG-SRE",
+   "open": "CDG-MAS",
+   "name": "CDG-MAS LINK",
+   "open_name": "Chandigarh Chennai Express"
+  },
+  {
+   "number": "22861",
+   "ours": "SHM-ADRA",
+   "open": "SHM-BQA",
+   "name": "SHM-ADRA RAJ",
+   "open_name": "Rajya Rani Express"
+  },
+  {
+   "number": "22862",
+   "ours": "ADRA-SHM",
+   "open": "BQA-SHM",
+   "name": "SHM-ADRA RAJ",
+   "open_name": "Rajya Rani Express"
+  },
+  {
+   "number": "22926",
+   "ours": "OKHA-SBT",
+   "open": "KLK-BDTS",
+   "name": "Okha - Sabarmati Junction Vande Bharat",
+   "open_name": "Paschim Express"
+  },
+  {
+   "number": "22996",
+   "ours": "AII-COR",
+   "open": "AII-BDTS",
+   "name": "AII-BDTS SUF",
+   "open_name": "Ajmer Bandra SF Express"
+  },
+  {
+   "number": "23142",
+   "ours": "HDB-RQJ",
+   "open": "HDB-SDAH",
+   "name": "TEESTA TORSH",
+   "open_name": "Teesta Torsa Express"
+  },
+  {
+   "number": "24042",
+   "ours": "KTW-NBD",
+   "open": "KTW-DEE",
+   "name": "KTW-NBD",
+   "open_name": "KOTDWAR - NAJIBABAD Mussoorie Exp"
+  },
+  {
+   "number": "24887",
+   "ours": "HW-UMB",
+   "open": "HW-BME",
+   "name": "HW-UMB LINK",
+   "open_name": "Haridwar-Barmer Link Express"
+  },
+  {
+   "number": "24888",
+   "ours": "UMB-HW",
+   "open": "BME-HW",
+   "name": "UMB-HW  LINK",
+   "open_name": "Barmer-Haridwar Link Express"
+  },
+  {
+   "number": "25014",
+   "ours": "RMR-MB",
+   "open": "RMR-DLI",
+   "name": "CORBETT PARK",
+   "open_name": "Corbett Park Link Express"
+  },
+  {
+   "number": "25036",
+   "ours": "RMR-MB",
+   "open": "RMR-DLI",
+   "name": "RAMNAGAR-DLI",
+   "open_name": "Ramnagar Delhi Link Express"
+  },
+  {
+   "number": "29019",
+   "ours": "MDS-KOTA",
+   "open": "NMH-MTC",
+   "name": "NMH - KOTA E",
+   "open_name": "Nimach Kota Link Exp"
+  },
+  {
+   "number": "29020",
+   "ours": "KOTA-MDS",
+   "open": "MTC-NMH",
+   "name": "KOTA - MDS E",
+   "open_name": "Dehradun Express Slip"
+  },
+  {
+   "number": "23225",
+   "ours": "SHC-BJU",
+   "open": "SHC-DNR",
+   "name": "SHC-BJU EXPR",
+   "open_name": "InterCity Link Express"
+  },
+  {
+   "number": "23226",
+   "ours": "BJU-SHC",
+   "open": "DNR-SHC",
+   "name": "BJU - SHC EX",
+   "open_name": "InterCity Link Express"
+  },
+  {
+   "number": "23347",
+   "ours": "SGRL-GHD",
+   "open": "SGRL-PNBE",
+   "name": "SGRL-PNBE LI",
+   "open_name": "Palamu Express"
+  },
+  {
+   "number": "28182",
+   "ours": "KIR-BJU",
+   "open": "KIR-TATA",
+   "name": "KIR BJU EXPR",
+   "open_name": "Katihar-Tatanagar Link Express"
+  },
+  {
+   "number": "33533",
+   "ours": "SDAH-HNB",
+   "open": "SDAH-BT",
+   "name": "SDAH-HB LOCA",
+   "open_name": "Sealdah-Hasnabad Local"
+  },
+  {
+   "number": "38821",
+   "ours": "HWH-MDN",
+   "open": "HWH-KIG",
+   "name": "HWH MDN",
+   "open_name": "Howrah-Kolaghat EMU"
+  },
+  {
+   "number": "16723",
+   "ours": "MS-QLN",
+   "open": "MS-TVC",
+   "name": "MS-QLN ANANT",
+   "open_name": "CHENNAI EGMORE - TRIVANDRUM Anantapuri Exp"
+  },
+  {
+   "number": "19303",
+   "ours": "INDB-BPL",
+   "open": "RTM-BPL",
+   "name": "BHOPAL EXPRE",
+   "open_name": "InterCity Express"
+  },
+  {
+   "number": "51033",
+   "ours": "DD-SNSI",
+   "open": "CSTM-SNSI",
+   "name": "SAINAGAR SHI",
+   "open_name": "Mumbai Sainagar Shirdi Fast Pass(Via Daund)"
+  },
+  {
+   "number": "51034",
+   "ours": "SNSI-DD",
+   "open": "SNSI-CSTM",
+   "name": "SAINAGAR SHI",
+   "open_name": "Sainagar Shirdi-Mumbai Fast Passenger(Via Daund)"
+  },
+  {
+   "number": "51116",
+   "ours": "DHI-CSN",
+   "open": "DHI-DR",
+   "name": "DHI-CSN PASS",
+   "open_name": "Dhule Dadar Passenger Composite"
+  },
+  {
+   "number": "51190",
+   "ours": "ACOI-ET",
+   "open": "ALD-ET",
+   "name": "ALD ET PASS",
+   "open_name": "ALLAHABAD - ITARSI Passenger"
+  },
+  {
+   "number": "51183",
+   "ours": "BSL-NRKR",
+   "open": "BSL-AMI",
+   "name": "BSL-NRKR PAS",
+   "open_name": "Bhusaval Amravati Passenger"
+  },
+  {
+   "number": "51255",
+   "ours": "BXY-CWA",
+   "open": "JNO-CWA",
+   "name": "BXY-CWA PASS",
+   "open_name": "Junnor Deo Chhindwara Passenger"
+  },
+  {
+   "number": "51256",
+   "ours": "CWA-BXY",
+   "open": "CWA-JNO",
+   "name": "CWA-BXY PASS",
+   "open_name": "Chhindwara Junnor Deo Passenger"
+  },
+  {
+   "number": "51603",
+   "ours": "BINA-KTE",
+   "open": "SGO-KTE",
+   "name": "BINA-KTE PAS",
+   "open_name": "Sagar Katni Passenger"
+  },
+  {
+   "number": "51755",
+   "ours": "CHRM-APR",
+   "open": "CHRM-MDGR",
+   "name": "CHRM-APR PAS",
+   "open_name": "Chirmiri Manendragarh Passenger"
+  },
+  {
+   "number": "51756",
+   "ours": "APR-CHRM",
+   "open": "MDGR-CHRM",
+   "name": "APR-CHRM PAS",
+   "open_name": "Manendragarh Chirmiri Passenger"
+  },
+  {
+   "number": "51803",
+   "ours": "JHS-CNB",
+   "open": "MBA-BNDA",
+   "name": "JHS-CNB-PASS",
+   "open_name": "Mahoba Banda Passenger"
+  },
+  {
+   "number": "51804",
+   "ours": "CNB-JHS",
+   "open": "BNDA-MBA",
+   "name": "CNB-JHS-PASS",
+   "open_name": "Banda Mahoba Passenger"
+  },
+  {
+   "number": "51805",
+   "ours": "JHS-MKP",
+   "open": "JHS-BNDA",
+   "name": "JHS-MKP-PASS",
+   "open_name": "Jhansi Banda Passenger"
+  },
+  {
+   "number": "51806",
+   "ours": "MKP-JHS",
+   "open": "BNDA-JHS",
+   "name": "BNDA-JHS-PAS",
+   "open_name": "Banda Jhansi Passenger"
+  },
+  {
+   "number": "51807",
+   "ours": "JHS-BNDA",
+   "open": "BNDA-MKP",
+   "name": "JHS-BNDA PAS",
+   "open_name": "Banda Manikpur Passenger"
+  },
+  {
+   "number": "51818",
+   "ours": "JHS-KURJ",
+   "open": "BKI-AF",
+   "name": "JHANSI KURJ",
+   "open_name": "BANDIKUI AGRA PASS"
+  },
+  {
+   "number": "51821",
+   "ours": "MBA-KURJ",
+   "open": "JHS-KURJ",
+   "name": "JHS-KURJ PAS",
+   "open_name": "JHANSI - KHUJURAHO Passenger"
+  },
+  {
+   "number": "51822",
+   "ours": "KURJ-MBA",
+   "open": "KURJ-JHS",
+   "name": "KURJ-JHS PAS",
+   "open_name": "KHUJURAHO - JHANSI Passenger"
+  },
+  {
+   "number": "51973",
+   "ours": "MTJ-JP",
+   "open": "MTJ-BKI",
+   "name": "MTJ-JP PASSE",
+   "open_name": "Mathura Alwar Bandikui Passenger"
+  },
+  {
+   "number": "51974",
+   "ours": "JP-MTJ",
+   "open": "BKI-MTJ",
+   "name": "JP-MTJ PASSE",
+   "open_name": "Bandikui Mathura Passenger"
+  },
+  {
+   "number": "52205",
+   "ours": "PBE-MLN",
+   "open": "KSJF-PBE",
+   "name": "PBE-MLN PASS",
+   "open_name": "Kasganj Pilibhit Passenger"
+  },
+  {
+   "number": "52206",
+   "ours": "MLN-PBE",
+   "open": "PBE-KSJF",
+   "name": "PBE-BRY PASS",
+   "open_name": "Pilibhit Kasganj Passenger"
+  },
+  {
+   "number": "52207",
+   "ours": "PBE-MLN",
+   "open": "KSJF-PBE",
+   "name": "PBE-MLN  PAS",
+   "open_name": "Kasganj Pilibhit Passenger"
+  },
+  {
+   "number": "52208",
+   "ours": "MLN-PBE",
+   "open": "PBE-KSJF",
+   "name": "PBE-KSJ PASS",
+   "open_name": "Pilibhit Kasganj Passenger"
+  },
+  {
+   "number": "52224",
+   "ours": "MLN-PBE",
+   "open": "LMP-PBE",
+   "name": "LMP-PBE PASS",
+   "open_name": "Lakhimpur Pilibhit Passenger"
+  },
+  {
+   "number": "52225",
+   "ours": "PBE-MLN",
+   "open": "PBE-LMP",
+   "name": "PBE-MLN PASS",
+   "open_name": "Pilibhit Lakhimpur Passenger"
+  },
+  {
+   "number": "52229",
+   "ours": "SZP-PBE",
+   "open": "SZP-TPU",
+   "name": "SZP-PBE  PAS",
+   "open_name": "Shahjahanpur Tanakpur Passenger"
+  },
+  {
+   "number": "52230",
+   "ours": "PBE-SZP",
+   "open": "TPU-SZP",
+   "name": "TPU-SZP  PAS",
+   "open_name": "Tanakpur Shahjahanpur Passenger"
+  },
+  {
+   "number": "52239",
+   "ours": "TQN-MLN",
+   "open": "TQN-ASSH",
+   "name": "MLN-STP PASS",
+   "open_name": "TIKUNIA - AISHBAGH PASSENGER"
+  },
+  {
+   "number": "52240",
+   "ours": "MLN-TQN",
+   "open": "ASSH-TQN",
+   "name": "STP-MLN-  PA",
+   "open_name": "AISHBAGH - TIKUNIA PASSENGER"
+  },
+  {
+   "number": "52241",
+   "ours": "BRK-MLN",
+   "open": "MLN-ASH",
+   "name": "BRK-MLN PASS",
+   "open_name": "Mailani Aishbagh Passenger"
+  },
+  {
+   "number": "52242",
+   "ours": "MLN-BRK",
+   "open": "ASH-MLN",
+   "name": "STP-BRK- PAS",
+   "open_name": "Aishbagh Mailani Passenger"
+  },
+  {
+   "number": "52251",
+   "ours": "BRK-MLN",
+   "open": "STP-ASSH",
+   "name": "BRK-MLN PASS",
+   "open_name": "SITAPUR - AISHBAGH PASSENGER"
+  },
+  {
+   "number": "52252",
+   "ours": "MLN-BRK",
+   "open": "ASH-STP",
+   "name": "MLN-BRK PASS",
+   "open_name": "Aishbagh Sitapur Passenger"
+  },
+  {
+   "number": "52254",
+   "ours": "MLN-BRK",
+   "open": "MLN-GD",
+   "name": "MLN-BRK PASS",
+   "open_name": "Mailani Gonda Passenger"
+  },
+  {
+   "number": "52255",
+   "ours": "BRK-MLN",
+   "open": "GD-BRY",
+   "name": "BRK-MLN PASS",
+   "open_name": "Gonda Bareilly Passenger"
+  },
+  {
+   "number": "52257",
+   "ours": "BRK-MLN",
+   "open": "GD-MLN",
+   "name": "BRK-MLN PASS",
+   "open_name": "Gonda Mailani Passenger"
+  },
+  {
+   "number": "52258",
+   "ours": "MLN-BRK",
+   "open": "MLN-GD",
+   "name": "MLN-BRK PASS",
+   "open_name": "Mailani Gonda Passenger"
+  },
+  {
+   "number": "52259",
+   "ours": "BRK-MLN",
+   "open": "GD-MLN",
+   "name": "GNAN-MLN PAS",
+   "open_name": "Gonda Mailani Passenger"
+  },
+  {
+   "number": "52260",
+   "ours": "MLN-BRK",
+   "open": "MLN-GD",
+   "name": "MLN-GD  PASS",
+   "open_name": "Mailani Gonda Passenger"
+  },
+  {
+   "number": "52263",
+   "ours": "BRK-NPR",
+   "open": "GD-NPR",
+   "name": "GNAN-NPR PAS",
+   "open_name": "Gonda Nepalganj Passenger"
+  },
+  {
+   "number": "52264",
+   "ours": "NPR-BRK",
+   "open": "NPR-GD",
+   "name": "NPR-BRK PASS",
+   "open_name": "Nepalganj Gonda Passenger"
+  },
+  {
+   "number": "52265",
+   "ours": "BRK-NPR",
+   "open": "GD-NPR",
+   "name": "BRK-NPR  PAS",
+   "open_name": "Gonda Nepalganj Passenger"
+  },
+  {
+   "number": "52266",
+   "ours": "NPR-BRK",
+   "open": "NPR-GD",
+   "name": "NPR-BRK PASS",
+   "open_name": "Nepalganj Gonda Passenger"
+  },
+  {
+   "number": "52267",
+   "ours": "BRK-NPR",
+   "open": "GD-NPR",
+   "name": "BRK-NPR PASS",
+   "open_name": "Gonda Nepalganj Passenger"
+  },
+  {
+   "number": "52268",
+   "ours": "NPR-BRK",
+   "open": "NPR-GD",
+   "name": "LMP-MLN PASS",
+   "open_name": "Nepalganj Gonda Passenger"
+  },
+  {
+   "number": "52540",
+   "ours": "DJ-NJP",
+   "open": "DJ-KGN",
+   "name": "DJ - KGN - N",
+   "open_name": "Darjeeling Kurseong Toy Train"
+  },
+  {
+   "number": "52570",
+   "ours": "DJ-KGN",
+   "open": "DLCR-KXJ",
+   "name": "DJ-KGN RED P",
+   "open_name": "Dullabcherra Karimganj Passenger"
+  },
+  {
+   "number": "22464",
+   "ours": "BKN-MTD",
+   "open": "BKN-DEE",
+   "name": "BKN-MTD  LIN",
+   "open_name": "Rajasthan Sampark Kranti Express"
+  },
+  {
+   "number": "52963",
+   "ours": "DADN-SWD",
+   "open": "RTM-MHOW",
+   "name": "DADN SWD MG",
+   "open_name": "Ratlam Mhow Fast Passenger"
+  },
+  {
+   "number": "52964",
+   "ours": "SWD-DADN",
+   "open": "MHOW-RTM",
+   "name": "SWD DADN MG",
+   "open_name": "Mhow Ratlam Fast Passenger"
+  },
+  {
+   "number": "52973",
+   "ours": "DADN-SWD",
+   "open": "RTM-AK",
+   "name": "DADN SWD MG",
+   "open_name": "Ratlam Akola Passenger"
+  },
+  {
+   "number": "52975",
+   "ours": "DADN-SWD",
+   "open": "RTM-AK",
+   "name": "DADN SWD MG",
+   "open_name": "Ratlam Akola Passenger"
+  },
+  {
+   "number": "52976",
+   "ours": "SWD-DADN",
+   "open": "AK-RTM",
+   "name": "SWD-DADN MG",
+   "open_name": "Akola Ratlam Fast Pass"
+  },
+  {
+   "number": "25631",
+   "ours": "BKN-MTD",
+   "open": "BKN-GHY",
+   "name": "BKN - GHY EX",
+   "open_name": "Bikaner Guwahati Express"
+  },
+  {
+   "number": "52987",
+   "ours": "DADN-SWD",
+   "open": "MHOW-AK",
+   "name": "DADN SWD MG",
+   "open_name": "Mhow Akola Fast Passenger"
+  },
+  {
+   "number": "52988",
+   "ours": "SWD-DADN",
+   "open": "AK-MHOW",
+   "name": "SWD -DADN MG",
+   "open_name": "Akola Mhow Fast Passenger"
+  },
+  {
+   "number": "53022",
+   "ours": "SBG-AZ",
+   "open": "BGP-AZ",
+   "name": "SBG-AZ PASSE",
+   "open_name": "Bhagalpur Azimganj Passenger"
+  },
+  {
+   "number": "53208",
+   "ours": "FUT-IPR",
+   "open": "BXR-IPR",
+   "name": "FUT-IPR PASS",
+   "open_name": "Buxar Islampur Passenger"
+  },
+  {
+   "number": "53213",
+   "ours": "PNBE-GAYA",
+   "open": "BXR-MGS",
+   "name": "PNBE-GAYA PA",
+   "open_name": "Buxar Mughal Sarai Passenger"
+  },
+  {
+   "number": "51196",
+   "ours": "BPQ-WR",
+   "open": "BPQ-CSTM",
+   "name": "BPQ-WR PASSE",
+   "open_name": "Ballarshah Wardha Mumbai Passenger"
+  },
+  {
+   "number": "53139",
+   "ours": "KOAA-JSME",
+   "open": "KOAA-CRJ",
+   "name": "KOAA JSME PG",
+   "open_name": "KolkataChitpur-Chittaranjan Passenger"
+  },
+  {
+   "number": "53140",
+   "ours": "JSME-KOAA",
+   "open": "CRJ-KOAA",
+   "name": "JASIDIH KOLK",
+   "open_name": "Chittranjan-KolkataChitpur Passenger"
+  },
+  {
+   "number": "53207",
+   "ours": "IPR-FUT",
+   "open": "IPR-BXR",
+   "name": "IPR- FUT PAS",
+   "open_name": "Islampur Buxar Passenger"
+  },
+  {
+   "number": "53214",
+   "ours": "GAYA-PNBE",
+   "open": "MGS-BXR",
+   "name": "GAYA-PNBE PA",
+   "open_name": "Mughal Sarai Buxar Passenger"
+  },
+  {
+   "number": "53231",
+   "ours": "TIA-DNR",
+   "open": "DNR-RGD",
+   "name": "TIA-DNR PASS",
+   "open_name": "Danapur Rajgir Passenger"
+  },
+  {
+   "number": "53232",
+   "ours": "DNR-TIA",
+   "open": "RGD-DNR",
+   "name": "DNR-TIA PASS",
+   "open_name": "Rajgir Danapur Passenger"
+  },
+  {
+   "number": "22308",
+   "ours": "BKN-MTD",
+   "open": "BKN-HWH",
+   "name": "BKN-MTD",
+   "open_name": "Bikaner-Howrah SF Express"
+  },
+  {
+   "number": "53352",
+   "ours": "CAR-BRWD",
+   "open": "CAR-CPU",
+   "name": "CAR-BRWD PAS",
+   "open_name": "Chunar Chopan Passenger"
+  },
+  {
+   "number": "53551",
+   "ours": "DUMK-JSME",
+   "open": "JSME-DUMK",
+   "name": "JSME-DUMKA P",
+   "open_name": "Jasidih-Dumka Passenger"
+  },
+  {
+   "number": "53553",
+   "ours": "DUMK-JSME",
+   "open": "JSME-DUMK",
+   "name": "JSME DUMKA P",
+   "open_name": "Jasidih-Dumka Passenger"
+  },
+  {
+   "number": "53552",
+   "ours": "JSME-DUMK",
+   "open": "DUMK-JSME",
+   "name": "DUMKA- JSME",
+   "open_name": "Dumka-Jasidih Passenger"
+  },
+  {
+   "number": "53554",
+   "ours": "JSME-DUMK",
+   "open": "DUMK-JSME",
+   "name": "DUMKA  JSME",
+   "open_name": "Dumka-Jasidih Passenger"
+  },
+  {
+   "number": "54011",
+   "ours": "TKJ-SDLP",
+   "open": "TKJ-RE",
+   "name": "TKJ SDLP PAS",
+   "open_name": "Rewari Passenger"
+  },
+  {
+   "number": "54012",
+   "ours": "SDLP-TKJ",
+   "open": "RE-TKJ",
+   "name": "SDLP TKJ PAS",
+   "open_name": "Rewari Tilak Bridge Passenger"
+  },
+  {
+   "number": "54043",
+   "ours": "JIND-HSR",
+   "open": "JIND-SSA",
+   "name": "JIND -HSR PA",
+   "open_name": "Jind Sirsa Passenger"
+  },
+  {
+   "number": "54044",
+   "ours": "HSR-JIND",
+   "open": "SSA-JIND",
+   "name": "HSR-JIND PAS",
+   "open_name": "Sirsa Jind Passenger"
+  },
+  {
+   "number": "54077",
+   "ours": "BE-MB",
+   "open": "BE-DLI",
+   "name": "BE-MB",
+   "open_name": "Bareilly Delhi Passenger"
+  },
+  {
+   "number": "54078",
+   "ours": "MB-BE",
+   "open": "DLI-BE",
+   "name": "MB-BE PASSEN",
+   "open_name": "Shajahanpur Passenger Slip Ex Bareilly"
+  },
+  {
+   "number": "54158",
+   "ours": "FBD-CPA",
+   "open": "CNB-JHS",
+   "name": "FKD-CNB PASS",
+   "open_name": "Kanpur Jhansi Passenger"
+  },
+  {
+   "number": "54155",
+   "ours": "CNB-FBD",
+   "open": "MKP-CNB",
+   "name": "CNB FBD PASS",
+   "open_name": "Manikpur Kanpur Passenger"
+  },
+  {
+   "number": "54156",
+   "ours": "FBD-CNB",
+   "open": "CNB-MKP",
+   "name": "FBD-CNB PASS",
+   "open_name": "Kanpur Manikpur Passenger"
+  },
+  {
+   "number": "52253",
+   "ours": "BRK-MLN",
+   "open": "GD-MLN",
+   "name": "BRK-MLN PASS",
+   "open_name": "Gonda Mailani Passenger"
+  },
+  {
+   "number": "54464",
+   "ours": "RKSH-CH",
+   "open": "RKSH-BKI",
+   "name": "RKSH-CH PASS",
+   "open_name": "RISHIKESH - BANDIKUI Passenger"
+  },
+  {
+   "number": "54463",
+   "ours": "CH-RKSH",
+   "open": "BKI-RKSH",
+   "name": "CH-RKSH PASS",
+   "open_name": "BANDIKUI - RISHIKESH Passenger"
+  },
+  {
+   "number": "54581",
+   "ours": "NLDM-AADR",
+   "open": "NLDM-UHL",
+   "name": "NLDM - UNA P",
+   "open_name": "Nangal Dam Una Himachal Passenger"
+  },
+  {
+   "number": "54582",
+   "ours": "AADR-NLDM",
+   "open": "UNA-NLDM",
+   "name": "UNA - NLDM P",
+   "open_name": "Una Nangal Dam Passenger"
+  },
+  {
+   "number": "54605",
+   "ours": "SDLP-LDH",
+   "open": "HSR-LDH",
+   "name": "SDLP-LDH PAS",
+   "open_name": "Hisar Ludhiana Passenger"
+  },
+  {
+   "number": "54626",
+   "ours": "JUC-JJJ",
+   "open": "JJJ-JUC",
+   "name": "JUC - JJJ PA",
+   "open_name": "Jalandhar Jaijon Doaba Passenger"
+  },
+  {
+   "number": "54631",
+   "ours": "BNW-DUI",
+   "open": "HSR-DUI",
+   "name": "DUI JHL HSR",
+   "open_name": "Dhuri Jakhal Hisar Passenger"
+  },
+  {
+   "number": "54632",
+   "ours": "DUI-SSA",
+   "open": "DUI-HSR",
+   "name": "DHURI -SSA P",
+   "open_name": "Dhuri Hisar Passenger"
+  },
+  {
+   "number": "54633",
+   "ours": "SSA-LDH",
+   "open": "HSR-LDH",
+   "name": "SIRSA- LUDHI",
+   "open_name": "Hisar Ludhiana Passenger"
+  },
+  {
+   "number": "54634",
+   "ours": "LDH-BNW",
+   "open": "LDH-HSR",
+   "name": "LDH HSR PASS",
+   "open_name": "Ludhiana Hisar Passenger"
+  },
+  {
+   "number": "54793",
+   "ours": "SWM-MTJ",
+   "open": "BXN-MTJ",
+   "name": "SWM-MTJ PASS",
+   "open_name": "Sawai Madhopur Mathura Passenger"
+  },
+  {
+   "number": "54805",
+   "ours": "ADI-JP",
+   "open": "ADI-AII",
+   "name": "JAIPUR PASSE",
+   "open_name": "Ahmedabad Ajmer Passenger"
+  },
+  {
+   "number": "54806",
+   "ours": "JP-ADI",
+   "open": "AII-ADI",
+   "name": "JP ADI PASSN",
+   "open_name": "Ajmer Ahmedabad Passenger"
+  },
+  {
+   "number": "54809",
+   "ours": "RE-JU",
+   "open": "RE-DNA",
+   "name": "RE-JU PASS",
+   "open_name": "Rewari-Degana Passenger"
+  },
+  {
+   "number": "54810",
+   "ours": "JU-RE",
+   "open": "DNA-RE",
+   "name": "JU-RE PASSEN",
+   "open_name": "Degana Rewari Pass"
+  },
+  {
+   "number": "55008",
+   "ours": "GKP-PPTA",
+   "open": "THE-SEE",
+   "name": "GKP-PPTA PAS",
+   "open_name": "Thawe Hajipur Passenger"
+  },
+  {
+   "number": "55009",
+   "ours": "CPR-BTT",
+   "open": "BTT-CPR",
+   "name": "BTT-CPR- PAS",
+   "open_name": "Bhatni Chhapra Passenger"
+  },
+  {
+   "number": "54822",
+   "ours": "MKN-PBC",
+   "open": "BLDI-JU",
+   "name": "MKN PBC PASS",
+   "open_name": "Bhildi Jodhpur Passenger"
+  },
+  {
+   "number": "55007",
+   "ours": "PPTA-GKP",
+   "open": "HJP-THE",
+   "name": "PPTA-GKP PAS",
+   "open_name": "Hajipur Thawe Passenger"
+  },
+  {
+   "number": "55030",
+   "ours": "GKP-NKE",
+   "open": "GKP-MFP",
+   "name": "GKP-NKE PASS",
+   "open_name": "Lucknow Gonda Passenger"
+  },
+  {
+   "number": "55031",
+   "ours": "JEA-LJN",
+   "open": "GD-LJN",
+   "name": "JEA-LJN  PAS",
+   "open_name": "Gonda Lucknow Passenger"
+  },
+  {
+   "number": "55032",
+   "ours": "DAL-JEA",
+   "open": "LJN-GD",
+   "name": "DAL-JEA PASS",
+   "open_name": "Lucknow Gonda Passenger"
+  },
+  {
+   "number": "55033",
+   "ours": "GD-SCC",
+   "open": "SPC-GD",
+   "name": "GD-SSC  PASS",
+   "open_name": "Sitapur Gonda Passenger"
+  },
+  {
+   "number": "55034",
+   "ours": "SPC-GD",
+   "open": "GD-SCC",
+   "name": "SPC-GD  PASS",
+   "open_name": "Gonda Sitapur Passenger"
+  },
+  {
+   "number": "55049",
+   "ours": "JEA-DAL",
+   "open": "GD-LJN",
+   "name": "JEA-DAL PASS",
+   "open_name": "Gonda Lucknow Passenger"
+  },
+  {
+   "number": "55050",
+   "ours": "LJN-JEA",
+   "open": "LJN-GD",
+   "name": "LJN-JEA  PAS",
+   "open_name": "Lucknow-Gonda Passenger"
+  },
+  {
+   "number": "55115",
+   "ours": "CPR-BTT",
+   "open": "CPR-SV",
+   "name": "CPR-SV PASSE",
+   "open_name": "Chhapra sv Passenger"
+  },
+  {
+   "number": "55116",
+   "ours": "BTT-CPR",
+   "open": "SV-CPR",
+   "name": "SV-CPR PASSE",
+   "open_name": "Siwan Chhapra Passenger"
+  },
+  {
+   "number": "55042",
+   "ours": "GKP-BTH",
+   "open": "GKP-SEE",
+   "name": "GKP-BTH PASS",
+   "open_name": "Gorakhpur Hajipur Passenger"
+  },
+  {
+   "number": "55207",
+   "ours": "MFP-NKE",
+   "open": "MFP-GKP",
+   "name": "MFP-NKE PASS",
+   "open_name": "Muzaffarpur Gorakhpur Passenger"
+  },
+  {
+   "number": "55218",
+   "ours": "PPTA-MFP",
+   "open": "CPR-SEE",
+   "name": "PPTA-MFP PAS",
+   "open_name": "Chhapra Sonpur Passenger"
+  },
+  {
+   "number": "55209",
+   "ours": "MFP-NKE",
+   "open": "SEE-GKP",
+   "name": "MFP-NKE PASS",
+   "open_name": "Sonepur Gorakhpur Passenger"
+  },
+  {
+   "number": "55217",
+   "ours": "MFP-PPTA",
+   "open": "SEE-CPR",
+   "name": "MFP-PPTA PAS",
+   "open_name": "Sonpur Chhapra Passenger"
+  },
+  {
+   "number": "55231",
+   "ours": "PPTA-PNBE",
+   "open": "LAK-MKA",
+   "name": "PPTA-PNBE PA",
+   "open_name": "Begusarai Mokama Passenger"
+  },
+  {
+   "number": "55232",
+   "ours": "PNBE-PPTA",
+   "open": "MKA-BGS",
+   "name": "PNBE-PPTA PA",
+   "open_name": "Mokama Begusarai Passenger"
+  },
+  {
+   "number": "55322",
+   "ours": "RMR-MB",
+   "open": "RMR-BSB",
+   "name": "RMR-MB  PASS",
+   "open_name": "RAMNAGAR - VARANASI Passenger"
+  },
+  {
+   "number": "55337",
+   "ours": "KSJ-AH",
+   "open": "KSJ-AF",
+   "name": "KSJ-AH FAST",
+   "open_name": "Kasganj Achhnera Fast Passenger"
+  },
+  {
+   "number": "55347",
+   "ours": "BC-LKU",
+   "open": "KSJ-MTJ",
+   "name": "BC-LKU PASSE",
+   "open_name": "Kasganj Mathura Passenger"
+  },
+  {
+   "number": "55519",
+   "ours": "SPJ-JYG",
+   "open": "DBG-JYG",
+   "name": "SPJ - JYG PA",
+   "open_name": "Darbhanga-Jaynagar Passenger"
+  },
+  {
+   "number": "55520",
+   "ours": "JYG-SPJ",
+   "open": "JYG-DBG",
+   "name": "JYG-SPJ PASS",
+   "open_name": "Jaynagar Darbhanga Passenger"
+  },
+  {
+   "number": "55528",
+   "ours": "PNBE-JYG",
+   "open": "SPJ-BJU",
+   "name": "KAMLA GANGA",
+   "open_name": "Samastipur-Barauni Passenger"
+  },
+  {
+   "number": "55559",
+   "ours": "SHC-SPJ",
+   "open": "KGG-SPJ",
+   "name": "SHC-SPJ PASS",
+   "open_name": "Khagaria Samastipur Passenger"
+  },
+  {
+   "number": "55560",
+   "ours": "SPJ-SHC",
+   "open": "SPJ-KGG",
+   "name": "SPJ-SHC PASS",
+   "open_name": "Samastipur Khagaria Passenger"
+  },
+  {
+   "number": "55722",
+   "ours": "DKGN-RNY",
+   "open": "BLGT-MLDT",
+   "name": "DKGN - RNY P",
+   "open_name": "Balurghat Malda Town Passenger"
+  },
+  {
+   "number": "55713",
+   "ours": "NJP-RNY",
+   "open": "NJP-DKGN",
+   "name": "NJP - RNY PA",
+   "open_name": "NEW JALPAIGURI - DEKARGAON Pass"
+  },
+  {
+   "number": "55714",
+   "ours": "RNY-NJP",
+   "open": "DKGN-NJP",
+   "name": "RNY - NJP PA",
+   "open_name": "DEKARGAON - NEW JALPAIGURI Pass"
+  },
+  {
+   "number": "55721",
+   "ours": "RNY-DKGN",
+   "open": "MLDT-BLGT",
+   "name": "RNY - DKGN P",
+   "open_name": "Malda Town Balurghat Passenger"
+  },
+  {
+   "number": "55811",
+   "ours": "DBB-KYQ",
+   "open": "GHY-LMG",
+   "name": "DBB - KYQ FA",
+   "open_name": "Guwahati Lumding Passenger"
+  },
+  {
+   "number": "55755",
+   "ours": "KIR-JBN",
+   "open": "MHI-KIR",
+   "name": "KIR - JBN PA",
+   "open_name": "Manihari Katihar Pass"
+  },
+  {
+   "number": "55756",
+   "ours": "JBN-KIR",
+   "open": "KIR-MHI",
+   "name": "JBN - KIR PA",
+   "open_name": "Katihar Manihari Pass"
+  },
+  {
+   "number": "55812",
+   "ours": "KYQ-DBB",
+   "open": "LMG-GHY",
+   "name": "KYQ - DBB FA",
+   "open_name": "Lumding Guwahati Passenger"
+  },
+  {
+   "number": "55817",
+   "ours": "NBQ-GHY",
+   "open": "CPK-SHTT",
+   "name": "NBQ - GHY PA",
+   "open_name": "Chaparmukh Silghat Town Passenger"
+  },
+  {
+   "number": "55818",
+   "ours": "GHY-NBQ",
+   "open": "SHTT-CPK",
+   "name": "GHY - NBQ PA",
+   "open_name": "Silghat Town- Chaparmukh Passenger"
+  },
+  {
+   "number": "55903",
+   "ours": "DMV-MXN",
+   "open": "FKG-MXN",
+   "name": "DMV-FKG-MXN",
+   "open_name": "Furkating Mariani Passenger"
+  },
+  {
+   "number": "55904",
+   "ours": "MXN-DMV",
+   "open": "MXN-FKG",
+   "name": "MXN-FKG-DMV",
+   "open_name": "Mariani Furkating Passenger"
+  },
+  {
+   "number": "56011",
+   "ours": "AJJ-HX",
+   "open": "AJJ-NRE",
+   "name": "AJJ-HX PASSR",
+   "open_name": "Arakkonam Nandalur Passenger"
+  },
+  {
+   "number": "56012",
+   "ours": "HX-AJJ",
+   "open": "NRE-AJJ",
+   "name": "HX-AJJ PASSR",
+   "open_name": "Nandalur Arakkonam Passenger"
+  },
+  {
+   "number": "56271",
+   "ours": "SMET-CMGR",
+   "open": "SMET-RRB",
+   "name": "SMET-RRB PAS",
+   "open_name": "Shimoga Birur Passenger"
+  },
+  {
+   "number": "56272",
+   "ours": "CMGR-SMET",
+   "open": "RRB-SMET",
+   "name": "RRB-SMET PAS",
+   "open_name": "Birur Shimoga Town Passenger"
+  },
+  {
+   "number": "56333",
+   "ours": "EDN-QLN",
+   "open": "PUU-QLN",
+   "name": "EDN-QLN PASS",
+   "open_name": "Punalur Kollam Passenger"
+  },
+  {
+   "number": "56334",
+   "ours": "QLN-EDN",
+   "open": "QLN-PUU",
+   "name": "QLN-EDN PASS",
+   "open_name": "Kollam Punalur Passenger"
+  },
+  {
+   "number": "56335",
+   "ours": "EDN-QLN",
+   "open": "PUU-QLN",
+   "name": "EDN-QLN PASS",
+   "open_name": "Punalur Kollam Passenger"
+  },
+  {
+   "number": "56336",
+   "ours": "QLN-EDN",
+   "open": "QLN-PUU",
+   "name": "QLN-EDN PASS",
+   "open_name": "Kollam Punalur Passenger"
+  },
+  {
+   "number": "56513",
+   "ours": "KIK-SBC",
+   "open": "SA-SBC",
+   "name": "NCR-SBC PASS",
+   "open_name": "Salem Bangalore passenger"
+  },
+  {
+   "number": "56514",
+   "ours": "SBC-KIK",
+   "open": "SBC-SA",
+   "name": "SBC-KIK PASS",
+   "open_name": "Bangalore Salem Passenger"
+  },
+  {
+   "number": "56700",
+   "ours": "MDU-PUU",
+   "open": "MDU-QLN",
+   "name": "MDU-PUU PASS",
+   "open_name": "Madurai-Kollam Passenger"
+  },
+  {
+   "number": "56701",
+   "ours": "PUU-MDU",
+   "open": "QLN-MDU",
+   "name": "QLN-MDU PASS",
+   "open_name": "Madurai Passenger"
+  },
+  {
+   "number": "56709",
+   "ours": "PLNI-MDU",
+   "open": "DG-MDU",
+   "name": "PLNI-MDU PAS",
+   "open_name": "Dindigul Madurai Passenger"
+  },
+  {
+   "number": "56710",
+   "ours": "MDU-PLNI",
+   "open": "MDU-DG",
+   "name": "MDU-PLNI PAS",
+   "open_name": "Madurai Dindigul Passenger"
+  },
+  {
+   "number": "14523",
+   "ours": "BJU-UMB",
+   "open": "MFP-UMB",
+   "name": "MFP-UMB EXPR",
+   "open_name": "Harihar Express"
+  },
+  {
+   "number": "55029",
+   "ours": "NKE-GKP",
+   "open": "MFP-GKP",
+   "name": "NKE-GKP PASS",
+   "open_name": "Muzaffarpur Gorakhpur Passenger"
+  },
+  {
+   "number": "56909",
+   "ours": "SBC-HPT",
+   "open": "SBC-UBL",
+   "name": "SBC-HPT PASS",
+   "open_name": "Bangalore Hospet Passenger"
+  },
+  {
+   "number": "56912",
+   "ours": "UBL-JRU",
+   "open": "UBL-SBC",
+   "name": "UBL-JRU PASS",
+   "open_name": "Hubli Bangalore Passenger"
+  },
+  {
+   "number": "56918",
+   "ours": "SMET-RRB",
+   "open": "SMET-SBC",
+   "name": "SMET-RRB PAS",
+   "open_name": "Shimoga Bangalore Passenger"
+  },
+  {
+   "number": "57155",
+   "ours": "GR-HYB",
+   "open": "WADI-HYB",
+   "name": "WADIPASS",
+   "open_name": "Gulbarga-Hyderabad Passenger"
+  },
+  {
+   "number": "57264",
+   "ours": "NS-BVRM",
+   "open": "NS-VSKP",
+   "name": "BVRM/VSKP PA",
+   "open_name": "Narasapur Visakhapatnam (LINK) Passenger"
+  },
+  {
+   "number": "57265",
+   "ours": "BVRM-NS",
+   "open": "VSKP-NS",
+   "name": "NS PASS",
+   "open_name": "Visakhapatnam Narasapur (LINK) Passenger"
+  },
+  {
+   "number": "57502",
+   "ours": "BDHN-MZL",
+   "open": "BDHN-NZB",
+   "name": "BDHN-MZL PAS",
+   "open_name": "Bodhan Nizamabad Passenger"
+  },
+  {
+   "number": "57503",
+   "ours": "MZL-BDHN",
+   "open": "NZB-BDHN",
+   "name": "MZL-BDHN PAS",
+   "open_name": "Nizamabad Bodhan Passenger"
+  },
+  {
+   "number": "57448",
+   "ours": "MBNR-MZL",
+   "open": "MBNR-SC",
+   "name": "MBNR-MZL PAS",
+   "open_name": "Mahbubnagar Secunderabad Passenger"
+  },
+  {
+   "number": "58014",
+   "ours": "BKSC-ADRA",
+   "open": "BKSC-HWH",
+   "name": "BKSC HWH PAS",
+   "open_name": "Bokaro Steel City-Howrah Fast Passenger"
+  },
+  {
+   "number": "58008",
+   "ours": "BHC-KGP",
+   "open": "JJKR-KGP",
+   "name": "BHC-KGP PASS",
+   "open_name": "Jajpur Keonjhar kharagpur"
+  },
+  {
+   "number": "58208",
+   "ours": "JNRD-R",
+   "open": "KSNG-R",
+   "name": "JNRD-R PASSE",
+   "open_name": "Khariar Raipur Passenger"
+  },
+  {
+   "number": "58213",
+   "ours": "TIG-BSP",
+   "open": "JSG-BSP",
+   "name": "TIG-BSP PASS",
+   "open_name": "Jharsuguda Bilaspur Passenger"
+  },
+  {
+   "number": "58214",
+   "ours": "BSP-TIG",
+   "open": "BSP-JSG",
+   "name": "BSP-TIG PASS",
+   "open_name": "Bilaspur Jharsuguda Passenger"
+  },
+  {
+   "number": "58224",
+   "ours": "ABKP-APR",
+   "open": "ABKP-MDGR",
+   "name": "ABKP-APR PAS",
+   "open_name": "Ambikapur Manendragarh Passang"
+  },
+  {
+   "number": "58408",
+   "ours": "BBS-BHC",
+   "open": "PURI-KUR",
+   "name": "BBS-BHC PASS",
+   "open_name": "Puri Khurda Road Passenger"
+  },
+  {
+   "number": "58603",
+   "ours": "KGP-GMO",
+   "open": "KGP-DHN",
+   "name": "KGP GOMO PAS",
+   "open_name": "Kharagpur-Dhanbad Passenger"
+  },
+  {
+   "number": "58604",
+   "ours": "GMO-KGP",
+   "open": "DHN-KGP",
+   "name": "GOMO KGP PAS",
+   "open_name": "Dhanbad Kharagpur Passenger"
+  },
+  {
+   "number": "58537",
+   "ours": "KRPU-VSKP",
+   "open": "RGDA-VSKP",
+   "name": "KRPU-VSKP PA",
+   "open_name": "Rayagada Vishakhapatnam Passenger"
+  },
+  {
+   "number": "58538",
+   "ours": "VSKP-KRPU",
+   "open": "VSKP-RGDA",
+   "name": "VSKP-KRPU PA",
+   "open_name": "Visakhapatnam Rayagada Passenger"
+  },
+  {
+   "number": "58653",
+   "ours": "RNC-TORI",
+   "open": "RNC-LAD",
+   "name": "RNC BICI -TO",
+   "open_name": "Ranchi - Lohardaga - Barkichampi Passenger"
+  },
+  {
+   "number": "58654",
+   "ours": "TORI-RNC",
+   "open": "LAD-RNC",
+   "name": "TORI-BICI -",
+   "open_name": "Barkichampi - Lohardaga - Ranchi Passenger"
+  },
+  {
+   "number": "58711",
+   "ours": "KDRI-DTR",
+   "open": "TBD-DTR",
+   "name": "KENDRI-DHAMT",
+   "open_name": "Telibandha Dhamtari Passenger"
+  },
+  {
+   "number": "58712",
+   "ours": "DTR-KDRI",
+   "open": "DTR-TBD",
+   "name": "DHAMTARI-KEN",
+   "open_name": "Dhamtari Telibandha Passenger"
+  },
+  {
+   "number": "58713",
+   "ours": "KDRI-DTR",
+   "open": "TBD-DTR",
+   "name": "KENDRI-DHAMT",
+   "open_name": "Telibandha Dhamtari Passenger"
+  },
+  {
+   "number": "58714",
+   "ours": "DTR-KDRI",
+   "open": "DTR-TBD",
+   "name": "DHAMTARI-KEN",
+   "open_name": "Dhamtari Telibandha Passenger"
+  },
+  {
+   "number": "58715",
+   "ours": "KDRI-DTR",
+   "open": "TBD-DTR",
+   "name": "KENDRI-DHAMT",
+   "open_name": "Telibandha Dhamtari Passenger"
+  },
+  {
+   "number": "58716",
+   "ours": "DTR-KDRI",
+   "open": "DTR-TBD",
+   "name": "DHAMTARI-KEN",
+   "open_name": "Dhamtari Telibandha Passenger"
+  },
+  {
+   "number": "58717",
+   "ours": "KDRI-RIM",
+   "open": "TBD-RIM",
+   "name": "KENDRI-RAJIM",
+   "open_name": "Telibandha Rajim Passenger"
+  },
+  {
+   "number": "58718",
+   "ours": "RIM-KDRI",
+   "open": "RIM-TBD",
+   "name": "RAJIM-KENDRI",
+   "open_name": "RAJIM TELIBANDHA PASS"
+  },
+  {
+   "number": "59048",
+   "ours": "ST-BL",
+   "open": "ST-VR",
+   "name": "SURAT BL PAS",
+   "open_name": "Surat Virar Passenger"
+  },
+  {
+   "number": "59117",
+   "ours": "PRTN-CTD",
+   "open": "PRTN-BDE",
+   "name": "PRTN-BDE",
+   "open_name": "Pratapnagar Bodeli Passenger"
+  },
+  {
+   "number": "59122",
+   "ours": "CTD-BRC",
+   "open": "BDE-PRTN",
+   "name": "BDE-PRTN PAS",
+   "open_name": "Bodeli Pratapnagar Passenger"
+  },
+  {
+   "number": "59229",
+   "ours": "DHG-BVC",
+   "open": "BTD-BVC",
+   "name": "DHG - BVC PA",
+   "open_name": "Botad Jn-Bhavnagar T Passenger"
+  },
+  {
+   "number": "59230",
+   "ours": "BVC-DHG",
+   "open": "BVC-ST",
+   "name": "BVC - DHG PA",
+   "open_name": "Bhavnagar Botad Passenger"
+  },
+  {
+   "number": "59440",
+   "ours": "ADI-BCT",
+   "open": "ADI-BVI",
+   "name": "AHMADABAD PA",
+   "open_name": "Ahmedabad Passenger"
+  },
+  {
+   "number": "59601",
+   "ours": "MJ-AII",
+   "open": "BER-AII",
+   "name": "MJ AII PASS",
+   "open_name": "Beawar Ajmer Passenger"
+  },
+  {
+   "number": "59602",
+   "ours": "AII-MJ",
+   "open": "AII-BER",
+   "name": "AII MJ PASS",
+   "open_name": "Ajmer Beawar Passenger"
+  },
+  {
+   "number": "63208",
+   "ours": "PNBE-JSME",
+   "open": "PNBE-JAJ",
+   "name": "PNBE-JSME ME",
+   "open_name": "Patna Jhajha Passenger MEMU"
+  },
+  {
+   "number": "63225",
+   "ours": "PNBE-MGS",
+   "open": "PNBE-BXR",
+   "name": "PNBE-MGS MEM",
+   "open_name": "Patna Buxar Passenger MEMU"
+  },
+  {
+   "number": "63226",
+   "ours": "BSB-PNBE",
+   "open": "BXR-PNBE",
+   "name": "BSB-PNBE MEM",
+   "open_name": "Buxar Patna Passenger"
+  },
+  {
+   "number": "63227",
+   "ours": "PNBE-MGS",
+   "open": "PNBE-BXR",
+   "name": "PNBE-MGS MEM",
+   "open_name": "Patna Buxar Passenger MEMU"
+  },
+  {
+   "number": "63228",
+   "ours": "MGS-PNBE",
+   "open": "BXR-PNBE",
+   "name": "MGS-PNBE  ME",
+   "open_name": "Baxur Patna Passenger MEMU"
+  },
+  {
+   "number": "63231",
+   "ours": "PNBE-MGS",
+   "open": "PNBE-BXR",
+   "name": "PNBE-MGS MEM",
+   "open_name": "Patna Buxar Passenger DMU"
+  },
+  {
+   "number": "54159",
+   "ours": "JHS-ALD",
+   "open": "JHS-BNDA",
+   "name": "JHS-ALD PASS",
+   "open_name": "Jhansi Banda Passenger"
+  },
+  {
+   "number": "63572",
+   "ours": "MKA-JSME",
+   "open": "KIUL-JSME",
+   "name": "MKA - JSME M",
+   "open_name": "Kiul Jasidih Passenger MEMU"
+  },
+  {
+   "number": "51671",
+   "ours": "ET-STA",
+   "open": "ET-KTE",
+   "name": "ET-KTE FAST",
+   "open_name": "ITARSI - KATNI Fast Passenger"
+  },
+  {
+   "number": "14125",
+   "ours": "ALD-MUR",
+   "open": "ALD-FD",
+   "name": "SARYU EXPRES",
+   "open_name": "Saryu Express"
+  },
+  {
+   "number": "19025",
+   "ours": "ST-AMI",
+   "open": "ST-MHV",
+   "name": "SURAT AMRAVA",
+   "open_name": "Surat Bhavnagar Express Slip"
+  },
+  {
+   "number": "57631",
+   "ours": "SUR-GTL",
+   "open": "SUR-RC",
+   "name": "RC PASS",
+   "open_name": "Solapur-Raichur Passenger"
+  },
+  {
+   "number": "59803",
+   "ours": "RTM-KOTA",
+   "open": "NAD-KOTA",
+   "name": "RTM-KOTA PAS",
+   "open_name": "Nagda Kota Passenger"
+  },
+  {
+   "number": "17651",
+   "ours": "CGL-KCG",
+   "open": "MS-KCG",
+   "name": "CGL-KCG EXP",
+   "open_name": "Chennai Egmore Kacheguda Express"
+  },
+  {
+   "number": "17652",
+   "ours": "KCG-CGL",
+   "open": "KCG-MS",
+   "name": "KCG-CGL  EXP",
+   "open_name": "Kacheguda Chennai Egmore Express"
+  },
+  {
+   "number": "55541",
+   "ours": "HJP-BHBR",
+   "open": "HJP-SV",
+   "name": "HJP-BHBR PAS",
+   "open_name": "Hajipur-Fulwaria Passenger"
+  },
+  {
+   "number": "57594",
+   "ours": "NED-MED",
+   "open": "NED-KCG",
+   "name": "MED PASS",
+   "open_name": "Nanded Kacheguda Passenger"
+  },
+  {
+   "number": "13409",
+   "ours": "MLDT-JMP",
+   "open": "MLDT-BGP",
+   "name": "MLDT-JMP INT",
+   "open_name": "InterCity Express"
+  },
+  {
+   "number": "52974",
+   "ours": "SWD-DADN",
+   "open": "AK-RTM",
+   "name": "SWD-DADN MG",
+   "open_name": "Akola Ratlam Fast Passenger"
+  },
+  {
+   "number": "53021",
+   "ours": "AZ-SBG",
+   "open": "AZ-BGP",
+   "name": "AZ-SBG PASSE",
+   "open_name": "Azimganj Bhagalpur Passenger"
+  },
+  {
+   "number": "59307",
+   "ours": "INDB-UJN",
+   "open": "INDB-JP",
+   "name": "INDB UJN PAS",
+   "open_name": "Indore Jaipur link Express"
+  },
+  {
+   "number": "63554",
+   "ours": "BSB-ASN",
+   "open": "ASN-BKSC",
+   "name": "BSB ASN PASS",
+   "open_name": "Asansol-Bokaro Steel City MEMU Passenger"
+  },
+  {
+   "number": "06593",
+   "ours": "WFD-BYPL",
+   "open": "YPR-HSRA",
+   "name": "WFD-BYPL DEM",
+   "open_name": "Yesvantpur-Hosur Passenger Special"
+  },
+  {
+   "number": "06001",
+   "ours": "MS-TEN",
+   "open": "MAS-QLN",
+   "name": "MS-TEN SPECI",
+   "open_name": "Chennai Central-Kollam SF Special"
+  },
+  {
+   "number": "11063",
+   "ours": "MS-SA",
+   "open": "MS-MTDM",
+   "name": "MS SA SUPER",
+   "open_name": "CHENNAI EGMORE - METTUR DAM SLIP EXP"
+  },
+  {
+   "number": "06010",
+   "ours": "PDY-SRC",
+   "open": "QLN-MAS",
+   "name": "PDY-SRC SPL",
+   "open_name": "KollamChennai Central SF Special"
+  },
+  {
+   "number": "07604",
+   "ours": "KJM-KCG",
+   "open": "KMC-KCG",
+   "name": "KJM-KCG HSP",
+   "open_name": "Kamareddi Kacheguda Special"
+  },
+  {
+   "number": "09722",
+   "ours": "UDZ-JP",
+   "open": "DEE-JP",
+   "name": "UDZ JP SF SP",
+   "open_name": "Delhi Sarai Rohilla -Jaipur SF Special"
+  },
+  {
+   "number": "12071",
+   "ours": "DR-J",
+   "open": "CSTM-AWB",
+   "name": "JANSHATABDI",
+   "open_name": "Mumbai Aurangabad Jan Shatabdi"
+  },
+  {
+   "number": "12471",
+   "ours": "BDTS-SVDK",
+   "open": "BDTS-JAT",
+   "name": "SWARAJ EXPRE",
+   "open_name": "Mumbai Bandra (T.) - Jammu Tawi SF Swaraj Express"
+  },
+  {
+   "number": "12193",
+   "ours": "YPR-JBP",
+   "open": "BPL-PBH",
+   "name": "YPR-JBP WEEK",
+   "open_name": "Bhopal Partapgarh Express"
+  },
+  {
+   "number": "12467",
+   "ours": "JSM-JP",
+   "open": "BKN-JP",
+   "name": "LEELAN EXP",
+   "open_name": "Bikaner Jaipur InterCity"
+  },
+  {
+   "number": "12653",
+   "ours": "MS-TPJ",
+   "open": "TPJ-MAQ",
+   "name": "ROCKFORT EXP",
+   "open_name": "Tiruchirappalli Mangalore Weekly Superfast Express"
+  },
+  {
+   "number": "12561",
+   "ours": "JYG-NDLS",
+   "open": "DBG-NDLS",
+   "name": "SWATANTRTA S",
+   "open_name": "Swatantrata Sainani Express"
+  },
+  {
+   "number": "12861",
+   "ours": "VSKP-KZJ",
+   "open": "VSKP-NZM",
+   "name": "VSKP-KZJ LIN",
+   "open_name": "Link Superfast Express"
+  },
+  {
+   "number": "14019",
+   "ours": "AGTL-ANVT",
+   "open": "CWA-DEE",
+   "name": "AGTL-ANVT SU",
+   "open_name": "Chhindwara Delhi SR (Biweekly) Kanhan valley Express"
+  },
+  {
+   "number": "21068",
+   "ours": "RBL-PBH",
+   "open": "RBL-LTT",
+   "name": "RBL-PBH-LTT",
+   "open_name": "Rai Bareli-Mumbai LTT Saket Express"
+  },
+  {
+   "number": "51189",
+   "ours": "ET-ACOI",
+   "open": "ET-ALD",
+   "name": "ET ALD PASS",
+   "open_name": "ITARSI - ALLAHABAD Passenger"
+  },
+  {
+   "number": "51606",
+   "ours": "CHRM-KMZ",
+   "open": "CHRM-DMO",
+   "name": "CHRM-KMZ PAS",
+   "open_name": "Chirmiri Katni Passenger"
+  },
+  {
+   "number": "56889",
+   "ours": "TPTY-KPD",
+   "open": "TVR-TTP",
+   "name": "TPTY-KPD PAS",
+   "open_name": "Tiruvarur Tiruturaipudi Passenger"
+  },
+  {
+   "number": "54602",
+   "ours": "ASR-SDLP",
+   "open": "ASR-HSR",
+   "name": "ASR-HSR PASS",
+   "open_name": "Amritsar Hisar Passenger"
+  },
+  {
+   "number": "57593",
+   "ours": "MED-NED",
+   "open": "KCG-NED",
+   "name": "NED PASS",
+   "open_name": "Kacheguda Nanded Passenger"
+  },
+  {
+   "number": "58207",
+   "ours": "R-JNRD",
+   "open": "R-KSNG",
+   "name": "R-JNRD PASSE",
+   "open_name": "Raipur Kesinga Passenger"
+  },
+  {
+   "number": "67295",
+   "ours": "RJY-RVD",
+   "open": "RJY-VSKP",
+   "name": "RJY-RVD PASS",
+   "open_name": "Rajahmundry Visakhapatnam Pass"
+  },
+  {
+   "number": "67296",
+   "ours": "VSKP-TUNI",
+   "open": "VSKP-RJY",
+   "name": "VSKP-TUNI PA",
+   "open_name": "Visakhapatnam Rajahmundry Pass"
+  },
+  {
+   "number": "70101",
+   "ours": "PERN-KAWR",
+   "open": "MAO-KAWR",
+   "name": "PERN - MAO-",
+   "open_name": "Madgaon Karwar Passenger"
+  }
+ ],
+ "checked": 11260,
+ "open_matched": 3936
+}

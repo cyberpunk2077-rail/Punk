@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail Mate: Indian train timetables, routes and station alarms</title>
+<meta name="description" content="Find trains between stations, see a train's route and expected position, and set an alarm before your stop. Free, in 12 Indian languages.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:300 700;src:url(fonts/inter.woff2) format("woff2");font-display:swap}
+:root{
+  --ink:#0b0b0b;--soft:#5f5f5f;--line:#e6e6e3;--paper:#fff;--wash:#f6f6f3;--rail:#c2410c;
+  --serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rail);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,7.4vw,92px);line-height:.98}
+h2{font-size:clamp(36px,4.6vw,56px);line-height:1.05}
+em{color:#6b6b6b}
+h3{font-size:17px;font-weight:600;margin:0 0 6px}
+p{margin:0}
+.soft{color:var(--soft)}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 var(--serif);margin-right:auto;white-space:nowrap}
+.brand img{width:40px;height:40px}
+@media(max-width:400px){.brand{font-size:25px;gap:8px}.brand img{width:34px;height:34px}}
+@media(max-width:360px){header .wrap{gap:10px!important}nav{gap:10px!important;font-size:13px}.brand{font-size:22px;gap:6px}.brand img{width:30px;height:30px}}
+nav{display:flex;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s}
+.pill:hover{background:#333}
+.pill.light{background:#fff;color:var(--ink);border-color:#cfcfca}
+.pill.light:hover{background:var(--wash)}
+
+/* Hero: headline and search on white, train photo below, fading into the page */
+.hero{position:relative;overflow:hidden;padding:64px 0 clamp(290px,24vw,560px)}
+.photo{position:absolute;inset:auto 0 0;height:max(430px,39vw);background:url(img/hero-2876.webp) 88% 0/cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff 0,rgba(255,255,255,.9) 14%,rgba(255,255,255,.45) 27%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 82%,#fff 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:56px;align-items:center}
+.lead{font-size:19px;font-weight:400;line-height:1.6;color:#3a3a3a;max-width:30em;margin:24px 0 0}
+
+/* Search card */
+.search{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 60px -24px rgba(20,20,20,.28)}
+.tabs{display:flex;gap:4px;background:var(--wash);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;color:var(--soft);font-size:14px;font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+form[hidden]{display:none}
+form{display:grid;gap:10px}
+.field{position:relative;border:1px solid var(--line);border-radius:14px;padding:8px 16px}
+.field:focus-within{border-color:var(--ink)}
+.field label{display:block;font-size:12.5px;color:var(--soft)}
+.field input{width:100%;height:30px;border:0;outline:0;background:none;padding:0;font-size:17px;font-weight:500}
+.field input::placeholder{color:#767676;font-weight:400}
+.pair{position:relative;display:grid;gap:10px}
+.pair .field input{padding-right:54px}
+.swap{position:absolute;right:14px;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.swap:hover{background:var(--wash)}
+.days{display:flex;gap:8px}
+.days label{flex:1;position:relative;cursor:pointer}
+.days input[type=radio]{position:absolute;opacity:0;inset:0}
+.days span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:500}
+.days input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.days input:focus-visible+span{outline:2px solid var(--rail);outline-offset:2px}
+.days input[type=date]{flex:1.2;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font-size:14px;background:#fff}
+.days input[type=date].on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.search .pill{width:100%}
+.err{color:#b42318;font-size:14px;min-height:0}
+.err:empty{display:none}
+.list{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:10;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.25);max-height:290px;overflow:auto}
+.list[hidden]{display:none}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:15px}
+.list li b{font-weight:500;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.list li[aria-selected=true],.list li:hover{background:var(--wash)}
+.list .none{color:var(--soft);cursor:default}
+
+/* Numbers */
+.facts{display:flex;flex-wrap:wrap;gap:18px 64px;padding-top:34px}
+.facts div{display:flex;align-items:baseline;gap:10px;color:var(--soft)}
+.facts strong{font:400 38px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+
+section{padding:96px 0 0}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center}
+.feats{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+.feats li{padding:18px 0;border-top:1px solid var(--line)}
+.feats p{color:var(--soft);font-size:15.5px}
+#features{padding-top:72px}
+#features .two{gap:56px}
+#features .feats{grid-template-columns:minmax(0,1fr);margin-top:22px}
+#features .feats li{padding:12px 0}
+#features .feats h3{font-size:17px}
+#features .feats p{font-size:15px;margin-top:2px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;width:100%;max-width:400px;justify-self:center}
+.shots img{width:100%;height:auto;display:block;border-radius:26px;border:6px solid var(--ink);background:#fff;box-shadow:0 24px 48px -24px rgba(0,0,0,.35)}
+.shots img+img{margin-top:28px}
+#app{padding-top:72px}
+.appgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;margin-top:26px}
+.change{margin:0}
+.change img{width:100%;height:auto;display:block;border-radius:22px;border:5px solid var(--ink);background:#fff;box-shadow:0 20px 40px -22px rgba(0,0,0,.35)}
+.change figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--soft)}
+.change figcaption strong{color:var(--ink)}
+.all{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.all li{padding:10px 0;border-top:1px solid var(--line)}
+.all h3{font-size:15.5px;margin:0 0 2px}
+.all p{color:var(--soft);font-size:13.5px;line-height:1.45;margin:0}
+.langs{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:18px}
+.get{margin-top:96px;background:var(--ink);color:#fff;padding:88px 0}
+.get em{color:#a3a3a3}
+.get .two{grid-template-columns:1.2fr 1fr}
+.get p{color:#c4c4c4;margin-top:18px;max-width:34em}
+.get ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.get ol li{counter-increment:s;padding:16px 0 16px 44px;position:relative;border-top:1px solid #333;color:#dcdcdc}
+.get ol li::before{content:counter(s);position:absolute;left:0;top:10px;font:400 28px/1.2 var(--serif);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.get .pill{background:#fff;color:var(--ink);border-color:#fff}
+.get .pill.line{background:none;color:#fff;border-color:#666}
+.get .pill.line:hover{background:#222}
+footer{padding:36px 0 48px;font-size:14px;color:var(--soft)}
+footer .wrap{display:grid;gap:10px}
+footer p{max-width:80ch}
+
+@media(max-width:900px){
+  #features .two{gap:28px}
+  #app{padding-top:56px}
+  .appgrid{grid-template-columns:190px minmax(0,1fr);gap:28px}
+  .all{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  #features{padding-top:56px}
+  .shots{max-width:320px}
+  .feats{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:44px}
+  .hero .wrap,.two,.get .two{grid-template-columns:minmax(0,1fr);gap:36px}
+  .photo{background-image:url(img/hero-1500.webp)}
+  section{padding-top:72px}
+}
+@media(max-width:480px){
+  .shots{gap:10px;max-width:280px}
+  .appgrid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .change{max-width:210px;justify-self:center;text-align:center}
+  .change img{border-width:4px;border-radius:16px}
+  .all{column-gap:14px}
+  .all li{padding:8px 0}
+  .all h3{font-size:14.5px}
+  .all p{font-size:12.5px}
+  nav a[href="#app"]{display:none}
+  .shots img{border-width:4px;border-radius:16px}
+  .shots img+img{margin-top:18px}
+  .wrap{padding:0 16px}
+  header .wrap{gap:16px}
+  nav{gap:16px;white-space:nowrap}
+  .lead{font-size:17px}
+  .days{flex-wrap:wrap}
+  .days input[type=date]{flex:1 0 100%}
+  .facts{gap:14px 36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* A station alarm can ring on this page too */
+.ring{width:min(360px,calc(100% - 32px));padding:28px;border:0;border-radius:24px;text-align:center}
+.ring::backdrop{background:rgba(0,0,0,.5)}
+.ring .mi{display:none}
+.ring h2{font-size:34px;margin-bottom:8px}
+.ring .btn{margin-top:20px;min-height:48px;padding:0 30px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="40">Rail Mate</a>
+    <nav aria-label="Main">
+      <a href="live.html" data-t="nav_live">Live</a>
+      <a href="#app">Features</a>
+      <a href="#download">Android app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="search">
+    <div class="photo" role="img" aria-label="An orange train on the track under a blue sky"></div>
+    <div class="wrap">
+      <div class="intro">
+        <h1>Which train, <em>what time,</em> which stop.</h1>
+        <p class="lead">Choose where you start and where you are going. See direct trains first, then ones with a change.</p>
+      </div>
+
+      <div class="search">
+        <div class="tabs" role="tablist" aria-label="What to search">
+          <button type="button" role="tab" id="t-between" aria-controls="f-between" aria-selected="true">Route</button>
+          <button type="button" role="tab" id="t-train" aria-controls="f-train" aria-selected="false" tabindex="-1">Train</button>
+          <button type="button" role="tab" id="t-station" aria-controls="f-station" aria-selected="false" tabindex="-1">Station</button>
+          <button type="button" role="tab" id="t-pnr" aria-controls="f-pnr" aria-selected="false" tabindex="-1">PNR</button>
+        </div>
+
+        <form id="f-between" role="tabpanel" aria-labelledby="t-between" novalidate>
+          <div class="pair">
+            <div class="field"><label for="from" data-t="from">From</label><input id="from" data-list="stations" placeholder="Jaipur or JP"></div>
+            <button class="swap" type="button" aria-label="Swap From and To" data-t-label="swap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg></button>
+            <div class="field"><label for="to" data-t="to">To</label><input id="to" data-list="stations" placeholder="Ratlam or RTM"></div>
+          </div>
+          <div class="days" role="group" aria-label="Journey date">
+            <label><input type="radio" name="day" value="0" checked><span data-t="today">Today</span></label>
+            <label><input type="radio" name="day" value="1"><span data-t="tomorrow">Tomorrow</span></label>
+            <input type="date" id="date" aria-label="Another date" data-t-label="pick_date">
+          </div>
+          <p class="err" role="alert"></p>
+          <button class="pill" data-t="find_trains">Find trains</button>
+        </form>
+
+        <form id="f-train" role="tabpanel" aria-labelledby="t-train" novalidate hidden>
+          <div class="field"><label for="train" data-t="train_search">Train number or name</label><input id="train" data-list="trains" placeholder="12951 or Rajdhani"></div>
+          <p class="err" role="alert"></p>
+          <button class="pill">Show train</button>
+        </form>
+
+        <form id="f-station" role="tabpanel" aria-labelledby="t-station" novalidate hidden>
+          <div class="field"><label for="station" data-t="station_search">Station name or code</label><input id="station" data-list="stations" placeholder="Kota or KOTA"></div>
+          <p class="err" role="alert"></p>
+          <button class="pill">Show its trains</button>
+        </form>
+
+        <form id="f-pnr" role="tabpanel" aria-labelledby="t-pnr" novalidate hidden>
+          <div class="field"><label for="pnr" data-t="pnr_hint">10-digit PNR number</label><input id="pnr" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2265248473"></div>
+          <p class="err" role="alert"></p>
+          <button class="pill" data-t="check_pnr">Check PNR status</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap facts">
+    <div><strong>{{TRAINS}}</strong> trains</div>
+    <div><strong>{{STATIONS}}</strong> stations</div>
+  </div>
+
+  <section id="features">
+    <div class="wrap two">
+      <div>
+      <h2>Made for the <em>whole journey.</em></h2>
+      <ul class="feats">
+        <li><h3>Direct trains, then connections</h3><p>If no single train goes there, see where to change and how long you will wait.</p></li>
+        <li><h3>Stations close by</h3><p>Search New Delhi and trains from Hazrat Nizamuddin show up too, up to 25 km away.</p></li>
+        <li><h3>Where the train should be now</h3><p>Worked out from the timetable. If the train is late, add the delay and every stop moves with it.</p></li>
+        <li><h3>Every train at a station</h3><p>See which trains come and go in the next few hours, or over the whole day.</p></li>
+      </ul>
+      </div>
+      <div class="shots">
+        <img src="img/app-results.webp" alt="Rail Mate showing trains from Jaipur to Ratlam" width="780" height="1560" loading="lazy">
+        <img src="img/app-train.webp" alt="Rail Mate showing where a train should be now and its stops" width="780" height="1560" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="app">
+    <div class="wrap">
+      <h2>Everything in <em>the app.</em></h2>
+      <div class="appgrid">
+        <figure class="change">
+          <img src="img/app-connecting.webp" alt="Rail Mate showing ways from Jaipur to Ratlam with one or two changes, the wait at each station and the total time" width="780" height="1424" loading="lazy">
+          <figcaption><strong>Connecting trains:</strong> where to change, the wait and the total time.</figcaption>
+        </figure>
+        <ul class="all">
+          <li><h3>Trains between stations</h3><p>Pick Today, Tomorrow or any date and see every train that runs that day.</p></li>
+          <li><h3>Connecting trains</h3><p>Journeys with up to 3 changes when no single train fits.</p></li>
+          <li><h3>Nearby stations</h3><p>Trains from other stations of the same city, up to 25 km away, at both ends.</p></li>
+          <li><h3>Where the train is now</h3><p>Its expected position from the timetable, with every stop, halt and distance.</p></li>
+          <li><h3>Running late?</h3><p>Add the delay and all the times ahead move with it.</p></li>
+          <li><h3>Wake-up alarm</h3><p>Rings before your stop, even when the app is closed.</p></li>
+          <li><h3>Station board</h3><p>Trains coming and going in the next hours, with live times and platforms when online.</p></li>
+          <li><h3>PNR status</h3><p>Each passenger's booking and current status, coach and berth, and whether the chart is ready.</p></li>
+          <li><h3>Fare calculator</h3><p>Fares for every class, with base fare, superfast charge and GST shown apart.</p></li>
+          <li><h3>Train on the map</h3><p>See the route and the train's expected place on a map.</p></li>
+          <li><h3>Saved trains</h3><p>Keep the trains you take often one tap away.</p></li>
+          <li><h3>Works without signal</h3><p>The timetable is inside the app, so searches work offline.</p></li>
+          <li><h3>12 languages</h3><p>English, Hindi, Bengali, Tamil and eight more, switched any time.</p></li>
+          <li><h3>Your colours</h3><p>Light or dark look, and a colour of your choice for the home page.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="get" id="download">
+    <div class="wrap two">
+      <div>
+        <h2>Take it <em>on the train.</em></h2>
+        <p>The timetable is stored inside the Android app, so searches still work when the signal is gone. It can also wake you before your stop, even when the app is closed. Pick any of 12 languages:</p>
+        <p class="langs"><span lang="en">English</span> <span lang="hi">हिन्दी</span> <span lang="bn">বাংলা</span> <span lang="mr">मराठी</span> <span lang="te">తెలుగు</span> <span lang="ta">தமிழ்</span> <span lang="gu">ગુજરાતી</span> <span lang="kn">ಕನ್ನಡ</span> <span lang="ml">മലയാളം</span> <span lang="or">ଓଡ଼ିଆ</span> <span lang="pa">ਪੰਜਾਬੀ</span> <span lang="as">অসমীয়া</span></p>
+        <div class="acts">
+          <a class="pill" href="download/rail-mate.apk" download>Download for Android</a>
+          <a class="pill line" href="download/rail-mate-older-phones.apk" download>For older phones</a>
+        </div>
+        <p style="font-size:14px">Version {{VERSION}}, {{SIZE}}. Needs Android 7 or newer.</p>
+      </div>
+      <ol>
+        <li>Download the file and open it.</li>
+        <li>If your phone asks, allow installing from this browser.</li>
+        <li>Start the app and pick your language.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Rail Mate is an independent app. It is not connected with Indian Railways or IRCTC. Times can change, so check with the railway before you travel.</p>
+    <p>The train picture was made with AI.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/site.js?v={{BUILD}}"></script>
+</body>
+</html>

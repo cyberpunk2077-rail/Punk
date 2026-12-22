@@ -1,0 +1,21 @@
+# Only the Rail Mate app, website and backend are kept in git.
+/*
+!/.gitignore
+!/rail_pulse/
+!/website/
+!/backend/
+
+# Secrets: never commit.
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+
+# Built output and large files.
+/rail_pulse/release/
+/website/dist/
+node_modules/
+*.apk
+*.aab
+__pycache__/

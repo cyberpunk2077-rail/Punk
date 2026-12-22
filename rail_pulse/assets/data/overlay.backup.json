@@ -1,0 +1,445 @@
+{
+ "note": "Hand-maintained additions the CSV does not carry. Coordinates are approximate.",
+ "aliases": {
+  "MMCT": "BCT",
+  "RKMP": "HBJ",
+  "VGLJ": "JHS",
+  "PRYJ": "ALD",
+  "DDU": "MGS"
+ },
+ "stations": {
+  "NDLS": {
+   "name": "New Delhi",
+   "state": "Delhi",
+   "lat": 28.6431,
+   "lng": 77.2197
+  },
+  "NZM": {
+   "name": "Hazrat Nizamuddin",
+   "state": "Delhi",
+   "lat": 28.588,
+   "lng": 77.2536
+  },
+  "BCT": {
+   "name": "Mumbai Central",
+   "state": "Maharashtra",
+   "lat": 18.9696,
+   "lng": 72.8195
+  },
+  "CSMT": {
+   "name": "Chhatrapati Shivaji Maharaj Terminus",
+   "state": "Maharashtra",
+   "lat": 18.9402,
+   "lng": 72.8356
+  },
+  "BVI": {
+   "name": "Borivali",
+   "state": "Maharashtra",
+   "lat": 19.229,
+   "lng": 72.857
+  },
+  "KYN": {
+   "name": "Kalyan Junction",
+   "state": "Maharashtra",
+   "lat": 19.235,
+   "lng": 73.131
+  },
+  "NK": {
+   "name": "Nasik Road",
+   "state": "Maharashtra",
+   "lat": 19.947,
+   "lng": 73.841
+  },
+  "BSL": {
+   "name": "Bhusaval Junction",
+   "state": "Maharashtra",
+   "lat": 21.048,
+   "lng": 75.787
+  },
+  "NGP": {
+   "name": "Nagpur Junction",
+   "state": "Maharashtra",
+   "lat": 21.152,
+   "lng": 79.089
+  },
+  "BPQ": {
+   "name": "Balharshah",
+   "state": "Maharashtra",
+   "lat": 19.846,
+   "lng": 79.349
+  },
+  "NRL": {
+   "name": "Neral Junction",
+   "state": "Maharashtra",
+   "lat": 19.027,
+   "lng": 73.318
+  },
+  "MAE": {
+   "name": "Matheran",
+   "state": "Maharashtra",
+   "lat": 18.986,
+   "lng": 73.269
+  },
+  "ST": {
+   "name": "Surat",
+   "state": "Gujarat",
+   "lat": 21.205,
+   "lng": 72.8406
+  },
+  "BRC": {
+   "name": "Vadodara Junction",
+   "state": "Gujarat",
+   "lat": 22.3105,
+   "lng": 73.1812
+  },
+  "ADI": {
+   "name": "Ahmedabad Junction",
+   "state": "Gujarat",
+   "lat": 23.0262,
+   "lng": 72.6005
+  },
+  "RTM": {
+   "name": "Ratlam Junction",
+   "state": "Madhya Pradesh",
+   "lat": 23.3427,
+   "lng": 75.043
+  },
+  "KNW": {
+   "name": "Khandwa Junction",
+   "state": "Madhya Pradesh",
+   "lat": 21.825,
+   "lng": 76.352
+  },
+  "ET": {
+   "name": "Itarsi Junction",
+   "state": "Madhya Pradesh",
+   "lat": 22.611,
+   "lng": 77.763
+  },
+  "BPL": {
+   "name": "Bhopal Junction",
+   "state": "Madhya Pradesh",
+   "lat": 23.267,
+   "lng": 77.413
+  },
+  "HBJ": {
+   "name": "Rani Kamlapati",
+   "state": "Madhya Pradesh",
+   "lat": 23.221,
+   "lng": 77.438
+  },
+  "GWL": {
+   "name": "Gwalior Junction",
+   "state": "Madhya Pradesh",
+   "lat": 26.217,
+   "lng": 78.181
+  },
+  "KOTA": {
+   "name": "Kota Junction",
+   "state": "Rajasthan",
+   "lat": 25.2222,
+   "lng": 75.884
+  },
+  "JHS": {
+   "name": "Virangana Lakshmibai Jhansi",
+   "state": "Uttar Pradesh",
+   "lat": 25.449,
+   "lng": 78.568
+  },
+  "AGC": {
+   "name": "Agra Cantt",
+   "state": "Uttar Pradesh",
+   "lat": 27.158,
+   "lng": 77.989
+  },
+  "MTJ": {
+   "name": "Mathura Junction",
+   "state": "Uttar Pradesh",
+   "lat": 27.4818,
+   "lng": 77.6745
+  },
+  "CNB": {
+   "name": "Kanpur Central",
+   "state": "Uttar Pradesh",
+   "lat": 26.454,
+   "lng": 80.351
+  },
+  "ALD": {
+   "name": "Prayagraj Junction",
+   "state": "Uttar Pradesh",
+   "lat": 25.444,
+   "lng": 81.825
+  },
+  "BSB": {
+   "name": "Varanasi Junction",
+   "state": "Uttar Pradesh",
+   "lat": 25.327,
+   "lng": 82.987
+  },
+  "MGS": {
+   "name": "Pt. Deen Dayal Upadhyaya Junction",
+   "state": "Uttar Pradesh",
+   "lat": 25.28,
+   "lng": 83.119
+  },
+  "GAYA": {
+   "name": "Gaya Junction",
+   "state": "Bihar",
+   "lat": 24.804,
+   "lng": 84.999
+  },
+  "DHN": {
+   "name": "Dhanbad Junction",
+   "state": "Jharkhand",
+   "lat": 23.792,
+   "lng": 86.429
+  },
+  "ASN": {
+   "name": "Asansol Junction",
+   "state": "West Bengal",
+   "lat": 23.689,
+   "lng": 86.975
+  },
+  "HWH": {
+   "name": "Howrah Junction",
+   "state": "West Bengal",
+   "lat": 22.583,
+   "lng": 88.342
+  },
+  "KGP": {
+   "name": "Kharagpur Junction",
+   "state": "West Bengal",
+   "lat": 22.339,
+   "lng": 87.324
+  },
+  "NJP": {
+   "name": "New Jalpaiguri",
+   "state": "West Bengal",
+   "lat": 26.683,
+   "lng": 88.44
+  },
+  "KGN": {
+   "name": "Kurseong",
+   "state": "West Bengal",
+   "lat": 26.88,
+   "lng": 88.277
+  },
+  "GHUM": {
+   "name": "Ghum",
+   "state": "West Bengal",
+   "lat": 27.008,
+   "lng": 88.247
+  },
+  "DJ": {
+   "name": "Darjeeling",
+   "state": "West Bengal",
+   "lat": 27.041,
+   "lng": 88.266
+  },
+  "BHC": {
+   "name": "Bhadrak",
+   "state": "Odisha",
+   "lat": 21.058,
+   "lng": 86.498
+  },
+  "CTC": {
+   "name": "Cuttack",
+   "state": "Odisha",
+   "lat": 20.463,
+   "lng": 85.893
+  },
+  "BBS": {
+   "name": "Bhubaneswar",
+   "state": "Odisha",
+   "lat": 20.267,
+   "lng": 85.843
+  },
+  "BAM": {
+   "name": "Brahmapur",
+   "state": "Odisha",
+   "lat": 19.311,
+   "lng": 84.786
+  },
+  "VSKP": {
+   "name": "Visakhapatnam",
+   "state": "Andhra Pradesh",
+   "lat": 17.722,
+   "lng": 83.29
+  },
+  "RJY": {
+   "name": "Rajahmundry",
+   "state": "Andhra Pradesh",
+   "lat": 16.999,
+   "lng": 81.783
+  },
+  "BZA": {
+   "name": "Vijayawada Junction",
+   "state": "Andhra Pradesh",
+   "lat": 16.518,
+   "lng": 80.619
+  },
+  "WL": {
+   "name": "Warangal",
+   "state": "Telangana",
+   "lat": 17.97,
+   "lng": 79.6
+  },
+  "MAS": {
+   "name": "Chennai Central",
+   "state": "Tamil Nadu",
+   "lat": 13.0827,
+   "lng": 80.275
+  },
+  "MTP": {
+   "name": "Mettupalayam",
+   "state": "Tamil Nadu",
+   "lat": 11.299,
+   "lng": 76.939
+  },
+  "ONR": {
+   "name": "Coonoor",
+   "state": "Tamil Nadu",
+   "lat": 11.353,
+   "lng": 76.795
+  },
+  "UAM": {
+   "name": "Udagamandalam (Ooty)",
+   "state": "Tamil Nadu",
+   "lat": 11.406,
+   "lng": 76.699
+  },
+  "SBC": {
+   "name": "KSR Bengaluru",
+   "state": "Karnataka",
+   "lat": 12.978,
+   "lng": 77.57
+  },
+  "UMB": {
+   "name": "Ambala Cantt",
+   "state": "Haryana",
+   "lat": 30.337,
+   "lng": 76.827
+  },
+  "KLK": {
+   "name": "Kalka",
+   "state": "Haryana",
+   "lat": 30.838,
+   "lng": 76.94
+  },
+  "SOL": {
+   "name": "Solan",
+   "state": "Himachal Pradesh",
+   "lat": 30.905,
+   "lng": 77.098
+  },
+  "SML": {
+   "name": "Shimla",
+   "state": "Himachal Pradesh",
+   "lat": 31.104,
+   "lng": 77.165
+  },
+  "LDH": {
+   "name": "Ludhiana Junction",
+   "state": "Punjab",
+   "lat": 30.912,
+   "lng": 75.849
+  },
+  "FZR": {
+   "name": "Firozpur Cantt",
+   "state": "Punjab",
+   "lat": 30.933,
+   "lng": 74.623
+  },
+  "JAT": {
+   "name": "Jammu Tawi",
+   "state": "Jammu & Kashmir",
+   "lat": 32.705,
+   "lng": 74.882
+  },
+  "SVDK": {
+   "name": "Shri Mata Vaishno Devi Katra",
+   "state": "Jammu & Kashmir",
+   "lat": 32.96,
+   "lng": 74.93
+  },
+  "GHY": {
+   "name": "Guwahati",
+   "state": "Assam",
+   "lat": 26.182,
+   "lng": 91.751
+  }
+ },
+ "trains": {
+  "12951": {
+   "name": "Mumbai Central - New Delhi Rajdhani Express"
+  },
+  "12952": {
+   "name": "New Delhi - Mumbai Central Rajdhani Express"
+  },
+  "12301": {
+   "name": "Howrah - New Delhi Rajdhani Express"
+  },
+  "12302": {
+   "name": "New Delhi - Howrah Rajdhani Express"
+  },
+  "12002": {
+   "name": "New Delhi - Bhopal Shatabdi Express"
+  },
+  "12009": {
+   "name": "Mumbai Central - Ahmedabad Shatabdi Express"
+  },
+  "12010": {
+   "name": "Ahmedabad - Mumbai Central Shatabdi Express"
+  },
+  "12839": {
+   "name": "Howrah - Chennai Mail"
+  },
+  "12621": {
+   "name": "Tamil Nadu Express"
+  },
+  "12137": {
+   "name": "Punjab Mail"
+  },
+  "52451": {
+   "name": "Kalka - Shimla Toy Train",
+   "type": "Heritage",
+   "heritage": true,
+   "about": "Narrow gauge mountain line climbing the Shivalik foothills through more than 100 tunnels. Part of the Mountain Railways of India UNESCO World Heritage Site."
+  },
+  "56136": {
+   "name": "Nilgiri Mountain Railway",
+   "type": "Heritage",
+   "heritage": true,
+   "about": "Metre gauge rack railway from the plains to Ooty, climbing steep gradients with a rack-and-pinion system. Part of the Mountain Railways of India UNESCO World Heritage Site."
+  },
+  "52541": {
+   "name": "Darjeeling Himalayan Railway",
+   "type": "Heritage",
+   "heritage": true,
+   "about": "The original 'Toy Train', a 2 ft gauge line built in the 1880s with loops and zig-zags up to Ghum, one of the highest stations in India. UNESCO World Heritage Site."
+  }
+ },
+ "exceptions": [
+  {
+   "train": "12839",
+   "kind": "Rescheduled",
+   "dayOffset": 0,
+   "detail": "Departure rescheduled by 90 minutes due to late running of pairing rake.",
+   "demo": true
+  },
+  {
+   "train": "12137",
+   "kind": "Diverted",
+   "dayOffset": 0,
+   "detail": "Diverted between BPL and VGLJ via alternate route due to engineering work.",
+   "demo": true
+  },
+  {
+   "train": "12621",
+   "kind": "Short Terminated",
+   "dayOffset": 2,
+   "detail": "Short terminated at AGC; partially cancelled AGC - NDLS.",
+   "demo": true
+  }
+ ]
+}

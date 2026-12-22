@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: white train, no background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M8,3 H16 A3,3 0 0 1 19,6 V15 A3,3 0 0 1 16,18 L18,21 H15.5 L14,18.8 H10 L8.500,21 H6 L8,18 A3,3 0 0 1 5,15 V6 A3,3 0 0 1 8,3 Z M7,6 V11 H17 V6 Z M8.500,13.500 A1.250,1.250 0 1 0 8.500,16 A1.250,1.250 0 1 0 8.500,13.500 Z M15.500,13.500 A1.250,1.250 0 1 0 15.500,16 A1.250,1.250 0 1 0 15.500,13.500 Z" />
+</vector>

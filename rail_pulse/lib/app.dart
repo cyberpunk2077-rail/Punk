@@ -34,7 +34,7 @@ const logoGreen = Color(0xFF11695A);
 
 /// The app version, shown at the bottom of the More screen. A test checks it
 /// matches pubspec.yaml.
-const appVersion = '1.0.7';
+const appVersion = '1.0.8';
 
 /// Adjusts a fixed accent colour so it stays readable on the current theme:
 /// lighter and a little softer on dark backgrounds.

@@ -197,7 +197,7 @@ a.card.train:hover{border-color:var(--outline)}
 .bar.blue .frame{display:block;padding-block:6px 12px}
 .bar.blue h1{flex:1;min-width:0;font-size:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .line{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.btns{display:grid;grid-template-columns:5fr 4fr 4fr 4fr;gap:6px;max-width:560px;margin-top:4px}
+.btns{display:grid;grid-template-columns:5fr 4fr 5fr 4fr;gap:6px;max-width:560px;margin-top:4px}
 .hb{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:42px;padding:0 6px;border:1px solid var(--outline-variant);border-radius:12px;font-weight:600}
 .hb:hover{background:var(--surface-container-high)}
 .hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -440,3 +440,65 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 /* Live running status not available for this run */
 .runnote{display:flex;align-items:center;gap:6px;margin:8px 2px 0}
 .runnote .i,.runnote svg{flex:none;width:16px;height:16px}
+/* Coach position: the rake from the engine, coloured by class. */
+.coaches{padding:12px 14px;margin-top:12px}
+.coaches .ctitle{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+.coaches .ctitle b{flex:1;font-weight:800}
+.coaches .ctitle svg,.coaches .ctitle .i{width:18px;height:18px}
+.rake{display:flex;align-items:center;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rake>i{flex:none;width:4px;height:3px;background:var(--outline-variant)}
+.coach{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:46px;padding:0 8px;border-radius:6px;color:#fff;background:#757575;line-height:1.15}
+.coach b{font-size:13px;font-weight:800;white-space:nowrap}
+.coach small{font-size:10px;font-weight:600;opacity:.8}
+.coach svg,.coach .i{width:16px;height:16px;fill:currentColor}
+.coach.k-engine{background:#455a64;border-radius:16px 6px 6px 16px}
+.coach.k-engine b{font-size:10px}
+.coach.k-ac{background:#1976d2}
+.coach.k-chair{background:#3f51b5}
+.coach.k-sleeper{background:#00796b}
+.coach.k-general{background:#ef6c00}
+.coach.k-pantry{background:#795548}
+.coaches .rev{font-weight:700;margin:4px 0 0}
+.coaches .soft{margin:4px 0 0}
+.facts .pf{color:var(--rail);font-weight:700}
+/* Route rows: arrival on the left, departure on the right, live times below. */
+.stop{grid-template-columns:62px minmax(0,1fr) 46px}
+.time.dep{text-align:start}
+.time .soft{color:var(--on-surface-variant);font-weight:600}
+.time small.lt{font-size:12.5px;font-weight:800}
+.band li.timed{grid-template-columns:62px minmax(0,1fr) 46px}
+.band .time small.lt{line-height:1.35}
+.band .time .bad{color:#ffb4a9}
+.band .time .good{color:#8ee6a8}
+/* How far a moving train is from the stations around it. */
+.dists{margin:8px 0 2px}
+.dist{display:flex;align-items:flex-start;gap:8px;margin:5px 0 0;font-size:14px;opacity:.92}
+.dist.strong{font-weight:700;opacity:1}
+.dist svg,.dist .i{flex:none;width:16px;height:16px;margin-top:2px}
+/* Coaches pop-up: coaches can be tapped; the chosen one stands out. */
+button.coach{border:0;font:inherit;cursor:pointer}
+.coach.sel{outline:3px solid var(--on-surface);outline-offset:1px;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.coachbox{margin-bottom:8px}
+.coachbox>.small{margin:6px 2px 12px}
+/* Seat map: each bay or row, the aisle, the side seats. */
+.seatmap{padding:14px;margin-top:4px}
+.smtitle{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.smtitle b{font-size:22px;font-weight:900}
+.smtitle span{color:var(--on-surface-variant);font-weight:600}
+.smtitle em{margin-inline-start:auto;font-style:normal;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.bay{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;margin-bottom:8px}
+.bay:nth-child(odd){background:color-mix(in srgb,var(--surface-container-highest) 50%,transparent)}
+.bay .main{flex:3;display:flex;flex-direction:column;gap:4px}
+.bay .main>div{display:flex;gap:4px}
+.bay .aisle{flex:none;width:2px;align-self:stretch;background:var(--outline-variant)}
+.bay .side{flex:2;display:flex;gap:4px}
+.bays.berths .side{flex:1;flex-direction:column}
+.seat{flex:1;display:flex;align-items:baseline;justify-content:center;gap:3px;height:28px;line-height:28px;border-radius:6px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 15%,transparent);min-width:0}
+.seat b{font-size:13px;font-weight:800}
+.seat small{font-size:10px;font-weight:700;color:var(--c)}
+.s-LB,.s-W{--c:#2e7d32}.s-MB,.s-M{--c:#ef8f00}.s-UB,.s-A{--c:#1976d2}.s-SL{--c:#00897b}.s-SU{--c:#9c27b0}
+[data-theme=dark] .s-LB,[data-theme=dark] .s-W{--c:#81c784}[data-theme=dark] .s-MB,[data-theme=dark] .s-M{--c:#ffb74d}
+[data-theme=dark] .s-UB,[data-theme=dark] .s-A{--c:#64b5f6}[data-theme=dark] .s-SL{--c:#4db6ac}[data-theme=dark] .s-SU{--c:#ce93d8}

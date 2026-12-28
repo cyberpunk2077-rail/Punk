@@ -6,17 +6,20 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../app.dart';
+import '../data/rail_repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/alarm_service.dart';
 import '../services/live_api_service.dart';
 import '../services/gps_locator.dart';
 import '../services/live_estimator.dart';
+import '../services/route_points.dart';
 import '../widgets/common.dart';
 import '../widgets/journey_date.dart';
 import '../widgets/live_footer.dart';
 import '../widgets/route_timeline.dart';
 import 'alarm_screen.dart';
+import 'coach_screen.dart';
 import 'fare_screen.dart';
 import 'train_map_screen.dart';
 
@@ -39,10 +42,16 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
   // Live running status from irctc.dev, through Rail Mate's server.
   TrainRun? _run;
   RunPlace? _place;
+  Map<int, RunStop> _runStops = const {}; // the run's entry for each of our stops
   String? _runNote; // text key, when live status could not be shown
   bool _runBusy = false;
   bool _delayByHand = false; // the user set the delay: live data leaves it alone
   Timer? _runTimer;
+  // Coach order and booked platforms, from RailCore through the same server.
+  Rake? _rake;
+  Map<String, String> _platforms = const {};
+  // RailCore's line: the stations the train runs through, with booked times.
+  List<LinePoint>? _line;
   final _liveScroll = ScrollController();
   final _currentStop = GlobalKey();
 
@@ -58,6 +67,7 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scrollToCurrent();
       _loadRun();
+      _loadExtras();
     });
     _runTimer = Timer.periodic(const Duration(minutes: 2), (_) => _loadRun());
   }
@@ -79,10 +89,13 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
       final run = await api.train(t.number, date);
       if (!mounted || date != _journeyDate) return;
       final repo = RepoScope.of(context);
-      final place = placeOnRoute(run, t, (c) => repo.station(c)?.name ?? c);
+      String nameOf(String c) => repo.station(c)?.name ?? c;
+      final place = placeOnRoute(run, t, nameOf);
+      final stops = matchStops(run, t, nameOf);
       setState(() {
         _run = run;
         _place = place;
+        _runStops = stops;
         _runNote = null;
         if (!_delayByHand) {
           _delay = fitDelay(run, place, t, date, DateTime.now());
@@ -97,6 +110,22 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
     } finally {
       _runBusy = false;
     }
+  }
+
+  /// Coach order and platforms: the same for every run, so asked once.
+  /// Without them the page simply shows the app's own timetable.
+  void _loadExtras() {
+    final api = LiveApi.instance;
+    if (!api.isSetUp) return;
+    api.coach(t.number).then((r) {
+      if (mounted && r.coaches.isNotEmpty) setState(() => _rake = r);
+    }, onError: (_) {});
+    api.platforms(t.number).then((p) {
+      if (mounted && p.isNotEmpty) setState(() => _platforms = p);
+    }, onError: (_) {});
+    api.line(t.number).then((l) {
+      if (mounted && l != null) setState(() => _line = l);
+    }, onError: (_) {});
   }
 
   @override
@@ -168,6 +197,28 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
     }
   }
 
+  /// The stations around a moving train: exact from the live run when it has
+  /// a position, else worked out from the timetable estimate.
+  RouteNearby? _near(LivePosition pos, RailRepository repo) {
+    final at = _liveRun?.position;
+    if (at?.km case final km?) {
+      RoutePoint? point(RunPoint? p, int side) => p?.away == null
+          ? null
+          : RoutePoint(code: p!.code, name: p.name, km: km + side * p.away!, stops: p.stops);
+      return RouteNearby(last: point(at!.last, -1), next: point(at.next, 1), nextStop: point(at.nextStop, 1), km: km);
+    }
+    return pos.state == LiveState.running ? nearbyOnRoute(routePoints(t, repo), pos.km) : null;
+  }
+
+  /// Booked platforms, with the live run's expected ones on top.
+  Map<String, String> get _allPlatforms {
+    final live = {
+      for (final s in (_liveRun?.stops ?? const <RunStop>[]))
+        if (s.code != null && s.platform != null) s.code!: s.platform!,
+    };
+    return live.isEmpty ? _platforms : {..._platforms, ...live};
+  }
+
   /// Live data, while it is what the page shows (not a delay set by hand).
   TrainRun? get _liveRun => _delayByHand ? null : _run;
   RunPlace? get _livePlace => _delayByHand ? null : _place;
@@ -188,6 +239,7 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
       _delayByHand = false;
       _run = null;
       _place = null;
+      _runStops = const {};
       _runNote = null;
     });
     _loadRun();
@@ -226,14 +278,10 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
     }
   }
 
-  void _showInfo() => showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        isScrollControlled: true,
-        useSafeArea: true,
-        constraints: const BoxConstraints(maxWidth: 640),
-        builder: (_) => _TrainInfo(train: t),
-      );
+  /// Coach order and seat layouts, with the train's facts below.
+  void _openCoaches() => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => CoachScreen(train: t, rake: _rake, about: _TrainInfo(train: t, embedded: true)),
+      ));
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +361,7 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
                   ),
                   for (final (icon, label, onTap) in [
                     (Icons.alarm_rounded, 'alarm', _openAlarm),
-                    (Icons.info_outline_rounded, 'info', _showInfo),
+                    (Icons.event_seat_rounded, 'coaches', _openCoaches),
                     (Icons.share_rounded, 'share', _share),
                   ]) ...[
                     const SizedBox(width: 6),
@@ -327,12 +375,16 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
       ),
       body: _live(context),
       // Always in view: where the train last left, and the delay.
-      bottomNavigationBar: LiveFooter(
-        train: t,
-        journeyDate: _journeyDate,
-        pos: LiveEstimator.estimate(t, _journeyDate, DateTime.now(), delay: _delay),
-        place: _livePlace,
-      ),
+      bottomNavigationBar: Builder(builder: (context) {
+        final pos = LiveEstimator.estimate(t, _journeyDate, DateTime.now(), delay: _delay);
+        return LiveFooter(
+          train: t,
+          journeyDate: _journeyDate,
+          pos: pos,
+          place: _livePlace,
+          near: _near(pos, repo),
+        );
+      }),
     );
   }
 
@@ -365,7 +417,14 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
           color: tone(context, Colors.orange.shade800),
           text: '${context.exceptionLabel(e.kind)}: ${e.detail}${e.demo ? '  ${context.t('demo_tag')}' : ''}',
         ),
-      _StatusCard(train: t, pos: pos, fix: _fix, run: _liveRun, place: _livePlace),
+      _StatusCard(
+        train: t,
+        pos: pos,
+        fix: _fix,
+        run: _liveRun,
+        place: _livePlace,
+        near: _near(pos, repo),
+      ),
       if (_runNote != null && !_delayByHand)
         Padding(
           padding: const EdgeInsets.only(top: 8),
@@ -411,7 +470,15 @@ class _TrainDetailScreenState extends State<TrainDetailScreen> {
       ),
     ];
     final note = Text(context.t('estimate_note'), style: Theme.of(context).textTheme.bodySmall);
-    final timeline = RouteTimeline(train: t, live: pos, currentKey: _currentStop);
+    final timeline = RouteTimeline(
+      train: t,
+      live: pos,
+      currentKey: _currentStop,
+      platforms: _allPlatforms,
+      runStops: _liveRun == null ? const {} : _runStops,
+      line: _line,
+      run: _liveRun,
+    );
 
     return _TwoPane(
       controller: _liveScroll,
@@ -567,8 +634,11 @@ class _HeaderButton extends StatelessWidget {
 
 /// Classes, running days, distance and time for the whole journey.
 class _TrainInfo extends StatelessWidget {
-  const _TrainInfo({required this.train});
+  const _TrainInfo({required this.train, this.embedded = false});
   final Train train;
+
+  /// Inside another scrolling page, rather than on its own.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
@@ -576,9 +646,7 @@ class _TrainInfo extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final small = tt.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     final hours = t.durationMinutes / 60;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         TrainCard(train: t, onTap: () => Navigator.pop(context)),
         const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -596,18 +664,25 @@ class _TrainInfo extends StatelessWidget {
           Text(context.t(t.infoSource == 'wikipedia' ? 'info_wiki' : 'info_open'), style: small),
         ],
         if (t.about != null) ...[SectionTitle(context.t('about')), Text(t.about!, style: tt.bodyMedium)],
-      ]),
-    );
+      ]);
+    return embedded
+        ? body
+        : SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), child: body);
   }
 }
 
 class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.train, required this.pos, this.fix, this.run, this.place});
+  const _StatusCard({required this.train, required this.pos, this.fix, this.run, this.place, this.near});
   final Train train;
   final LivePosition pos;
   final GpsFix? fix;
   final TrainRun? run;
   final RunPlace? place;
+
+  /// The stations around a moving train, for how far it is from each.
+  final RouteNearby? near;
+
+  static String _km(double km) => kmText(km);
 
   @override
   Widget build(BuildContext context) {
@@ -619,7 +694,9 @@ class _StatusCard extends StatelessWidget {
     final label = run != null
         ? [context.t('run_live'), if (updated != null) context.t('updated_at', {'t': updated})].join(' · ')
         : context.t(fix != null ? 'gps_estimate' : 'tt_estimate');
-    final progress = (pos.km / train.totalKm).clamp(0.0, 1.0);
+    // Exact from the live run when it has it, else the estimate.
+    final km = run?.position?.km ?? pos.km;
+    final progress = (km / train.totalKm).clamp(0.0, 1.0);
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -671,6 +748,7 @@ class _StatusCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(sub, style: tt.bodyMedium?.copyWith(color: cs.onPrimary.withValues(alpha: .9))),
           ],
+          if (near case final n?) _Distances(near: n, km: _km),
           const SizedBox(height: 16),
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
@@ -693,7 +771,7 @@ class _StatusCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             child: Row(children: [
               Expanded(child: Text(train.origin.code)),
-              Text('${pos.km.round()} / ${train.totalKm} km'),
+              Text('${km.round()} / ${train.totalKm} km'),
               Expanded(child: Text(train.destination.code, textAlign: TextAlign.end)),
             ]),
           ),
@@ -704,6 +782,53 @@ class _StatusCard extends StatelessWidget {
           ],
         ]),
       ),
+    );
+  }
+}
+
+/// How far a moving train is from the stations around it.
+class _Distances extends StatelessWidget {
+  const _Distances({required this.near, required this.km});
+  final RouteNearby near;
+  final String Function(double) km;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+    final repo = RepoScope.of(context);
+    String plain(RoutePoint p) => routePointName(repo, p);
+    String name(RoutePoint p) => p.stops ? plain(p) : '${plain(p)} (${context.t('non_stop')})';
+    Widget line(String key, IconData icon, String text, {bool strong = false}) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, size: 16, color: cs.onPrimary.withValues(alpha: .85)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                text,
+                key: ValueKey(key),
+                style: tt.bodyMedium?.copyWith(
+                  color: cs.onPrimary.withValues(alpha: strong ? 1 : .9),
+                  fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+          ]),
+        );
+    final n = near;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (n.last case final last? when n.sinceLast! >= .05)
+          line('dist_past', Icons.history_rounded, context.t('dist_past', {'km': km(n.sinceLast!), 'st': name(last)})),
+        if (n.next case final next? when next.code != n.nextStop?.code)
+          line('dist_to', Icons.near_me_rounded, context.t('dist_to', {'km': km(n.toNext!), 'st': name(next)})),
+        if (n.nextStop case final stop?)
+          line('dist_stop', Icons.place_rounded,
+              context.t('dist_stop', {'km': km(n.toNextStop!), 'st': plain(stop)}),
+              strong: true),
+      ]),
     );
   }
 }

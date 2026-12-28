@@ -1,29 +1,51 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/live_estimator.dart';
+import '../services/live_run.dart';
+import '../services/train_line.dart';
 
-// Layout of one row: [time column][gap][track][gap][station details].
-const double _timeW = 62, _gap = 12, _trackW = 26;
+// Layout of one row: [arrival][gap][track][gap][station details][departure].
+const double _timeW = 62, _gap = 12, _trackW = 26, _depW = 54;
 const double _trackCenter = _timeW + _gap + _trackW / 2;
 const double _dotY = 11; // vertical centre of a stop's dot
 
 /// The stops of a train as a lazily built sliver, wrapped in a card.
 /// With [live], passed stops are filled and a train marker moves along the
 /// segment the train is on. [currentKey] is attached to the row the train is
-/// at or has just left, so the page can scroll to it.
+/// at or has just left, so the page can scroll to it. [platforms] holds booked
+/// platforms by station code, from the live server; they win over the
+/// platforms in the app's own timetable. [runStops] holds the live run's entry
+/// for each stop index, with actual and expected times. [line] is RailCore's
+/// line, with the booked time at each station the train runs through; with
+/// it, those stations show booked and live times like the stops, and [run]
+/// places the train among them by its exact distance.
 ///
 /// Between any two consecutive stops that have intermediate non-stopping
 /// stations (cabins, huts, yards, halts, small stations), a compact toggle row
 /// is shown. Tapping it expands those passing stations inline in a dark slate
 /// band modeled after Where is My Train.
 class RouteTimeline extends StatefulWidget {
-  const RouteTimeline({super.key, required this.train, this.live, this.currentKey});
+  const RouteTimeline(
+      {super.key,
+      required this.train,
+      this.live,
+      this.currentKey,
+      this.platforms = const {},
+      this.runStops = const {},
+      this.line,
+      this.run});
   final Train train;
   final LivePosition? live;
   final GlobalKey? currentKey;
+  final Map<String, String> platforms;
+  final Map<int, RunStop> runStops;
+  final List<LinePoint>? line;
+  final TrainRun? run;
 
   @override
   State<RouteTimeline> createState() => _RouteTimelineState();
@@ -60,17 +82,24 @@ class _RouteTimelineState extends State<RouteTimeline> {
           itemCount: train.stops.length,
           itemBuilder: (context, i) {
             final isLast = i == train.stops.length - 1;
-            final passing = isLast
+            // RailCore's stations with booked times when it has this stretch, else our own list.
+            final timed = isLast ? null : throughLine(widget.line, train.stops[i].code, train.stops[i + 1].code);
+            final passing = isLast || timed != null
                 ? const <PassingStop>[]
                 : repo.passingBetween(train.stops[i].code, train.stops[i + 1].code);
+            final count = timed?.length ?? passing.length;
             return _StopRow(
               key: live != null && i == live.lastIndex ? widget.currentKey : null,
               train: train,
               index: i,
               live: live,
               passing: passing,
+              timed: timed,
+              trainRun: widget.run,
+              platform: widget.platforms[train.stops[i].code] ?? train.stops[i].platform,
+              run: widget.runStops[i],
               expanded: _expanded.contains(i),
-              onToggle: passing.isEmpty ? null : () => _toggle(i),
+              onToggle: count == 0 ? null : () => _toggle(i),
             );
           },
         ),
@@ -86,6 +115,10 @@ class _StopRow extends StatelessWidget {
     required this.index,
     this.live,
     required this.passing,
+    this.timed,
+    this.trainRun,
+    this.platform,
+    this.run,
     required this.expanded,
     this.onToggle,
   });
@@ -94,6 +127,10 @@ class _StopRow extends StatelessWidget {
   final int index;
   final LivePosition? live;
   final List<PassingStop> passing;
+  final List<LinePoint>? timed;
+  final TrainRun? trainRun;
+  final String? platform;
+  final RunStop? run;
   final bool expanded;
   final VoidCallback? onToggle;
 
@@ -110,19 +147,52 @@ class _StopRow extends StatelessWidget {
     final s = train.stops[i];
     final isLast = i == train.stops.length - 1;
     final p = live;
+    final count = timed?.length ?? passing.length;
 
     final passed = p != null && (i < p.lastIndex || (i == p.lastIndex && p.state != LiveState.notStarted));
     final here = p != null && p.lastIndex == i && p.state == LiveState.atStation;
     final segmentActive = p != null && p.state == LiveState.running && p.lastIndex == i;
     final lineDone = p != null && (i < p.lastIndex || p.state == LiveState.arrived);
-    final expected = p?.expectedArrivals[i];
     final muted = tt.labelMedium?.copyWith(color: cs.onSurfaceVariant);
 
-    Widget time(String text, TextStyle? style) => FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerEnd,
-          child: Text(text, style: style),
-        );
+    Widget time(String text, TextStyle? style, {Key? key, AlignmentDirectional align = AlignmentDirectional.centerEnd}) =>
+        FittedBox(fit: BoxFit.scaleDown, alignment: align, child: Text(text, key: key, style: style));
+
+    // The live time under a booked one: the run's own (actual once the train
+    // has been there, else expected), or the timetable moved by the delay.
+    // Red when late, green when on time or early.
+    Widget? liveTime(int? booked, int? fromRun, String key, AlignmentDirectional align) {
+      if (booked == null) return null;
+      final int at;
+      if (fromRun != null) {
+        // Keep it on the right day when the run's day is off by one.
+        var t = fromRun;
+        while (t - booked > 720) {
+          t -= 1440;
+        }
+        while (booked - t > 720) {
+          t += 1440;
+        }
+        at = t;
+      } else if (p != null && p.delay != 0) {
+        at = booked + p.delay;
+      } else {
+        return null;
+      }
+      final late = at - booked > 0;
+      return time(
+        formatHm(at),
+        tt.labelMedium?.copyWith(
+          color: late ? cs.error : tone(context, Colors.green.shade700),
+          fontWeight: FontWeight.w800,
+        ),
+        key: ValueKey('${key}_${s.code}'),
+        align: align,
+      );
+    }
+
+    final liveArr = liveTime(s.arr == null ? null : s.arrAbs, run?.arrivesAbs, 'live_arr', AlignmentDirectional.centerEnd);
+    final liveDep = liveTime(s.dep == null ? null : s.depAbs, run?.departsAbs, 'live_dep', AlignmentDirectional.centerStart);
 
     final mainStop = Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 16, 0),
@@ -139,22 +209,16 @@ class _StopRow extends StatelessWidget {
           surface: cs.surface,
         ),
         child: Padding(
-          padding: EdgeInsets.only(bottom: isLast ? 4 : (passing.isEmpty ? 22 : 10)),
+          padding: EdgeInsets.only(bottom: isLast ? 4 : (count == 0 ? 22 : 10)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(
               width: _timeW,
+              // Arrival: booked, then live.
               child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 time(s.arr == null ? context.t('start') : formatHm(s.arrAbs),
-                    tt.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-                if (s.dep != null) time(formatHm(s.depAbs), tt.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
-                if (p != null && p.delay != 0 && expected != null)
-                  time(
-                    formatHm(expected.hour * 60 + expected.minute),
-                    tt.labelSmall?.copyWith(
-                      color: p.delay > 0 ? cs.error : tone(context, Colors.green.shade700),
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                    tt.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                    key: ValueKey('arr_${s.code}')),
+                ?liveArr,
               ]),
             ),
             const SizedBox(width: _gap * 2 + _trackW),
@@ -172,9 +236,25 @@ class _StopRow extends StatelessWidget {
                   Text(s.code, style: tt.labelMedium),
                   Text('${s.km} km', style: muted),
                   Text(context.t('day_n', {'n': s.day}), style: muted),
-                  if (s.platform != null) Text(context.t('pf', {'n': s.platform}), style: muted),
+                  if (platform case final pf?)
+                    Text(
+                      context.t('pf', {'n': pf}),
+                      key: ValueKey('pf_${s.code}'),
+                      style: muted?.copyWith(color: cs.primary, fontWeight: FontWeight.w700),
+                    ),
                   if (s.haltMinutes > 0) Text(context.t('halt', {'n': s.haltMinutes}), style: muted),
                 ]),
+              ]),
+            ),
+            const SizedBox(width: 6),
+            // Departure: booked, then live.
+            SizedBox(
+              width: _depW,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                time(s.dep == null ? context.t('ends') : formatHm(s.depAbs),
+                    tt.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: s.dep == null ? cs.onSurfaceVariant : null),
+                    key: ValueKey('dep_${s.code}'), align: AlignmentDirectional.centerStart),
+                ?liveDep,
               ]),
             ),
           ]),
@@ -182,7 +262,7 @@ class _StopRow extends StatelessWidget {
       ),
     );
 
-    if (passing.isEmpty) return mainStop;
+    if (count == 0) return mainStop;
 
     final bandBg = isDark ? const Color(0xFF2B343E) : const Color(0xFF5C6773);
     final bandText = Colors.white;
@@ -220,7 +300,7 @@ class _StopRow extends StatelessWidget {
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(
-                        '${passing.length} non-stopping ${passing.length == 1 ? 'station' : 'stations'}',
+                        '$count non-stopping ${count == 1 ? 'station' : 'stations'}',
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: tt.labelSmall?.copyWith(
@@ -254,6 +334,11 @@ class _StopRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 16, 4),
           child: Column(
             children: [
+              if (timed case final through?)
+                for (var k = 0; k < through.length; k++)
+                  _timedRow(context, through, k,
+                      lineDone: lineDone, segmentActive: segmentActive, bandBg: bandBg, activeColor: activeColor, idleColor: idleColor)
+              else
               for (var k = 0; k < passing.length; k++)
                 Builder(builder: (context) {
                   final ps = passing[k];
@@ -397,6 +482,139 @@ class _StopRow extends StatelessWidget {
       ),
     ]);
   }
+
+  /// A station the train runs through, from RailCore's line: booked arrival
+  /// and departure like a stop's, with the live time below each, and the train
+  /// placed by its exact distance when the run gives it.
+  Widget _timedRow(BuildContext context, List<LinePoint> through, int k,
+      {required bool lineDone,
+      required bool segmentActive,
+      required Color bandBg,
+      required Color activeColor,
+      required Color idleColor}) {
+    final repo = RepoScope.of(context);
+    final tt = Theme.of(context).textTheme;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final q = through[k];
+    final s = train.stops[index], next = train.stops[index + 1];
+    final p = live;
+    final at = trainRun?.passing[q.code];
+    final kmNow = trainRun?.position?.km;
+    final prog = segmentActive && kmNow != null ? throughProgress(through, s.km.toDouble(), next.km.toDouble(), kmNow) : null;
+
+    final double local;
+    if (lineDone) {
+      local = 1;
+    } else if (prog != null) {
+      local = prog.parts[k];
+    } else if (segmentActive) {
+      local = math.min(1.0, p!.segmentProgress * through.length - k);
+    } else {
+      local = at?.passed == true ? 1 : -1;
+    }
+    final gone = lineDone || at?.passed == true || local >= .5;
+    final onIt = prog != null ? prog.marker == k : segmentActive && local >= 0 && local < 1;
+    final part = local.clamp(0.0, 1.0);
+
+    final text = onIt ? Colors.white : (gone ? Colors.white70 : Colors.white);
+    // The live time under a booked one: the run's own, else the booked one
+    // moved by the delay. Light red when late, light green when not, on the band.
+    Widget? liveTime(String key, AlignmentDirectional align) {
+      final booked = q.bookedAbs;
+      if (booked == null) return null;
+      int? when = at?.abs;
+      if (when != null) {
+        while (when! - booked > 720) {
+          when -= 1440;
+        }
+        while (booked - when! > 720) {
+          when += 1440;
+        }
+      } else if (p != null && p.delay != 0) {
+        when = booked + p.delay;
+      }
+      if (when == null) return null;
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: align,
+        child: Text(formatHm(when),
+            key: ValueKey('${key}_${q.code}'),
+            style: tt.labelMedium?.copyWith(
+                color: when > booked ? const Color(0xFFFFB4A9) : const Color(0xFF8EE6A8), fontWeight: FontWeight.w800)),
+      );
+    }
+
+    Widget booked(String key, AlignmentDirectional align) => FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: align,
+          child: Text(q.bookedAbs == null ? '--:--' : formatHm(q.bookedAbs!),
+              key: ValueKey('${key}_${q.code}'),
+              style: tt.labelMedium?.copyWith(color: text, fontWeight: onIt ? FontWeight.w800 : FontWeight.w600)),
+        );
+
+    // Our name (in the chosen language), unless it is only in capitals and RailCore spells it properly.
+    final ours = repo.station(q.code) != null ? repo.stationName(q.code) : null;
+    final capsOnly = ours != null && RegExp('[A-Z]').hasMatch(ours) && !RegExp('[a-z]').hasMatch(ours);
+    final name = ours != null && !(capsOnly && q.name != null) ? ours : (q.name ?? q.code);
+    return CustomPaint(
+      key: ValueKey('via_${q.code}'),
+      painter: _SubStationPainter(
+        rtl: rtl,
+        active: activeColor,
+        idle: idleColor,
+        surface: bandBg,
+        filled: gone,
+        lineFraction: local < 0 ? 0 : part,
+        markerAt: onIt ? part : null,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 9),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          SizedBox(
+            width: _timeW,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              booked('via_arr', AlignmentDirectional.centerEnd),
+              ?liveTime('via_live_arr', AlignmentDirectional.centerEnd),
+            ]),
+          ),
+          const SizedBox(width: _gap * 2 + _trackW),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Flexible(
+                  child: Text(name,
+                      style: tt.bodyMedium?.copyWith(color: text, fontWeight: onIt ? FontWeight.w800 : FontWeight.w600)),
+                ),
+                if (onIt) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: BoxDecoration(color: activeColor, borderRadius: BorderRadius.circular(4)),
+                    child: Text('LIVE',
+                        style: tt.labelSmall?.copyWith(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w800)),
+                  ),
+                ],
+              ]),
+              const SizedBox(height: 1),
+              Text(q.km == null ? q.code : '${_km(q.km!)} km · ${q.code}',
+                  style: tt.labelSmall?.copyWith(color: Colors.white70)),
+            ]),
+          ),
+          const SizedBox(width: 6),
+          SizedBox(
+            width: _depW,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              booked('via_dep', AlignmentDirectional.centerStart),
+              ?liveTime('via_live_dep', AlignmentDirectional.centerStart),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  /// "12.4", or "12" for whole kilometres.
+  static String _km(double km) => km == km.roundToDouble() ? '${km.round()}' : km.toStringAsFixed(1);
 }
 
 /// Paints the track line, the stop's dot and (while running) the train marker.

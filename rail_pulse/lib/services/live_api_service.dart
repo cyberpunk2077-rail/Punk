@@ -4,8 +4,12 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'live_run.dart';
+import 'rake.dart';
+import 'train_line.dart';
 
-export 'live_run.dart' show TrainRun, RunStop, RunState, RunPlace, RunPlaceState, placeOnRoute, fitDelay;
+export 'live_run.dart' show TrainRun, RunStop, RunState, RunPlace, RunPlaceState, RunPosition, RunPoint, RunPass, placeOnRoute, matchStops, fitDelay;
+export 'train_line.dart';
+export 'rake.dart';
 
 /// Asks Rail Mate's middle server (website/api/rail.js) for live data from
 /// irctc.dev. The app never holds the irctc.dev key: the server does.
@@ -72,6 +76,33 @@ class LiveApi {
 
   Future<FareQuote> fare(String train, String from, String to, {bool tatkal = false}) async => FareQuote.fromJson(
       await _get({'kind': 'fare', 'no': train, 'from': from, 'to': to, 'quota': tatkal ? 'TQ' : 'GN'}));
+
+  // Coach order and platforms barely change, and each lookup costs a RailCore
+  // request: ask once per train while the app is open.
+  final _rakes = <String, Future<Rake>>{};
+  final _timetables = <String, Future<Map<String, dynamic>>>{};
+
+  /// Train [no]'s coaches in order from the engine.
+  Future<Rake> coach(String no) => _rakes[no] ??= _get({'kind': 'coach', 'no': no})
+      .then(Rake.fromJson)
+      .catchError((Object e) => throw _forget(_rakes, no, e));
+
+  /// RailCore's timetable for train [no]: one answer, kept, for both of these.
+  Future<Map<String, dynamic>> _timetable(String no) => _timetables[no] ??=
+      _get({'kind': 'platforms', 'no': no}).catchError((Object e) => throw _forget(_timetables, no, e));
+
+  /// Train [no]'s booked platform at each stop, by station code.
+  Future<Map<String, String>> platforms(String no) => _timetable(no).then(platformsFromJson);
+
+  /// Train [no]'s line: every station in order, with the booked time at
+  /// those it runs through. Null when RailCore has none.
+  Future<List<LinePoint>?> line(String no) => _timetable(no).then(lineFromJson);
+
+  /// A failed lookup is asked again next time, except when there is nothing to find.
+  Object _forget(Map<String, Object> saved, String no, Object e) {
+    if (e is! LiveApiError || e.problem != LiveApiProblem.notFound) saved.remove(no);
+    return e;
+  }
 }
 
 enum LiveApiProblem { notSetUp, offline, busy, notFound, badRequest, unavailable }

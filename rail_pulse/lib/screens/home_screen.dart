@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../widgets/common.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/update_prompt.dart';
 import 'between_screen.dart';
 import 'pnr_screen.dart';
 import '../services/live_api_service.dart';
@@ -23,6 +24,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Station? _from, _to;
   When _when = When.today;
   DateTime? _custom;
+
+  @override
+  void initState() {
+    super.initState();
+    // A newer Rail Mate on the website: offer it (Android only, says nothing otherwise).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) offerUpdate(context);
+    });
+  }
 
   Future<void> _chooseFrom() async {
     final s = await pickStation(context, title: context.t('where_start'));

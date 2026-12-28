@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rail_pulse/app.dart';
 import 'package:rail_pulse/data/rail_repository.dart';
 import 'package:rail_pulse/l10n/l10n.dart';
+import 'package:rail_pulse/screens/coach_screen.dart';
 import 'package:rail_pulse/screens/alarm_screen.dart';
 import 'package:rail_pulse/screens/between_screen.dart';
 import 'package:rail_pulse/screens/exceptions_screen.dart';
@@ -179,10 +180,10 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
       expect(find.descendant(of: buttons.first, matching: find.text(translate(lang, 'tomorrow'))), findsOneWidget);
 
-      // Info sheet and alarm page fit too.
+      // Coaches page and alarm page fit too.
       await tester.tap(buttons.at(2));
       await frames(tester);
-      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byType(CoachScreen), findsOneWidget);
       nav.pop();
       await frames(tester);
       await tester.tap(buttons.at(1));

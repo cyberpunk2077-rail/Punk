@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/live_api_service.dart';
 import '../services/live_estimator.dart';
+import '../services/route_points.dart';
 
 /// Red when late, green when on time or early: the same everywhere.
 Color delayTone(BuildContext context, int delay) =>
@@ -14,8 +15,9 @@ String delayWords(BuildContext context, int delay) => delay == 0
     ? context.t('on_time')
     : context.t(delay > 0 ? 'late' : 'early', {'t': formatDuration(delay.abs())});
 
-/// Fixed footer of the train status screen: the station the train last left
-/// (or is at, or starts from) with its time, and the delay in red or green.
+/// Fixed footer of the train status screen: while the train is on its way,
+/// the next station (halt or not) and how far it is; otherwise the station it
+/// is at, starts from or reached, with its time. The delay in red or green.
 /// Tapping it opens it upwards: next stop and destination, with the times
 /// expected there.
 class LiveFooter extends StatefulWidget {
@@ -25,6 +27,7 @@ class LiveFooter extends StatefulWidget {
     required this.journeyDate,
     required this.pos,
     this.place,
+    this.near,
     this.now,
   });
 
@@ -34,6 +37,9 @@ class LiveFooter extends StatefulWidget {
 
   /// Where live data puts the train, for the actual departure time.
   final RunPlace? place;
+
+  /// The stations around the train, for how far the next one is.
+  final RouteNearby? near;
 
   /// For tests; the clock otherwise.
   final DateTime? now;
@@ -70,6 +76,17 @@ class _LiveFooterState extends State<LiveFooter> {
       LiveState.running => (context.t('ft_departed'), last, actual?.departs ?? formatHm(last.depAbs + delay)),
       LiveState.arrived => (context.t('ft_reached'), t.destination, actual?.arrives ?? formatHm(t.destination.arrAbs + delay)),
     };
+    // On its way: how far the next station on the line is, stopping or not
+    // ("5 km to Laban"), instead of where it left.
+    final ahead = pos.state == LiveState.running ? widget.near?.next : null;
+    final (label2, name2, String? time2) = switch (ahead) {
+      final a? => (
+          context.t('ft_next_st'),
+          context.t('dist_to', {'km': _kmAway(a.km - widget.near!.km), 'st': routePointName(repo, a)}),
+          null,
+        ),
+      null => (label, repo.stationName(station.code), time),
+    };
 
     final next = pos.state == LiveState.arrived || pos.nextIndex == null ? null : t.stops[pos.nextIndex!];
     final dest = t.destination;
@@ -97,12 +114,12 @@ class _LiveFooterState extends State<LiveFooter> {
       Expanded(
         flex: 3,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+          Text(label2, maxLines: 1, overflow: TextOverflow.ellipsis, style: tt.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 2),
           Text.rich(
             TextSpan(children: [
-              TextSpan(text: repo.stationName(station.code), style: const TextStyle(fontWeight: FontWeight.w800)),
-              TextSpan(text: '  ·  $time', style: TextStyle(fontWeight: FontWeight.w700, color: colour)),
+              TextSpan(text: name2, style: const TextStyle(fontWeight: FontWeight.w800)),
+              if (time2 != null) TextSpan(text: '  ·  $time2', style: TextStyle(fontWeight: FontWeight.w700, color: colour)),
             ]),
             key: const ValueKey('footer_station'),
             maxLines: 1,
@@ -210,3 +227,6 @@ class _LiveFooterState extends State<LiveFooter> {
     );
   }
 }
+
+/// "5", or "<1" when nearly there.
+String _kmAway(double km) => km < 1 ? '<1' : '${km.round()}';

@@ -1,7 +1,8 @@
 // Draws every page except the home page. Each one shows what the screen of the
 // same name shows in the app (rail_pulse/lib/screens).
-import { activeDay, clock, estimate, length, nowIST, parseDay, passing, today } from './rail.js';
-import { LiveError, OFFICIAL_PNR, fitDelay, live as liveData, liveReady, placeOnRoute, rupees, updatedText } from './live.js';
+import { activeDay, clock, estimate, length, nearbyOnRoute, nowIST, parseDay, passing, routePoints, today } from './rail.js';
+import { KINDS as SEAT_KINDS, seatLayout } from './seats.js';
+import { LiveError, OFFICIAL_PNR, fitDelay, live as liveData, liveReady, matchStops, placeOnRoute, rupees, throughLine, throughProgress, updatedText } from './live.js';
 import { $, $$, LANGUAGES, addRecent, alarms, applyTheme, closeButton, draw, empty, esc, favourites, icon, isoDay, lang, link, load, loadDelays,
   loadRail, longDate, pickFrom, popup, recents, runDays, searchBox, shortDate, store, t, toast, toggleFavourite, translatePage, weekdayName } from './ui.js';
 
@@ -204,7 +205,11 @@ async function train() {
   let delay = query.has('delay') ? parseInt(query.get('delay')) || 0 : feed.late(x.number) ?? 0;
   let via = null, fix = null, byGps = false, locating = false;
   // Live running status from irctc.dev, through Rail Mate's server.
-  let run = null, place = null, runNote = null, runBusy = false, byHand = false;
+  let run = null, place = null, runNote = null, runBusy = false, byHand = false, runStops = new Map(), points = null;
+  // Coach order and booked platforms, from RailCore through the same server.
+  let rake = null, pfs = {};
+  // RailCore's line: the stations it runs through, with booked times.
+  let line = null;
   const liveRun = () => byHand ? null : run, livePlace = () => byHand ? null : place;
   const open = new Set(); // pieces of the route showing the stations passed
   const position = () => estimate(x, day, nowIST(), delay);
@@ -216,7 +221,7 @@ async function train() {
       <a class="ib" id="fare" hidden aria-label="${esc(t('fares'))}" title="${esc(t('fares'))}" href="${link('fare', { no: x.number })}">${icon('rupee')}</a><a class="ib" id="map" aria-label="Locate train on map" title="Locate train on map">${icon('maplive')}</a><button class="ib" type="button" id="save"></button></div>
     <div class="btns"><button type="button" class="hb first" id="day"></button>
       <a class="hb" id="alarm">${icon('alarm')}<span>${esc(t('alarm'))}</span></a>
-      <button type="button" class="hb" id="info">${icon('info')}<span>${esc(t('info'))}</span></button>
+      <button type="button" class="hb" id="coachbtn">${icon('train')}<span>${esc(t('coaches'))}</span></button>
       <button type="button" class="hb" id="share">${icon('share')}<span>${esc(t('share'))}</span></button></div></div></div>
     <div class="frame full panes"><div class="side"><div id="now"></div><p class="small soft est">${esc(t('estimate_note'))}</p></div>
       <div class="mainside">${section(esc(t('route')))}<ol class="card stops" id="stops"></ol><p class="small soft est2">${esc(t('estimate_note'))}</p></div></div>`;
@@ -243,6 +248,7 @@ async function train() {
       if (asked !== day) return;
       run = r; runNote = null;
       place = placeOnRoute(r, x, c => rail.station(c)?.name ?? c);
+      runStops = matchStops(r, x, c => rail.station(c)?.name ?? c);
       if (!byHand) { delay = fitDelay(r, place, x, nowIST() - day * 1440); fix = null; byGps = false; remember(); alarms.moveTo(x.number, day, delay); }
       show();
     } catch (e) {
@@ -250,6 +256,68 @@ async function train() {
       runNote = e.problem === 'notFound' ? 'run_none' : e.textKey;
       show();
     } finally { runBusy = false; }
+  }
+
+  async function loadExtras() {
+    if (!await liveReady()) return;
+    liveData.coach(x.number).then(r => { if (r.coaches.length) { rake = r; show(); } }, () => {});
+    liveData.platforms(x.number).then(p => { pfs = p; show(); }, () => {});
+    liveData.line(x.number).then(l => { if (l) { line = l; show(); } }, () => {});
+  }
+
+  /** The coaches in a row from the engine; [sel] is the chosen one, and each can be tapped. */
+  function coachStrip(r, sel) {
+    const count = r.coaches.filter(c => c.kind !== 'engine' && c.type !== 'POWER_CAR').length;
+    const box = (c, i) => {
+      const engine = c.kind === 'engine', label = engine ? t('coach_engine') : c.name;
+      const cls = !engine && c.cls && c.cls !== c.name ? c.cls : null;
+      return `<button type="button" class="coach k-${c.kind}${i === sel ? ' sel' : ''}" data-i="${i}" data-k="coach_${i}" aria-pressed="${i === sel}" title="${esc([label, cls].filter(Boolean).join(' · '))}">${engine ? icon('train') : ''}<b>${esc(label)}</b>${cls && cls !== 'GS' ? `<small>${esc(cls)}</small>` : ''}</button>`;
+    };
+    return `<div class="card coaches" id="coaches"><p class="ctitle">${icon('train')}<b>${esc(t('coach_position'))}</b><span>${count}</span></p>
+      <div class="rake" dir="ltr">${r.coaches.map(box).join('<i></i>')}</div>
+      ${r.reversals.length ? `<p class="small rev">${esc(t('coach_reverse', { st: r.reversals.map(c => rail.stationName(c)).join(', ') }))}</p>` : ''}
+      <p class="small soft">${esc(t('coach_note'))}</p></div>`;
+  }
+
+  /** Where the seats or berths are in coach [c], bay by bay or row by row. */
+  function seatMap(c, lhb) {
+    const lay = seatLayout(c.cls, lhb);
+    const head = `<p class="smtitle"><b>${esc(c.name)}</b>${c.cls && c.cls !== c.name ? `<span>${esc(c.cls)}</span>` : ''}${lay ? `<em>${esc(t(lay.berths ? 'n_berths' : 'n_seats', { n: lay.count }))}</em>` : ''}</p>`;
+    if (!lay) return `<div class="card seatmap" id="seatmap" data-k="seat_map_${esc(c.name)}">${head}<p>${esc(t(c.kind === 'general' ? 'coach_general' : 'coach_no_seats'))}</p></div>`;
+    const kinds = Object.keys(SEAT_KINDS).filter(k => lay.blocks.some(b => [...b.main, ...b.side].some(s => s.k === k)));
+    const chip = s => `<span class="seat s-${s.k}" title="${s.n} · ${esc(t(SEAT_KINDS[s.k]))}"><b>${s.n}</b><small>${s.k}</small></span>`;
+    const half = b => lay.berths && b.main.length > 3 ? Math.ceil(b.main.length / 2) : b.main.length;
+    const rows = b => { const h = half(b), out = []; for (let i = 0; i < b.main.length; i += h) out.push(b.main.slice(i, i + h)); return out; };
+    return `<div class="card seatmap" id="seatmap" data-k="seat_map_${esc(c.name)}">${head}
+      <p class="legend">${kinds.map(k => `<span><i class="s-${k}"></i>${esc(t(SEAT_KINDS[k]))}</span>`).join('')}</p>
+      <div class="bays${lay.berths ? ' berths' : ''}" dir="ltr">${lay.blocks.map(b => `<div class="bay"><div class="main">${rows(b).map(r => `<div>${r.map(chip).join('')}</div>`).join('')}</div><i class="aisle"></i><div class="side">${b.side.map(chip).join('')}</div></div>`).join('')}</div>
+      <p class="small soft">${esc(t('seat_typical'))}</p></div>`;
+  }
+
+  /** How far a moving train is from the stations around it. */
+  function distances(p) {
+    let n;
+    const at = liveRun()?.position;
+    if (at?.km != null) {
+      // Exact, from the live run.
+      const pt = (q, side) => q && q.away != null ? { ...q, km: at.km + side * q.away } : null;
+      n = { last: pt(at.last, -1), next: pt(at.next, 1), nextStop: pt(at.nextStop, 1), km: at.km };
+    } else {
+      if (p.state !== 'running') return '';
+      points ??= via ? routePoints(x, via, c => rail.station(c)) : null;
+      if (!points) return '';
+      n = nearbyOnRoute(points, p.km);
+    }
+    const km = v => v < 1 ? '<1' : `~${Math.round(v)}`;
+    // Small stations' names often come in capitals: show them like the rest.
+    const nice = s => /[a-z]/.test(s) ? s : titleCase(s);
+    // The site's name for a station it knows (in the chosen language), else the live run's.
+    const plain = q => rail.station(q.code) ? rail.stationName(q.code) : q.name ?? q.code;
+    const named = q => q.stops ? plain(q) : `${nice(plain(q))} (${t('non_stop')})`;
+    const line = (k, i, text, strong) => `<p class="dist${strong ? ' strong' : ''}" data-k="${k}">${icon(i)}<span>${esc(text)}</span></p>`;
+    return `<div class="dists">${n.last && n.km - n.last.km >= .05 ? line('dist_past', 'history', t('dist_past', { km: km(n.km - n.last.km), st: named(n.last) })) : ''}
+      ${n.next && n.next.code !== n.nextStop?.code ? line('dist_to', 'near', t('dist_to', { km: km(n.next.km - n.km), st: named(n.next) })) : ''}
+      ${n.nextStop ? line('dist_stop', 'place', t('dist_stop', { km: km(n.nextStop.km - n.km), st: plain(n.nextStop) }), true) : ''}</div>`;
   }
 
   function statusLabel() {
@@ -261,6 +329,9 @@ async function train() {
 
   function show() {
     const p = position(), [headline, sub] = statusText(x, p, livePlace());
+    const km = liveRun()?.position?.km ?? p.km; // exact from the live run when it has it
+    // Booked platforms, with the live run's expected ones on top.
+    for (const s of liveRun()?.stops ?? []) if (s.code && s.platform) pfs = { ...pfs, [s.code]: s.platform };
     $('#day').innerHTML = `<span>${esc(dayLabel(day))}</span>${icon('drop')}`;
     $('#map').href = thisRun('map');
     $('#alarm').href = thisRun('alarm');
@@ -269,8 +340,8 @@ async function train() {
       + (x.runsOn(day) ? '' : banner('bad', 'busy', t('not_run', { day: weekdayName(day) })))
       + notices.map(e => banner('warn', 'warn', `${t(KINDS[e.kind][0])}: ${e.detail}${e.demo ? `  ${t('demo_tag')}` : ''}`)).join('')
       + `<div class="status"><div class="line"><span>${icon(liveRun() ? 'sensors' : fix ? 'gps' : 'clock')}${esc(statusLabel())}</span><b class="pillbox">${esc(delayText(delay))}</b></div>
-          <h2>${esc(headline)}</h2><p>${esc(sub)}</p>${progress(p.km, x.km)}
-          <div class="line"><span>${x.origin.code}</span><span dir="ltr">${Math.round(p.km)} / ${x.km} km</span><span>${x.end.code}</span></div>
+          <h2>${esc(headline)}</h2><p>${esc(sub)}</p>${distances(p)}${progress(km, x.km)}
+          <div class="line"><span>${x.origin.code}</span><span dir="ltr">${Math.round(km)} / ${x.km} km</span><span>${x.end.code}</span></div>
           ${fix ? `<p class="small">${esc(t('matched', { km: fix.away.toFixed(1) }))}</p>` : ''}</div>
         ${runNote && !byHand ? `<p class="small soft runnote">${icon('cloudoff')}<span>${esc(t(runNote))}</span></p>` : ''}
         <div class="card late"><span class="stepper"><b>${esc(t('delay'))}</b>
@@ -285,9 +356,11 @@ async function train() {
   }
 
   function stopRow(s, i, p) {
-    const after = x.stops[i + 1], through = after ? passing(via, s.code, after.code) : [], n = through.length, wide = open.has(i) && n > 0;
+    const after = x.stops[i + 1], timed = after ? throughLine(line, s.code, after.code) : null;
+    const through = after ? timed ?? passing(via, s.code, after.code) : [], n = through.length, wide = open.has(i) && n > 0;
     const passed = i < p.last || (i === p.last && p.state !== 'notStarted'), at = p.last === i && p.state === 'atStation';
     const moving = p.state === 'running' && p.last === i, done = i < p.last || p.state === 'arrived';
+    const rs = liveRun() ? runStops.get(i) : null; // the run's entry here: actual or expected times
     const track = part => `<span class="track"><i style="height:${(part * 100).toFixed(1)}%"></i></span>`;
     const engine = part => `<span class="engine" style="--at:${(part * 100).toFixed(1)}%">${icon('train')}</span>`;
     const passedBy = (q, k) => {
@@ -297,14 +370,40 @@ async function train() {
         <div><b>${esc(q.name)}</b>${on ? '<span class="live">LIVE</span>' : ''}${q.tag ? `<span class="kind">${q.tag}</span>` : ''}
           <small><bdi dir="ltr">${s.km + Math.round((after.km - s.km) * part)} km · ${esc(q.code)}</bdi></small></div></li>`;
     };
+    // Our name (in the chosen language), unless it is only in capitals and RailCore spells it properly.
+    const viaName = q => { const ours = rail.station(q.code) ? rail.stationName(q.code) : null; return ours && !(/[A-Z]/.test(ours) && !/[a-z]/.test(ours) && q.name) ? ours : q.name ?? q.code; };
+    // RailCore's stations: booked times and live ones, like a stop's, and the train placed by its km.
+    const kmNow = liveRun()?.position?.km;
+    const prog = timed && moving && kmNow != null ? throughProgress(through, s.km, after.km, kmNow) : null;
+    const timedBy = (q, k) => {
+      const run = liveRun()?.passing?.get(q.code);
+      const local = done ? 1 : prog ? prog.parts[k] : moving ? Math.min(1, p.part * n - k) : run?.passed ? 1 : -1;
+      const gone = run?.passed || local >= 0.5 || done, on = prog ? prog.marker === k : !prog && moving && local >= 0 && local < 1;
+      const times = (k2, cls) => q.abs == null ? `<div class="time${cls}"><b>--:--</b></div>`
+        : `<div class="time${cls}"><b>${clock(q.abs)}</b>${liveTime(q.abs, run?.abs, p, k2)}</div>`;
+      return `<li class="timed${gone ? ' gone' : ''}" data-k="via_${esc(q.code)}">${track(Math.min(1, Math.max(0, local)))}<span class="dot"></span>${on ? engine(Math.min(1, Math.max(0, local))) : ''}
+        ${times('arr', '')}
+        <div><b>${esc(viaName(q))}</b>${on ? '<span class="live">LIVE</span>' : ''}
+          <small><bdi dir="ltr">${q.km ?? ''}${q.km != null ? ' km · ' : ''}${esc(q.code)}</bdi></small></div>
+        ${times('dep', ' dep')}</li>`;
+    };
     return `<li class="${passed ? 'gone' : ''}${at ? ' at' : ''}"${i === p.last ? ' id="current"' : ''}><div class="head${wide ? ' wide' : ''}">
         ${after ? track(done || (moving && wide) ? 1 : moving ? p.part : 0) : ''}<span class="dot">${at ? icon('train') : ''}</span>${moving && !wide ? engine(p.part) : ''}
-        <div class="stop${n ? '' : ' last'}"><div class="time"><b>${s.arr == null ? esc(t('start')) : clock(s.at)}</b>${s.dep == null ? '' : `<small>${clock(s.off)}</small>`}
-            ${p.delay ? `<small class="${p.delay > 0 ? 'bad' : 'good'}">${clock(s.at + p.delay)}</small>` : ''}</div>
+        <div class="stop${n ? '' : ' last'}"><div class="time"><b>${s.arr == null ? esc(t('start')) : clock(s.at)}</b>${s.arr == null ? '' : liveTime(s.at, rs?.arrivesAbs, p, 'arr')}</div>
           <div><a class="sname" href="${link('station', { code: s.code })}">${name(s.code)}</a>
-            <p class="facts"><b>${s.code}</b><span dir="ltr">${s.km} km</span><span>${esc(t('day_n', { n: s.day }))}</span>${s.halt > 0 ? `<span>${esc(t('halt', { n: s.halt }))}</span>` : ''}</p></div></div>
+            <p class="facts"><b>${s.code}</b><span dir="ltr">${s.km} km</span><span>${esc(t('day_n', { n: s.day }))}</span>${pfs[s.code] ? `<span class="pf">${esc(t('pf', { n: pfs[s.code] }))}</span>` : ''}${s.halt > 0 ? `<span>${esc(t('halt', { n: s.halt }))}</span>` : ''}</p></div>
+          <div class="time dep">${s.dep == null ? `<b class="soft">${esc(t('ends'))}</b>` : `<b>${clock(s.off)}</b>${liveTime(s.off, rs?.departsAbs, p, 'dep')}`}</div></div>
         ${n ? `<button type="button" class="via" data-k="via${i}" data-open="${i}" aria-expanded="${wide}">${icon(wide ? 'up' : 'down')}${n} non-stopping ${n === 1 ? 'station' : 'stations'}</button>` : ''}</div>
-      ${wide ? `<ol class="band">${through.map(passedBy).join('')}</ol><div class="tail">${track(done ? 1 : 0)}</div>` : ''}</li>`;
+      ${wide ? `<ol class="band">${through.map(timed ? timedBy : passedBy).join('')}</ol><div class="tail">${track(done ? 1 : 0)}</div>` : ''}</li>`;
+  }
+
+  /** The live time under a booked one: the run's own, else the timetable moved by the delay. Red when late. */
+  function liveTime(booked, fromRun, p, k) {
+    let at;
+    if (fromRun != null) { at = fromRun; while (at - booked > 720) at -= 1440; while (booked - at > 720) at += 1440; }
+    else if (p.delay) at = booked + p.delay;
+    else return '';
+    return `<small class="${at > booked ? 'bad' : 'good'} lt" data-k="live_${k}">${clock(at)}</small>`;
   }
 
   function changed() { remember(); alarms.moveTo(x.number, day, delay); show(); }
@@ -325,16 +424,34 @@ async function train() {
     if (d == null || d === day) return;
     // The delay and GPS fix belonged to the other run.
     day = d; delay = 0; fix = null; byGps = false;
-    run = null; place = null; runNote = null; byHand = false;
+    run = null; place = null; runNote = null; byHand = false; runStops = new Map();
     remember(); show(); loadRun();
   };
   $('#save').onclick = () => { toggleFavourite(x.number); saveButton(); };
-  $('#info').onclick = () => {
+  // Coaches: the order from the engine, tap one for its seats; the train's facts below.
+  $('#coachbtn').onclick = async () => {
+    if (!rake && await liveReady()) rake = await liveData.coach(x.number).then(r => r.coaches.length ? r : null, () => null);
+    const first = rake ? rake.coaches.findIndex(c => seatLayout(c.cls, rake.lhb)) : -1;
+    let sel = first < 0 ? null : first;
+    const coaches = () => !rake ? `<p data-k="coach_none">${esc(t('coach_none'))}</p>`
+      : `${coachStrip(rake, sel)}<p class="small soft">${esc(t('coach_tap'))}</p>${sel == null ? '' : seatMap(rake.coaches[sel], rake.lhb)}`;
     const facts = [['timer', length(x.minutes)], ['ruler', `${x.km} km`], ...(x.minutes > 0 ? [['speed', t('avg_speed', { n: Math.round(x.km / (x.minutes / 60)) })]] : []), ['pin', t('n_stops', { n: x.stops.length })]];
-    popup('sheet', `<div class="sheethead"><h2>${esc(t('info'))}</h2>${closeButton()}</div>${trainCard(x, { plain: true })}
+    popup('sheet', `<div class="sheethead"><h2>${esc(`${x.number} ${t('coaches')}`)}</h2>${closeButton()}</div>
+      <div class="coachbox">${coaches()}</div>
+      ${section(esc(t('about_train')))}${trainCard(x, { plain: true })}
       <div class="infos">${facts.map(([i, text]) => `<span class="chip">${icon(i)}${esc(text)}</span>`).join('')}</div>
       ${x.classesUsual ? `<p class="small soft">${esc(t('classes_usual'))}</p>` : ''}${x.source ? `<p class="small soft">${esc(t(x.source === 'wikipedia' ? 'info_wiki' : 'info_open'))}</p>` : ''}
-      ${x.about ? `${section(esc(t('about')))}<p>${esc(x.about)}</p>` : ''}`, (box, close) => { $('[data-close]', box).onclick = () => close(); });
+      ${x.about ? `${section(esc(t('about')))}<p>${esc(x.about)}</p>` : ''}`, (box, close) => {
+      $('[data-close]', box).onclick = () => close();
+      const wire = () => $$('[data-i]', box).forEach(b => b.onclick = () => {
+        sel = +b.dataset.i;
+        const strip = $('.rake', box), left = strip.scrollLeft;
+        $('.coachbox', box).innerHTML = coaches();
+        $('.rake', box).scrollLeft = left;
+        wire();
+      });
+      wire();
+    });
   };
   $('#share').onclick = async () => {
     const [headline, sub] = statusText(x, position(), livePlace());
@@ -356,6 +473,7 @@ async function train() {
   }
   setInterval(show, 30000);
   loadRun();
+  loadExtras();
   setInterval(loadRun, 120000);
 }
 

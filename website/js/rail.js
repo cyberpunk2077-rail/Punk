@@ -375,6 +375,43 @@ export function buildRail(data) {
 }
 
 /** Stations a train passes without stopping between two stops: [{code, name, tag}]. */
+/** Every station on train [t]'s line in order: { code, km, stops }. Halts carry the
+ *  timetable's km; the stations in between are placed by position when known. */
+export function routePoints(t, via, stationOf) {
+  const out = [], s = t.stops;
+  const far = (a, b) => {
+    const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  };
+  const placed = x => x && x.lat != null && x.lng != null;
+  s.forEach((stop, i) => {
+    out.push({ code: stop.code, km: stop.km, stops: true });
+    const next = s[i + 1];
+    if (!next) return;
+    const through = passing(via, stop.code, next.code), a = stationOf(stop.code), b = stationOf(next.code), span = next.km - stop.km;
+    let prev = stop.km;
+    through.forEach((q, k) => {
+      let part = (k + 1) / (through.length + 1);
+      const at = stationOf(q.code);
+      if (placed(a) && placed(b) && placed(at)) { const da = far(a, at), db = far(at, b); if (da + db > 0) part = da / (da + db); }
+      const km = Math.min(stop.km + span, Math.max(prev, stop.km + span * part));
+      out.push({ code: q.code, name: q.name, km, stops: false });
+      prev = km;
+    });
+  });
+  return out;
+}
+
+/** The last station passed, the next station and the next halt for a train [km] along. */
+export function nearbyOnRoute(points, km) {
+  let last = null, next = null, nextStop = null;
+  for (const p of points) {
+    if (p.km <= km) last = p;
+    else { next ??= p; if (p.stops) { nextStop = p; break; } }
+  }
+  return { last, next, nextStop, km };
+}
+
 export function passing(data, a, b) {
   const list = data && (data.corridors[a < b ? `${a}>${b}` : `${b}>${a}`] ?? []).map(i => {
     const [code, name] = data.stations[i], up = name.toUpperCase();

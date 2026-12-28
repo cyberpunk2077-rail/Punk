@@ -185,8 +185,22 @@ export const rupees = n => {
 export function readRun(j) {
   const state = v => ({ passed: 'passed', current: 'current' })[(text(v) ?? '').toLowerCase()] ?? 'upcoming';
   const stops = (Array.isArray(j.stops) ? j.stops : []).filter(s => s && typeof s === 'object')
-    .map(s => ({ name: text(s.stationName) ?? '', arrives: text(s.arrives), departs: text(s.departs), delay: int(s.delayMin), state: state(s.status) }));
+    .map(s => {
+      const day = int(s.day), arrives = text(s.arrives), departs = text(s.departs);
+      // As minutes from midnight of the run's first day, like the timetable's.
+      const abs = hm => { const m = /^(\d{1,2}):(\d{2})/.exec(hm ?? ''); return m && day != null ? (day - 1) * 1440 + +m[1] * 60 + +m[2] : null; };
+      return { name: text(s.stationName) ?? '', code: text(s.stationCode)?.toUpperCase() ?? null, platform: text(s.platform) ?? null,
+        arrives, departs, delay: int(s.delayMin), state: state(s.status), day, arrivesAbs: abs(arrives), departsAbs: abs(departs) };
+    });
+  // RailCore's runs: exactly where the train is, and how far from the stations around it.
+  const km = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const point = v => v && text(v.code) ? { code: text(v.code), name: text(v.name) ?? text(v.code), km: km(v.km), stops: v.stops === true, away: km(v.away) } : null;
+  const at = j.position && typeof j.position === 'object' ? j.position : null;
+  const position = at && { km: km(at.km), last: point(at.last), next: point(at.next), nextStop: point(at.nextStop) };
   const status = (text(j.locationStatus) ?? '').toLowerCase();
+  // Stations it runs through: the actual time once timed there, else the expected one.
+  const passing = new Map((Array.isArray(j.passing) ? j.passing : []).filter(x => x && text(x.code))
+    .map(x => [text(x.code).toUpperCase(), { abs: minutesOfRun(int(x.day), text(x.at)), delay: int(x.delayMin), passed: x.passed === true }]));
   return {
     trainNumber: text(j.trainNumber) ?? '',
     currentLocation: text(j.currentLocation),
@@ -194,6 +208,8 @@ export function readRun(j) {
     delay: int(j.currentDelayMin),
     lastUpdated: text(j.lastUpdated),
     stops,
+    position,
+    passing,
     notStarted: /yet|not started/.test(status) || stops.every(s => s.state === 'upcoming'),
     finished: /reached|destination|terminated|completed/.test(status) || (stops.length > 0 && stops.every(s => s.state === 'passed')),
     standing: !status.includes('depart') && (status.includes('arriv') || status.startsWith('at') || status.includes(' at')),
@@ -232,19 +248,33 @@ function score(a, b) {
  * atHalt | left | finished, halt: index into t.stops, between: a station it
  * does not stop at }, or null. [nameOf] gives a code's English name.
  */
+/** The run's stops matched to the train's, in order, by name: our stop index -> the run's entry. */
+export function matchStops(run, t, nameOf) {
+  const ours = t.stops.map(s => tokens(nameOf(s.code))), found = new Map();
+  let from = 0;
+  for (const stop of run.stops) {
+    // By code when the run has one, else by name.
+    let best = stop.code ? t.stops.findIndex((s, i) => i >= from && s.code === stop.code) : -1;
+    if (best < 0) {
+      const want = tokens(stop.name);
+      let top = 0;
+      for (let i = from; i < ours.length; i++) { const n = score(want, ours[i]); if (n > top) { best = i; top = n; } }
+    }
+    if (best < 0) continue;
+    from = best + 1;
+    found.set(best, stop);
+  }
+  return found;
+}
+
 export function placeOnRoute(run, t, nameOf) {
   if (run.finished) return { state: 'finished', halt: t.stops.length - 1, between: null };
   if (run.notStarted) return { state: 'notStarted', halt: 0, between: null };
   const ours = t.stops.map(s => tokens(nameOf(s.code)));
-  let last = null, from = 0;
-  for (const stop of run.stops) {
-    const want = tokens(stop.name);
-    let best = -1, top = 0;
-    for (let i = from; i < ours.length; i++) { const n = score(want, ours[i]); if (n > top) { best = i; top = n; } }
-    if (best < 0) continue;
-    from = best + 1;
+  let last = null;
+  for (const [i, stop] of matchStops(run, t, nameOf)) {
     if (stop.state === 'upcoming') break;
-    last = best;
+    last = i;
   }
   if (last == null) return null;
   const here = run.currentLocation, hereIsHalt = here != null && score(tokens(here), ours[last]) > 0;
@@ -255,8 +285,16 @@ export function placeOnRoute(run, t, nameOf) {
 
 /** The delay that puts the timetable estimate where the run says, near the run's own delay. [m]: minutes since the start day began. */
 export function fitDelay(run, place, t, m) {
-  const want = run.delay ?? 0, s = t.stops;
+  // Before a run starts there is no delay for it, only the forecast at each stop.
+  let want = run.delay ?? run.stops.find(x => x.delay != null)?.delay ?? 0;
+  const s = t.stops;
   if (!place) return Math.max(-60, Math.min(1440, want));
+  // On the way with an exact distance: the delay that puts the timetable there now.
+  const km = run.position?.km;
+  if (km != null && place.state === 'left' && place.halt + 1 < s.length) {
+    const a = s[place.halt], b = s[place.halt + 1], part = b.km > a.km ? Math.min(1, Math.max(0, (km - a.km) / (b.km - a.km))) : 0;
+    want = Math.round(m - (a.off + part * (b.at - a.off)));
+  }
   let lo = -1e5, hi = 1e5; // the delay must be in (lo, hi]
   const k = place.halt;
   if (place.state === 'notStarted') lo = Math.floor(m - s[0].off);
@@ -269,8 +307,98 @@ export function fitDelay(run, place, t, m) {
   return Math.max(-60, Math.min(1440, d));
 }
 
+/** What a coach is, for its colour; the same groups as the app. */
+export function coachKind(c) {
+  if (c.type === 'LOCOMOTIVE' || c.cls === 'LOCO') return 'engine';
+  if (c.type === 'PANTRY' || c.cls === 'PC') return 'pantry';
+  if (c.type === 'UNRESERVED' || c.cls === 'GS' || c.cls === '2S') return 'general';
+  if (['1A', '2A', '3A', '3E', 'FC'].includes(c.cls)) return 'ac';
+  if (['CC', 'EC', 'EV'].includes(c.cls)) return 'chair';
+  return c.cls === 'SL' ? 'sleeper' : 'other';
+}
+
+/** The server's coach list: { coaches: [{ name, cls, type, kind }], reversals: [code] }. */
+export function readRake(j) {
+  const coaches = (Array.isArray(j?.coaches) ? j.coaches : [])
+    .filter(c => c && typeof c.name === 'string' && c.name.trim())
+    .map(c => ({ name: c.name.trim(), cls: typeof c.cls === 'string' ? c.cls : null, type: c.type ?? 'OTHER' }))
+    .map(c => ({ ...c, kind: coachKind(c) }));
+  return { coaches, reversals: (Array.isArray(j?.reversals) ? j.reversals : []).filter(r => typeof r === 'string' && r),
+    // The newer coaches (LHB, or a self-propelled set) have more berths.
+    lhb: j?.rake === 'LHB' || j?.rake === 'TRAINSET' };
+}
+
+/** Booked platform at each stop, by station code. */
+/** "HH:mm" on day n of a run, as minutes from midnight of its first day; null when unknown. */
+export function minutesOfRun(day, hm) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(hm ?? '');
+  return m && day != null ? (day - 1) * 1440 + +m[1] * 60 + +m[2] : null;
+}
+
+/**
+ * RailCore's line from the timetable answer: every station in order, with
+ * the booked time where the train runs through. Null when it has none.
+ */
+export function readLine(j) {
+  const km = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const line = (Array.isArray(j?.line) ? j.line : []).filter(x => x && text(x.code)).map(x => {
+    const code = text(x.code).toUpperCase();
+    return x.stops === true ? { code, stops: true, km: km(x.km) }
+      : { code, name: text(x.name) ?? code, km: km(x.km), abs: minutesOfRun(int(x.day), text(x.at)), stops: false };
+  });
+  return line.some(x => !x.stops) ? line : null;
+}
+
+/**
+ * The stations [line] runs through between two halts, in order. Null when
+ * the line does not have both halts in that order: use our own list then.
+ */
+export function throughLine(line, from, to) {
+  if (!line) return null;
+  const a = line.findIndex(x => x.code === from && x.stops);
+  const b = a < 0 ? -1 : line.findIndex((x, i) => i > a && x.code === to && x.stops);
+  return b < 0 ? null : line.slice(a + 1, b).filter(x => !x.stops);
+}
+
+/**
+ * How far a train at [km] is through each of [points] (sorted by km) between
+ * halts at [fromKm] and [toKm]: 0.5 is at the station, 1 well past it. Also
+ * which point the train marker belongs to (null when it is not among them).
+ */
+export function throughProgress(points, fromKm, toKm, km) {
+  const ks = points.map(q => q.km);
+  const parts = ks.map((k, i) => {
+    if (k == null || km == null) return 0;
+    const before = ks[i - 1] ?? fromKm, after = ks[i + 1] ?? toKm;
+    if (km >= k) return after > k ? 0.5 + 0.5 * Math.min(1, (km - k) / (after - k)) : 1;
+    return k > before ? 0.5 - 0.5 * Math.min(1, (k - km) / (k - before)) : 0;
+  });
+  let marker = null, best = Infinity;
+  if (km != null && km > fromKm && km < toKm) ks.forEach((k, i) => { if (k != null && Math.abs(km - k) < best) { best = Math.abs(km - k); marker = i; } });
+  return { parts, marker };
+}
+
+export function readPlatforms(j) {
+  return Object.fromEntries(Object.entries(j?.stops ?? {}).filter(([, v]) => typeof v === 'string' && v));
+}
+
+// Coach order and platforms barely change and cost a RailCore request each:
+// asked once per train while the page is open. A failure is asked again later.
+const asked = new Map();
+const once = (key, get) => {
+  if (!asked.has(key)) asked.set(key, get().catch(e => {
+    if (!(e instanceof LiveError && e.problem === 'notFound')) asked.delete(key);
+    throw e;
+  }));
+  return asked.get(key);
+};
+
 export const live = {
   train: async (no, date) => readRun(await ask({ kind: 'train', no, date })),
+  coach: no => once(`coach ${no}`, async () => readRake(await ask({ kind: 'coach', no }))),
+  // One answer for both: booked platforms, and the stations it runs through.
+  platforms: async no => readPlatforms(await once(`pf ${no}`, () => ask({ kind: 'platforms', no }))),
+  line: async no => readLine(await once(`pf ${no}`, () => ask({ kind: 'platforms', no }))),
   pnr: async pnr => readPnr(await ask({ kind: 'pnr', pnr })),
   station: async (code, hours) => readBoard(await ask({ kind: 'station', code, hours })),
   fare: async (no, from, to, tatkal = false) => readFare(await ask({ kind: 'fare', no, from, to, quota: tatkal ? 'TQ' : 'GN' })),

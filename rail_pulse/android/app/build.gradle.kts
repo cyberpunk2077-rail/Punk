@@ -70,4 +70,6 @@ flutter {
 dependencies {
     // Scheduled notifications on older Android versions.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // FileProvider, to hand a downloaded update to the installer.
+    implementation("androidx.core:core:1.13.1")
 }

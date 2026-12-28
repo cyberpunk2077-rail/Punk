@@ -8,6 +8,8 @@ import 'exceptions_screen.dart';
 import 'heritage_screen.dart';
 import 'stations_screen.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/update_prompt.dart';
+import '../services/app_update.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -106,6 +108,16 @@ class MoreScreen extends StatelessWidget {
           ]),
         ),
       ),
+      if (AppUpdater.instance.supported)
+        Card(
+          child: ListTile(
+            key: const ValueKey('check_update'),
+            leading: const Icon(Icons.system_update_rounded),
+            title: Text(context.t('upd_check')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => offerUpdate(context, manual: true),
+          ),
+        ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
         child: Text(

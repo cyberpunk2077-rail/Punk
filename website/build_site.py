@@ -3,7 +3,7 @@
   website/index.html, img, fonts, css, js  ->  dist/
   website/page.html                        ->  dist/trains.html, train.html, ... one per page
   the app's own data and texts             ->  dist/data/
-  newest APKs in rail_pulse/release        ->  dist/download/
+  newest APKs in rail_pulse/release        ->  dist/download/, with version.json for the app's update check
 
 Everything shown on the website comes from the app's files, so run this again
 after any change to the app's train data or texts and both show the same.
@@ -129,6 +129,22 @@ def main():
     (DIST / "download").mkdir(exist_ok=True)
     shutil.copyfile(apks[version]["main"], DIST / "download/rail-mate.apk")
     shutil.copyfile(apks[version]["old"], DIST / "download/rail-mate-older-phones.apk")
+    # What the app checks for updates: the newest version, where its APKs are
+    # (the version in the address, so no old copy is served from a cache) and
+    # their SHA-256, which the app checks before installing.
+    def sha256(f):
+        h = hashlib.sha256()
+        with open(f, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+    v = ".".join(map(str, version))
+    write_json = lambda path, data: (DIST / path).write_text(json.dumps(data, indent=1), encoding="utf-8")
+    write_json("download/version.json", {
+        "version": v,
+        "apk": f"/download/rail-mate.apk?v={v}", "sha256": sha256(apks[version]["main"]), "size": apks[version]["main"].stat().st_size,
+        "apkOld": f"/download/rail-mate-older-phones.apk?v={v}", "sha256Old": sha256(apks[version]["old"]), "sizeOld": apks[version]["old"].stat().st_size,
+    })
 
     # Changes whenever anything changes, so browsers never mix old and new files.
     stamp = hashlib.sha1()
